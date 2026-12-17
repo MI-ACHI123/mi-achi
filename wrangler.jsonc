@@ -13,5 +13,6 @@
     ]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Stats"] }],
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }

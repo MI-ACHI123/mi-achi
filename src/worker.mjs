@@ -34,11 +34,23 @@ function rows(d) {
     return { ...c, status, up, mid, down, total, points };
   });
 }
-function active(d) {
-  const result = Object.fromEntries(Object.entries(banks).map(([k, v]) => [k, { ...v, questions: [] }]));
-  for (const c of rows(d)) if (!['hidden', 'auto'].includes(c.status)) result[c.mode].questions.push(c.q);
+// Built-in categories plus the ones added from the admin screen.
+const MIN_CUSTOM = 10;
+function allBanks(d) {
+  const out = {};
+  for (const [k, b] of Object.entries(banks)) out[k] = { title: b.title, adult: b.adult, questions: [] };
+  for (const [k, c] of Object.entries(d.categories || {})) out[k] = { title: c.title, adult: !!c.adult, questions: [], custom: true, en: c.en || '', hidden: !!c.hidden };
+  return out;
+}
+// Players see a new category only while it is shown and has at least MIN_CUSTOM active questions.
+function active(d, players = false) {
+  const result = allBanks(d);
+  for (const c of rows(d)) if (!['hidden', 'auto'].includes(c.status) && result[c.mode]) result[c.mode].questions.push(c.q);
+  if (players) for (const [k, b] of Object.entries(result)) if (b.custom && (b.hidden || b.questions.length < MIN_CUSTOM)) delete result[k];
   return result;
 }
+const categoryEn = b => b.custom ? (b.en || b.title) : english[b.title] || b.title;
+const masculine = text => String(text).replace(/([א-ת]+)\/([א-ת]+)/g, '$1');
 function cutoff(today, n) {
   const d = new Date(today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - n + 1); return d.toISOString().slice(0, 10);
 }
@@ -68,16 +80,26 @@ export class Stats extends DurableObject {
     return d;
   }
   async catalog(lang) {
-    const d = await this.load(), list = active(d);
+    const d = await this.load(), list = active(d, true);
+    for (const b of Object.values(list)) { delete b.en; delete b.hidden }
     if (lang === 'en') {
-      const map = new Map(d.added.map(c => [c.q, c.en]));
-      for (const b of Object.values(list)) { b.title = english[b.title]; b.questions = b.questions.map(q => map.get(q) || english[q] || q) }
+      const map = new Map(d.added.map(c => [c.q, c.en])), all = allBanks(d);
+      for (const [k, b] of Object.entries(list)) { b.title = categoryEn(all[k]); b.questions = b.questions.map(q => map.get(q) || english[q] || q) }
     }
     return list;
   }
-  async deck(modes, total) {
-    const d = await this.load(), ids = new Map(rows(d).map(c => [c.q, c]));
-    return draw(active(d), modes, total, randomInt).map(c => ({ ...c, key: ids.get(c.q).key, en: ids.get(c.q).en || english[c.q] }));
+  // Checks the chosen categories and draws the questions for a new room.
+  async prepare(modes, total) {
+    const d = await this.load(), cats = active(d, true), all = allBanks(d);
+    if (!Array.isArray(modes) || !modes.length || modes.length > Object.keys(cats).length ||
+      modes.some(key => typeof key !== 'string' || !own(cats, key)) || new Set(modes).size !== modes.length)
+      return { error: 'בחרו קטגוריות תקינות' };
+    const ids = new Map(rows(d).map(c => [c.q, c]));
+    const questions = draw(cats, modes, total, randomInt).map(c => {
+      const row = ids.get(c.q);
+      return { ...c, key: row.key, en: row.en || english[c.q], categoryEn: categoryEn(all[row.mode]) };
+    });
+    return { adult: modes.some(key => cats[key].adult), questions };
   }
   async flush(events) {
     const d = await this.load();
@@ -124,7 +146,9 @@ export class Stats extends DurableObject {
   async dashboard() {
     const d = await this.load(), reviews = {};
     for (const [k, v] of await this.ctx.storage.list({ prefix: 'review:' })) reviews[k.slice(7)] = v;
-    return { rev: d.rev, audience: audience(d), reviews, inbox: d.inbox || {}, rows: rows(d).map(c => ({ ...c, en: c.en || english[c.q] || '' })), days: d.days, personal: d.personal, categories: Object.fromEntries(Object.entries(banks).map(([k, b]) => [k, b.title])) };
+    const counts = active(d), all = allBanks(d);
+    const custom = Object.entries(d.categories || {}).map(([key, c]) => ({ key, title: c.title, en: c.en || '', adult: !!c.adult, hidden: !!c.hidden, active: counts[key].questions.length, min: MIN_CUSTOM }));
+    return { rev: d.rev, audience: audience(d), reviews, inbox: d.inbox || {}, rows: rows(d).map(c => ({ ...c, en: c.en || english[c.q] || '' })), days: d.days, personal: d.personal, categories: Object.fromEntries(Object.entries(all).map(([k, b]) => [k, b.title])), custom };
   }
   // Same rules as the Netlify version; work on a copy so a refused change leaves nothing behind.
   async admin(a) {
@@ -138,11 +162,29 @@ export class Stats extends DurableObject {
         delete inbox[a.idea];
         if (a.op === 'dismiss') { d.rev++; return }
       }
+      if (['category-add', 'category-edit'].includes(a.op)) {
+        const clean = (v, n) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '';
+        const name = clean(a.title, 40), emoji = clean(a.emoji, 8), en = clean(a.en, 40);
+        if (name.length < 2 || !/[א-ת]/.test(name)) return 'כתבו שם קטגוריה בעברית, לפחות 2 תווים';
+        const title = (emoji ? emoji + ' ' : '') + name;
+        const cats = d.categories ??= {};
+        if (a.op === 'category-edit' && !own(cats, a.cat)) return 'הקטגוריה לא נמצאה';
+        if (Object.entries(allBanks(d)).some(([k, b]) => k !== a.cat && b.title === title)) return 'כבר קיימת קטגוריה בשם הזה';
+        const value = { title, en: en ? (emoji ? emoji + ' ' : '') + en : '', adult: a.adult === true };
+        if (a.op === 'category-add') cats['c' + randomBytes(5).toString('hex')] = { ...value, hidden: false };
+        else cats[a.cat] = { ...cats[a.cat], ...value };
+        d.rev++; return;
+      }
+      if (['category-hide', 'category-show'].includes(a.op)) {
+        if (!own(d.categories || {}, a.cat)) return 'הקטגוריה לא נמצאה';
+        d.categories[a.cat].hidden = a.op === 'category-hide';
+        d.rev++; return;
+      }
       const all = rows(d), card = all.find(x => x.key === a.key);
       if (!card && a.op !== 'add') return 'שאלה לא נמצאה';
       if (['add', 'edit'].includes(a.op)) {
         const mode = card?.mode || a.mode, q = typeof a.q === 'string' ? a.q.replace(/\s+/g, ' ').trim().replace(/[?？]+$/, '').trim() + '?' : '';
-        if (!own(banks, mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q)) return 'בחרו קטגוריה ונוסח חדש באורך 3–160 תווים. בדקו גם בארכיון.';
+        if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q)) return 'בחרו קטגוריה ונוסח חדש באורך 3–160 תווים. בדקו גם בארכיון.';
         const en = typeof a.en === 'string' ? a.en.trim().slice(0, 160) : '';
         if (a.idea && !en) return 'הוסיפו גם נוסח באנגלית לפני האישור';
         d.added.push({ mode, q, en, key: token() });
@@ -325,7 +367,7 @@ function view(room, id, lang) {
     const ratings = Object.values(c.ratings || {}); return { q: c.q, up: ratings.filter(v => v === 'up').length, mid: ratings.filter(v => v === 'mid').length, down: ratings.filter(v => v === 'down').length }
   }) : [];
   const players = Object.entries(r.players).map(([key, name]) => ({ key: hash(key), name, score: ['end', 'result'].includes(r.phase) ? r.scores[key] || 0 : 0, count: r.phase === 'result' ? r.counts[key] || 0 : 0 }));
-  return { id, code: r.code, invite: r.phase === 'lobby' ? r.invite : undefined, adult: !!r.adult, host: id === r.host, players, phase: r.phase, index: r.index, total: r.q.length, mine, reviewed: !!r.reviewed?.[id], sent: !!r.sent?.[id], rating: card?.drafts?.[id], question: r.phase === 'lobby' || !card ? null : { personal: !!card.owner, q: lang === 'en' && !card.owner ? (card.en || card.q) : card.q, category: lang === 'en' ? (card.owner ? '✍️ Personal question' + (card.category.includes('18+') ? ' 18+' : '') : english[card.category] || card.category) : card.category }, only: r.only, custom: r.custom, auto: r.auto, approved: ready(r).length, submitted: r.cards.filter(c => c.owner === id).length, pending: id === r.host ? r.cards.filter(c => c.status === 'pending').map(({ q, key, explicit }) => ({ q, key, explicit })) : [], deadline: r.deadline, now: Date.now(), streak: r.streak || 0, timedOut: !!r.timedOut, voted: own(r.votes, id), received: Object.keys(r.votes).length };
+  return { id, code: r.code, invite: r.phase === 'lobby' ? r.invite : undefined, adult: !!r.adult, host: id === r.host, players, phase: r.phase, index: r.index, total: r.q.length, mine, reviewed: !!r.reviewed?.[id], sent: !!r.sent?.[id], rating: card?.drafts?.[id], question: r.phase === 'lobby' || !card ? null : { personal: !!card.owner, q: lang === 'en' && !card.owner ? (card.en || card.q) : card.q, category: lang === 'en' ? (card.owner ? '✍️ Personal question' + (card.category.includes('18+') ? ' 18+' : '') : card.categoryEn || english[card.category] || card.category) : card.category }, only: r.only, custom: r.custom, auto: r.auto, approved: ready(r).length, submitted: r.cards.filter(c => c.owner === id).length, pending: id === r.host ? r.cards.filter(c => c.status === 'pending').map(({ q, key, explicit }) => ({ q, key, explicit })) : [], deadline: r.deadline, now: Date.now(), streak: r.streak || 0, timedOut: !!r.timedOut, voted: own(r.votes, id), received: Object.keys(r.votes).length };
 }
 
 export class Room extends DurableObject {
@@ -432,6 +474,46 @@ export class Room extends DurableObject {
   }
 }
 
+/* ---------- translation and male/female wording for the admin screen (Workers AI) ---------- */
+const LLMS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/google/gemma-3-12b-it', '@cf/meta/llama-3.1-8b-instruct-fast'];
+async function llm(env, messages) {
+  for (const model of LLMS) {
+    try {
+      const r = await env.AI.run(model, { messages, max_tokens: 200, temperature: 0.2 });
+      const t = String(r?.response ?? r?.result?.response ?? '').trim();
+      if (t) return t;
+    } catch (e) { console.error('AI model failed', model, e?.message) }
+  }
+  return null;
+}
+const tidy = t => String(t || '').split('\n')[0].replace(/^["'“”״«»]+|["'“”״«»]+$/g, '').trim();
+async function aiAction(env, a) {
+  const text = typeof a.text === 'string' ? a.text.replace(/\s+/g, ' ').trim().slice(0, 200) : '';
+  if (!text) return json(400, { error: 'כתבו קודם את השאלה' });
+  if (!env.AI) return json(503, { error: 'התרגום האוטומטי לא זמין כרגע' });
+  if (a.action === 'translate') {
+    const source = a.source === 'en' ? 'en' : 'he', target = source === 'he' ? 'en' : 'he';
+    const input = source === 'he' ? masculine(text) : text;
+    let out = null;
+    try { const r = await env.AI.run('@cf/meta/m2m100-1.2b', { text: input, source_lang: source, target_lang: target }); out = tidy(r?.translated_text) } catch (e) { console.error('m2m100 failed', e?.message) }
+    if (!out || !(target === 'he' ? /[א-ת]/ : /[a-z]/i).test(out)) out = tidy(await llm(env, [
+      { role: 'system', content: `Translate the user's party-game question from ${source === 'he' ? 'Hebrew' : 'English'} to ${source === 'he' ? 'English' : 'Hebrew'}. Keep it short, natural and playful, as a question about which person in the group fits. Reply with the translation only.` },
+      { role: 'user', content: input }]));
+    if (!out || !(target === 'he' ? /[א-ת]/ : /[a-z]/i).test(out)) return json(503, { error: 'התרגום לא הצליח. נסו שוב או מלאו ידנית.' });
+    return json(200, { text: out.slice(0, 160) });
+  }
+  if (a.action === 'gender') {
+    if (!/[א-ת]/.test(text)) return json(400, { error: 'ההמרה לזכר ונקבה עובדת על נוסח בעברית' });
+    const out = tidy(await llm(env, [
+      { role: 'system', content: 'You edit Hebrew party-game questions so they work for both men and women. Every verb, adjective or noun that describes the person being asked about is written as masculine/feminine with a slash and no spaces, for example: "מי ישכח/תשכח את המפתחות?", "מי הכי עצלן/עצלנית?", "מי יהיה הראשון/הראשונה להתחתן?". Do not change any other word, do not add words, and keep the question mark. Reply with the edited question only.' },
+      { role: 'user', content: 'מי יירדם ראשון במסיבה?' }, { role: 'assistant', content: 'מי יירדם/תירדם ראשון/ראשונה במסיבה?' },
+      { role: 'user', content: 'מי מקבל כסף מסבתא גם אחרי שאמר "לא צריך"?' }, { role: 'assistant', content: 'מי מקבל/מקבלת כסף מסבתא גם אחרי שאמר/אמרה "לא צריך"?' },
+      { role: 'user', content: masculine(text) }]));
+    if (!out || !/[א-ת]/.test(out)) return json(503, { error: 'ההמרה לא הצליחה. נסו שוב או כתבו ידנית עם קו נטוי.' });
+    return json(200, { text: out.slice(0, 160) });
+  }
+}
+
 /* ---------- admin sign-in (same rules as the Netlify version) ---------- */
 const adminCookie = '__Host-mh-admin';
 const life = 400 * 86400;
@@ -449,13 +531,15 @@ function validKey(request) {
   const key = request.headers.get('authorization') || '';
   return key.startsWith('Bearer ') && timingSafeEqual(Buffer.from(hash(key.slice(7))), Buffer.from(digest));
 }
-async function adminRequest(stats, a, request) {
+async function adminRequest(stats, a, request, env) {
+  const ai = a.action === 'translate' || a.action === 'gender';
   const file = request.headers.has('authorization');
   const trusted = request.headers.get('X-MH-Admin') === '1' && ['same-origin', null].includes(request.headers.get('sec-fetch-site'));
   const logout = a.action === 'logout' || a.action === 'logoutAll';
   if (file && !logout) {
     if (!validKey(request)) return json(401, { error: 'קובץ הגישה אינו תקין' });
     if (a.action === 'import') { const res = await stats.importNetlify(a.data); return json(res.status, res.body) }
+    if (ai) return aiAction(env, a);
     const result = await stats.admin(a), res = json(result.status, result.body);
     if (result.status !== 200 || a.action !== 'dashboard' || typeof a.remember !== 'boolean' || !trusted) return res;
     const raw = randomBytes(32).toString('hex'), old = sessionCookie(request);
@@ -468,6 +552,7 @@ async function adminRequest(stats, a, request) {
   if (!session.valid) return attachCookie(json(401, { error: 'נדרשת כניסה מחדש' }), '', false);
   if (logout) return attachCookie(json(200, { ok: true }), '', false);
   if (a.action === 'import') return json(401, { error: 'הייבוא דורש את קובץ הגישה' });
+  if (ai) return session.renew ? attachCookie(await aiAction(env, a), raw, true) : aiAction(env, a);
   const result = await stats.admin(a), res = json(result.status, result.body);
   return session.renew ? attachCookie(res, raw, true) : res;
 }
@@ -485,7 +570,7 @@ async function api(request, env) {
   if (action === 'ping') return json(200, { online: true });
   const stats = env.STATS.get(env.STATS.idFromName('global'));
   try {
-    if (['dashboard', 'manage', 'logout', 'logoutAll', 'import'].includes(action)) return await adminRequest(stats, a, request);
+    if (['dashboard', 'manage', 'logout', 'logoutAll', 'import', 'translate', 'gender'].includes(action)) return await adminRequest(stats, a, request, env);
     if (action === 'shareClick') {
       if (!['roomWA', 'gameWA', 'nativeShare'].includes(a.channel)) return json(400, { error: 'invalid channel' });
       await stats.shareClick(a.channel);
@@ -505,18 +590,16 @@ async function api(request, env) {
   if (action === 'create') {
     const modes = a.modes ?? [a.mode];
     const only = Array.isArray(modes) && modes.length === 1 && modes[0] === 'personal';
-    let adult = false;
+    const total = [15, 30, 60, 100].includes(a.total) ? a.total : 15;
+    let adult = false, questions = [];
     if (!only) {
-      if (!Array.isArray(modes) || !modes.length || modes.length > Object.keys(banks).length ||
-        modes.some(key => typeof key !== 'string' || !own(banks, key)) || new Set(modes).size !== modes.length)
-        return json(400, { error: 'בחרו קטגוריות תקינות' });
-      adult = modes.some(key => banks[key].adult);
+      let drawn;
+      try { drawn = await stats.prepare(modes, total) } catch { return json(503, { error: 'טעינת המאגר נכשלה, נסו שוב' }) }
+      if (drawn.error) return json(400, { error: drawn.error });
+      adult = drawn.adult; questions = drawn.questions;
     }
     adult ||= (only || a.mixCustom !== false) && a.allow18 === true;
     if (adult && a.adult !== true) return json(403, { ageRequired: true, error: AGE_ERROR });
-    const total = [15, 30, 60, 100].includes(a.total) ? a.total : 15;
-    let questions;
-    try { questions = only ? [] : await stats.deck(modes, total) } catch { return json(503, { error: 'טעינת המאגר נכשלה, נסו שוב' }) }
     if (!only && !questions.length) return json(400, { error: 'אין שאלות פעילות בבחירה הזו. בחרו קטגוריה אחרת' });
     const seeds = [];
     if (only || a.mixCustom !== false) {
