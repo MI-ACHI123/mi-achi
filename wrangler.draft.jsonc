@@ -1,0 +1,19 @@
+{
+  // Draft site: same code, its own address and its own data. Deploy with: npx wrangler deploy -c wrangler.draft.jsonc
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mi-hachi-draft",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "SITE_URL=https://mi-hachi-draft.nihi-2b9.workers.dev node build-cf.cjs" },
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "STATS", "class_name": "Stats" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Stats"] }],
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}

@@ -4,15 +4,15 @@ self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url);
- if(r.method!=='GET'||r.mode!=='navigate'||u.origin!==self.location.origin||!/^\/(?:index(?:\.html)?|en(?:\.html)?)?\/?$/.test(u.pathname))return;
+ if(r.method!=='GET'||r.mode!=='navigate'||u.origin!==self.location.origin||!/^\/(?:index(?:\.html)?|(?:en|es|ar)(?:\.html)?)?\/?$/.test(u.pathname))return;
  event.respondWith((async()=>{
   const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
   try{
    const res=await fetch(r,{signal:c.signal});
    if(res.status<500)return res;
   }catch{}finally{clearTimeout(t)}
-  let en=u.pathname.startsWith('/en');
-  const doc=en?pages.en:pages.he.replace('<script>',"<script>if(localStorage.getItem('mh-language')==='en'&&new URLSearchParams(location.search).get('lang')!=='he')location.replace('/en.html'+location.search);");
+  let en=/^\/(en|es|ar)/.test(u.pathname);
+  const doc=en?pages.en:pages.he.replace('<script>',"<script>if(({en:1,es:1,ar:1})[localStorage.getItem('mh-language')]&&new URLSearchParams(location.search).get('lang')!=='he')location.replace('/'+localStorage.getItem('mh-language')+'.html'+location.search);");
   return new Response(doc,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
  })())
 })

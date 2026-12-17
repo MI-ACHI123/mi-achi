@@ -39,12 +39,12 @@
 <select id="kind" aria-label="סוג המשוב" onchange="showReviews()"><option value="">כל המשובים</option><option value="good">מה אהבו</option><option value="improve">מה לשפר</option></select>
 <div id="reviewList" style="margin-top:12px"></div></details></section><section><details id="recommend"><summary style="cursor:pointer;font-size:20px;font-weight:bold">📁 המלצות מהשחקנים <span class="tag" id="badge"></span></summary><p class="hint">ההמלצות ממתינות לבדיקה. רק לאחר בחירת קטגוריה ושמירה הן יופיעו בחדרים חדשים. הסירו פרטים מזהים לפני אישור.</p><div id="ideas"></div></details></section><section id="cats"><div class="row"><h2>🗂️ קטגוריות שהוספת</h2><button class="primary" onclick="editCategory()">＋ קטגוריה חדשה</button></div><p class="hint">קטגוריה חדשה מופיעה לשחקנים רק כשיש בה לפחות 10 שאלות פעילות. מוסיפים לה שאלות בכפתור "＋ שאלה לקטגוריה".</p><div id="catList"></div></section><section><div class="row"><h2>מאגר השאלות</h2><button class="primary" onclick="edit()">＋ שאלה חדשה</button><button onclick="downloadCsv()">ייצוא CSV לאקסל</button></div><p class="hint">אהבתי = נקודה, ככה ככה = חצי נקודה, לא אהבתי = אפס. פחות מ־40% אהדה אחרי 30 דירוגים מעבירים שאלה לארכיון. החזרה ידנית משאירה אותה פעילה. שינויים יחולו בחדרים חדשים.</p>
 <div class="row" id="filters"><input type="search" id="search" placeholder="חיפוש בשאלות" aria-label="חיפוש"><select id="category" aria-label="קטגוריה"></select><select id="status" aria-label="מצב"><option value="">כל המצבים</option><option value="live">פעילות</option><option value="weak">לשיפור</option><option value="archive">ארכיון</option><option value="new">פחות מ־30 דירוגים</option></select><select id="sort" aria-label="סדר"><option value="votes">הרבה דירוגים</option><option value="top">אהובות תחילה</option><option value="low">חלשות תחילה</option></select></div><p id="count" class="hint"></p></section><div id="entries"></div><div id="pager" class="row"></div></div>
-<dialog id="editor"><h2 id="title"></h2><select id="mode" aria-label="קטגוריית השאלה"></select><label>עברית<textarea dir="rtl" maxlength="160" rows="4" id="question" aria-label="נוסח השאלה"></textarea></label><div id="forms"></div><button onclick="genderize()" style="margin-bottom:12px">⚥ הצע ניסוח לשני המינים</button><label>אנגלית<textarea rows="3" dir="ltr" maxlength="160" id="enText"></textarea></label><div class="row"><button onclick="translateQuestion('he')">תרגום לאנגלית</button><button onclick="translateQuestion('en')">תרגום לעברית</button></div><p id="translationNote" role="status" style="color:#443584;font-size:14px;margin-top:10px"></p><button id="downloadModel" hidden>הורדה ותרגום במכשיר</button><p class="hint" id="info"></p><p id="editorError"></p><div class="row"><button class="teal" onclick="save()">שמירה</button><button onclick="$('editor').close()">ביטול</button></div></dialog>
+<dialog id="editor"><h2 id="title"></h2><select id="mode" aria-label="קטגוריית השאלה"></select><label>עברית<textarea dir="rtl" maxlength="160" rows="4" id="question" aria-label="נוסח השאלה"></textarea></label><div id="forms"></div><button onclick="genderize()" style="margin-bottom:12px">⚥ הצע ניסוח לשני המינים</button><label>אנגלית<textarea rows="3" dir="ltr" maxlength="160" id="enText"></textarea></label><div class="row"><button onclick="translateQuestion('he')">תרגום לאנגלית</button><button onclick="translateQuestion('en')">תרגום לעברית</button></div><label>ספרדית<textarea rows="2" dir="ltr" maxlength="160" id="esText"></textarea></label><label>ערבית<textarea rows="2" dir="rtl" maxlength="160" id="arText"></textarea></label><div class="row"><button onclick="translateTo('es')">תרגום לספרדית</button><button onclick="translateTo('ar')">תרגום לערבית</button></div><p class="hint">בערבית אפשר לכתוב זכר/נקבה עם קו נטוי, למשל سينسى/ستنسى.</p><p id="translationNote" role="status" style="color:#443584;font-size:14px;margin-top:10px"></p><button id="downloadModel" hidden>הורדה ותרגום במכשיר</button><p class="hint" id="info"></p><p id="editorError"></p><div class="row"><button class="teal" onclick="save()">שמירה</button><button onclick="$('editor').close()">ביטול</button></div></dialog>
 <dialog id="catEditor"><h2 id="catTitle">קטגוריה חדשה</h2>
 <label>אימוג'י<input id="catEmoji" maxlength="8" placeholder="🎓" style="max-width:110px"></label>
 <label>שם בעברית<input id="catName" maxlength="40" placeholder="סטודנטים"></label>
 <label>שם באנגלית<input id="catEn" dir="ltr" maxlength="40" placeholder="Students"></label>
-<button onclick="translateCategory()">תרגום לאנגלית</button>
+<label>שם בספרדית<input id="catEs" dir="ltr" maxlength="40" placeholder="Estudiantes"></label><label>שם בערבית<input id="catAr" dir="rtl" maxlength="40" placeholder="طلاب"></label><button onclick="translateCategory()">תרגום לכל השפות</button>
 <label class="remember" style="margin:14px 0"><input id="catAdult" type="checkbox">קטגוריה לגיל 18+</label>
 <p id="catNote" role="status" style="color:#443584;font-size:14px"></p><p id="catError" style="color:#a3213a"></p>
 <div class="row"><button class="teal" onclick="saveCategory()">שמירה</button><button onclick="$('catEditor').close()">ביטול</button></div></dialog></main>
@@ -78,7 +78,7 @@ async function loadData(change,restore=false){
  data=x;
  showReviews();const ideas=Object.entries(x.inbox||{}).reverse();
  $('badge').textContent=ideas.length;
- $('ideas').innerHTML=ideas.map(([id,v])=>`<article><small>${esc(v.day)} · ${v.lang==='en'?'English':'עברית'}</small><h3 dir="auto">${esc(v.q)}</h3>${bothForms(v.q)}<div class="row"><button class="teal" onclick="adopt('${id}')">בדיקה והוספה</button><button onclick="if(confirm('לדחות את ההמלצה?'))loadData({op:'dismiss',idea:'${id}'})">דחייה</button></div></article>`).join('')||'אין המלצות חדשות';$('notice').textContent='';$('login').hidden=true;$('dash').hidden=$('logout').hidden=false;$('editor').close();$('catEditor').close();
+ $('ideas').innerHTML=ideas.map(([id,v])=>`<article><small>${esc(v.day)} · ${({he:'עברית',en:'English',es:'Español',ar:'العربية'})[v.lang]||'עברית'}</small><h3 dir="auto">${esc(v.q)}</h3>${bothForms(v.q)}<div class="row"><button class="teal" onclick="adopt('${id}')">בדיקה והוספה</button><button onclick="if(confirm('לדחות את ההמלצה?'))loadData({op:'dismiss',idea:'${id}'})">דחייה</button></div></article>`).join('')||'אין המלצות חדשות';$('notice').textContent='';$('login').hidden=true;$('dash').hidden=$('logout').hidden=false;$('editor').close();$('catEditor').close();
  const previous=$('category').value;
  $('mode').innerHTML=Object.entries(x.categories).map(([k,t])=>'<option value="'+k+'">'+esc(t)+'</option>').join('');
  $('category').innerHTML='<option value="">כל הקטגוריות</option>'+$('mode').innerHTML;$('category').value=previous;
@@ -92,7 +92,7 @@ function showReviews(){
  const kind=$('kind').value;
  const reviews=Object.values(data.reviews||{}).reverse().filter(r=>!kind||r[kind]);
  $('reviewCount').textContent=reviews.length;
- $('reviewList').innerHTML=reviews.map(r=>'<article style="margin-bottom:10px"><small>'+esc(r.day)+' · '+(r.lang==='en'?'English':'עברית')+'</small>'+
+ $('reviewList').innerHTML=reviews.map(r=>'<article style="margin-bottom:10px"><small>'+esc(r.day)+' · '+(({he:'עברית',en:'English',es:'Español',ar:'العربية'})[r.lang]||'עברית')+'</small>'+
  (kind!=='improve'&&r.good?'<h3 style="color:#047669">מה אהבו</h3><p dir="auto">'+esc(r.good)+'</p>':'')+
  (kind!=='good'&&r.improve?'<h3 style="color:#6340ae">מה לשפר</h3><p dir="auto">'+esc(r.improve)+'</p>':'')+'</article>').join('')||'אין משובים להצגה';
 }
@@ -141,7 +141,7 @@ function render(){
 }
 function move(n){page+=n;render();$('filters').scrollIntoView()}
 let idea='';
-let sequence=0, worker,workerLang, inputs=['question','enText'];
+let sequence=0, worker,workerLang, inputs=['question','enText','esText','arText'];
 const note=text=>$('translationNote').textContent=text;
 function resetTranslation(){
  sequence++;note('');$('downloadModel').hidden=true;
@@ -153,6 +153,7 @@ for(const field of inputs)$(field).addEventListener('input',()=>{
 $('editor').addEventListener('close',()=>{if(!$('editor').open)resetTranslation()});
 function adopt(id){
  edit();idea=id;const v=data.inbox[id];$('title').textContent='בדיקת המלצה';$('info').textContent='בדקו את שני הנוסחים ואת התאמת הקטגוריה לגיל השחקנים.';
+ if(v.lang==='es'||v.lang==='ar'){$(v.lang+'Text').value=v.q;note('מתרגם לעברית…');const id=++sequence;serverAsk('translate',{source:v.lang,target:'he',text:v.q}).then(t=>{if(id===sequence){$('question').value=t;formsPreview();note('בדקו את הנוסח בעברית והוסיפו גם אנגלית לפני האישור.')}}).catch(()=>{if(id===sequence)note('התרגום לא הצליח. מלאו ידנית.')});return}
  const he=(v.q.match(/[א-ת]/g)||[]).length,en=(v.q.match(/[A-Za-z]/g)||[]).length;
  const source=he===en?(v.lang==='en'?'en':'he'):he>en?'he':'en';
  $(source==='he'?'question':'enText').value=v.q;formsPreview();
@@ -246,16 +247,23 @@ function renderCategories(){
  $('catList').innerHTML=list.map(c=>{const ready=!c.hidden&&c.active>=c.min,state=c.hidden?'מוסתרת מהשחקנים':ready?'מופיעה לשחקנים':'חסרות '+(c.min-c.active)+' שאלות כדי להופיע';
   return `<article style="margin-bottom:10px"><div class="row"><h3 style="margin:0">${esc(c.title)}${c.adult?' · 18+':''}</h3><span class="tag ${c.hidden?'hidden':ready?'active':'weak'}">${state}</span></div><small dir="ltr">${esc(c.en||'—')}</small><small>${c.active} שאלות פעילות</small><div class="row"><button onclick="addToCategory('${c.key}')">＋ שאלה לקטגוריה</button><button onclick="editCategory('${c.key}')">עריכה</button><button onclick="loadData({op:'${c.hidden?'category-show':'category-hide'}',cat:'${c.key}'})">${c.hidden?'הצגה לשחקנים':'הסתרה מהשחקנים'}</button></div></article>`}).join('')||'<p class="hint">עדיין לא הוספת קטגוריות.</p>'
 }
-function editCategory(key){catKey=key||'';const c=(data.custom||[]).find(x=>x.key===key),[e,n]=splitEmoji(c?.title);$('catEmoji').value=e;$('catName').value=c?n:'';$('catEn').value=c?splitEmoji(c.en)[1]:'';$('catAdult').checked=!!c?.adult;$('catTitle').textContent=c?'עריכת קטגוריה':'קטגוריה חדשה';$('catNote').textContent='';$('catError').textContent='';$('catEditor').showModal()}
-async function translateCategory(){const text=$('catName').value.trim();if(!text){$('catNote').textContent='כתבו קודם שם בעברית.';return}$('catNote').textContent='מתרגם…';try{$('catEn').value=await serverAsk('translate',{source:'he',text});$('catNote').textContent='בדקו את התרגום ותקנו אם צריך.'}catch(e){$('catNote').textContent=e.message||'התרגום לא הצליח. מלאו ידנית.'}}
-function saveCategory(){if($('catName').value.trim().length<2){$('catError').textContent='כתבו שם קטגוריה בעברית.';return}loadData({op:catKey?'category-edit':'category-add',cat:catKey||undefined,title:$('catName').value,emoji:$('catEmoji').value,en:$('catEn').value,adult:$('catAdult').checked})}
+function editCategory(key){catKey=key||'';const c=(data.custom||[]).find(x=>x.key===key),[e,n]=splitEmoji(c?.title);$('catEmoji').value=e;$('catName').value=c?n:'';$('catEn').value=c?splitEmoji(c.en)[1]:'';$('catEs').value=c?splitEmoji(c.es)[1]:'';$('catAr').value=c?splitEmoji(c.ar)[1]:'';$('catAdult').checked=!!c?.adult;$('catTitle').textContent=c?'עריכת קטגוריה':'קטגוריה חדשה';$('catNote').textContent='';$('catError').textContent='';$('catEditor').showModal()}
+async function translateCategory(){const text=$('catName').value.trim();if(!text){$('catNote').textContent='כתבו קודם שם בעברית.';return}$('catNote').textContent='מתרגם…';let failed=0;for(const [l,box] of [['en','catEn'],['es','catEs'],['ar','catAr']]){try{$(box).value=await serverAsk('translate',{source:'he',target:l,text})}catch{failed++}}$('catNote').textContent=failed?'חלק מהתרגומים לא הצליחו. מלאו אותם ידנית.':'בדקו את התרגומים ותקנו אם צריך.'}
+function saveCategory(){if($('catName').value.trim().length<2){$('catError').textContent='כתבו שם קטגוריה בעברית.';return}loadData({op:catKey?'category-edit':'category-add',cat:catKey||undefined,title:$('catName').value,emoji:$('catEmoji').value,en:$('catEn').value,es:$('catEs').value,ar:$('catAr').value,adult:$('catAdult').checked})}
+async function translateTo(l){
+ const text=$('question').value.trim();if(!text){note('כתבו קודם שאלה בעברית.');return}
+ const box=$(l+'Text');if(box.value.trim()&&!confirm('להחליף את הנוסח הקיים בתרגום חדש?'))return;
+ const id=++sequence;note('מתרגם…');
+ try{const out=await serverAsk('translate',{source:'he',target:l,text});if(id!==sequence||!$('editor').open)return;box.value=out;note('התרגום מוכן לבדיקה. אפשר לערוך לפני השמירה.')}
+ catch(e){if(id===sequence)note(e.message||'התרגום לא הצליח. מלאו ידנית.')}
+}
 function addToCategory(key){edit();$('mode').value=key}
-function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=!!c;$('mode').value=c?.mode||$('category').value||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'הנוסח הקודם יישמר בארכיון עם הדירוגים. הנוסח החדש יתחיל ללא דירוגים.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();$('editor').showModal()}
+function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=!!c;$('mode').value=c?.mode||$('category').value||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('esText').value=c?.es||'';$('arText').value=c?.ar||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'הנוסח הקודם יישמר בארכיון עם הדירוגים. הנוסח החדש יתחיל ללא דירוגים.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();$('editor').showModal()}
 function save(){
  const he=$('question').value.trim(),en=$('enText').value.trim();
  if(idea&&(!/[א-ת]/.test(he)||!/[a-z]/i.test(en))){$('editorError').textContent='לפני אישור ההמלצה יש למלא נוסח בעברית ובאנגלית.';return}
- if(he.length>160||en.length>160){$('editorError').textContent='עד 160 תווים בכל שפה.';return}
- sequence++;loadData({op:selected?'edit':'add',key:selected,mode:$('mode').value,q:$('question').value,idea,en:$('enText').value})}
+ if([he,en,$('esText').value.trim(),$('arText').value.trim()].some(t=>t.length>160)){$('editorError').textContent='עד 160 תווים בכל שפה.';return}
+ sequence++;loadData({op:selected?'edit':'add',key:selected,mode:$('mode').value,q:$('question').value,idea,en:$('enText').value,es:$('esText').value,ar:$('arText').value})}
 function toggle(key){const c=data.rows.find(x=>x.key===key);if(confirm((arch(c)?'להחזיר למשחק? ':'להסתיר מהמשחק? ')+c.q))loadData({op:arch(c)?'restore':'hide',key})}
 function downloadCsv(){const csv=[['קטגוריה','שאלה','אהבו','ככה ככה','לא אהבו','אהדה','מצב'],...list.map(c=>[data.categories[c.mode],c.q,c.up,c.mid,c.down,percent(c.points,c.total),label[c.status]])].map(row=>row.map(x=>'"'+String(x).replace(/^([=+@\-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='mi-hachi.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 if(typeof window.addEventListener==='function'){

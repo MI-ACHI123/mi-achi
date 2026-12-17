@@ -27,7 +27,7 @@ main{padding:14px 16px 22px;max-width:485px}header{position:relative;background:
 header h1{font-size:clamp(48px,9vh,80px);letter-spacing:-2px;line-height:1;margin:6px auto 10px;font-weight:1000;text-shadow:0 5px 0 #30036c,0 8px 9px #280557}
 #jewel{display:block;width:clamp(82px,15vh,130px);margin:auto;filter:drop-shadow(0 6px 4px #370674);animation:bob 4s infinite ease-in-out}
 @keyframes bob{50%{transform:translateY(-4px) rotate(4deg)}}@media(prefers-reduced-motion:reduce){#jewel{animation:none}}
-.conf{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}#top,#foot{display:flex;justify-content:space-between;align-items:center;gap:10px}#top button,#foot button{font-size:14px;border:1px solid #ffffff85;background:#2c08563d;color:white;border-radius:32px;width:auto;min-height:38px;padding:7px 14px;margin:0}
+.conf{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}#top,#foot{display:flex;justify-content:space-between;align-items:center;gap:10px}#top select{font:inherit;font-size:14px;border:1px solid #ffffff85;background:#2c08563d;color:white;border-radius:32px;min-height:38px;padding:7px 12px;margin:0;width:auto}#top select option{color:#1e1552;background:white}#top button,#foot button{font-size:14px;border:1px solid #ffffff85;background:#2c08563d;color:white;border-radius:32px;width:auto;min-height:38px;padding:7px 14px;margin:0}
 #foot{flex-direction:column;margin-top:18px}#foot small,.motto{font-size:13px;color:#fff;opacity:.93;text-align:center}
 #app{border-radius:30px;box-shadow:0 14px 32px #19004566}
 #app input:not([type=checkbox]){background:#f2f1ff;border:2px solid #dddafc;color:#292456;font-weight:bold}
@@ -45,16 +45,16 @@ header h1{font-size:clamp(48px,9vh,80px);letter-spacing:-2px;line-height:1;margi
 #menu svg{width:27px;height:27px}#back{background:#f1edff;color:#502a88;width:auto;margin:0 0 14px;padding:8px 15px}#proposal{width:min(92vw,420px)}#proposal label{display:block;line-height:1.5;margin:12px auto}#proposal input{width:auto}#ideaError{color:#a21e2b}.motto{color:#5a4977;display:block}
 body:not(.landing) header{padding:0 0 12px;font-size:14px}body:not(.landing) h1{font-size:34px}body:not(.landing) #jewel{width:50px}body:not(.landing) .conf,body:not(.landing) #foot{display:none}
 #app{overflow-wrap:anywhere}#app h2{font-size:clamp(21px,5vw,26px)}
-html[lang=en] h1{font-size:clamp(32px,8.3vw,46px);letter-spacing:-1.5px}
+html[lang=en] h1,html[lang=es] h1{font-size:clamp(32px,8.3vw,46px);letter-spacing:-1.5px}
 @media(max-height:690px){.landing #jewel{width:66px}.landing h1{font-size:43px}.landing header{padding:3px 0 12px;font-size:17px}.landing #app{padding:17px}.landing #foot{margin-top:10px}#menu button.hero{padding:11px}}
 #network{border:none;border-radius:28px;padding:24px;margin:auto;width:min(380px,90vw);box-sizing:border-box;background:linear-gradient(140deg,#4611a0,#6624c8 65%,#106578);color:white;text-align:center;box-shadow:0 15px 60px #16023277;font:17px Arial,sans-serif}
 #network::backdrop{background:#170736bb;backdrop-filter:blur(5px)}
 #network h2{font-size:24px;margin:12px 0 8px}#network p{line-height:1.45;margin:10px 0}#network small{display:block;color:#e9e4ff;font-size:14px}
 #network button{background:#39f4d2;color:#1e1552;border:0;border-radius:15px;font:700 17px Arial,sans-serif;width:100%;padding:14px;cursor:pointer;margin:18px 0 0}
 #network svg{width:86px;height:70px;stroke:#ffde50;fill:none;stroke-linecap:round;stroke-width:6}
-@media(prefers-reduced-motion:no-preference){#network path{animation:signal 1.6s ease-in-out infinite alternate}#network path:nth-child(2){animation-delay:.3s}#network path:nth-child(3){animation-delay:.6s}@keyframes signal{from{opacity:.22}to{opacity:1}}}#experience label{font-weight:bold;display:block}#experience textarea{margin:6px 0 14px;resize:vertical}#reviewError{color:#a21e2b}#experience{width:min(420px,92vw)}#reviewBtn{background:#6525c9;color:white}@font-face{font-family:MHDisplay;src:url('/mh-title.woff') format('woff');font-weight:700;font-display:swap}header h1,html[lang=en] header h1{font-family:MHDisplay,Arial,sans-serif;font-weight:700;-webkit-text-stroke:.025em;letter-spacing:0;white-space:nowrap}
-html[lang=en] header h1{font-size:min(10vw,49px)}
-html[lang=en] body:not(.landing) header h1{font-size:min(8vw,34px)}#audioSettings{width:min(385px,91vw)}#audioSettings label{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:bold}#audioSettings input{accent-color:#6625bf}#audioSettings input[type=checkbox]{width:23px;height:23px;margin:0}#audioSettings output{margin-inline-start:auto;color:#6220c0}#burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}#burst i{position:absolute;width:8px;height:15px;top:-20px;animation:rain 1.65s ease-in forwards}@keyframes rain{to{transform:translate(30px,108vh) rotate(720deg)}}#countdown{font-size:78px;text-align:center;font-weight:bold;color:#6822bf}#menu .writeHint{margin:2px 0 0;color:#62269b;font-size:14px;text-align:center;font-weight:800}
+@media(prefers-reduced-motion:no-preference){#network path{animation:signal 1.6s ease-in-out infinite alternate}#network path:nth-child(2){animation-delay:.3s}#network path:nth-child(3){animation-delay:.6s}@keyframes signal{from{opacity:.22}to{opacity:1}}}#experience label{font-weight:bold;display:block}#experience textarea{margin:6px 0 14px;resize:vertical}#reviewError{color:#a21e2b}#experience{width:min(420px,92vw)}#reviewBtn{background:#6525c9;color:white}@font-face{font-family:MHDisplay;src:url('/mh-title.woff') format('woff');font-weight:700;font-display:swap}header h1,html[lang=en] header h1,html[lang=es] header h1{font-family:MHDisplay,Arial,sans-serif;font-weight:700;-webkit-text-stroke:.025em;letter-spacing:0;white-space:nowrap}
+html[lang=en] header h1,html[lang=es] header h1{font-size:min(10vw,49px)}
+html[lang=en] body:not(.landing) header h1,html[lang=es] body:not(.landing) header h1{font-size:min(8vw,34px)}#audioSettings{width:min(385px,91vw)}#audioSettings label{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:bold}#audioSettings input{accent-color:#6625bf}#audioSettings input[type=checkbox]{width:23px;height:23px;margin:0}#audioSettings output{margin-inline-start:auto;color:#6220c0}#burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}#burst i{position:absolute;width:8px;height:15px;top:-20px;animation:rain 1.65s ease-in forwards}@keyframes rain{to{transform:translate(30px,108vh) rotate(720deg)}}#countdown{font-size:78px;text-align:center;font-weight:bold;color:#6822bf}#menu .writeHint{margin:2px 0 0;color:#62269b;font-size:14px;text-align:center;font-weight:800}
 #menu .smallActions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 #menu .smallActions button{font-size:14px;width:auto;padding:10px 6px;margin:4px 0 0;min-height:44px}
 #gameShare{display:inline-flex;gap:6px;align-items:center;background:#f1ebff;color:#542894}
@@ -70,7 +70,7 @@ html[lang=en] body:not(.landing) header h1{font-size:min(8vw,34px)}#audioSetting
 @media(prefers-reduced-motion:no-preference){#writeTip{animation:tipIn .28s ease-out}.writeCard i{display:inline-block;animation:pencil 2.8s ease-in-out infinite;font-style:normal}}
 @keyframes tipIn{from{opacity:0;transform:translate(-50%,-12px)}}
 @keyframes pencil{12%{transform:rotate(-14deg)}24%{transform:rotate(10deg)}36%,100%{transform:rotate(0)}}
-.slashHint{display:block;margin:4px 0 6px;line-height:1.5}.forms:empty{display:none}.forms{display:flex;flex-direction:column;gap:3px;background:#f3efff;color:#3b2a74;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14px;text-align:start}html[lang=en] .slashHint,html[lang=en] .forms{display:none}</style><dialog id="audioSettings" aria-labelledby="soundHeading"><h2 id="soundHeading">הגדרות שמע</h2><label><input id="fxSwitch" type="checkbox" onchange="audioParty.change()"> אפקטים קוליים</label><label><input id="musicSwitch" type="checkbox" onchange="audioParty.change()"> מוזיקה בחדר ההמתנה</label><label for="level">עוצמת השמע <output id="value"></output></label><input type="range" id="level" min="0" max="100" step="1" oninput="audioParty.change()"><p><small>ההעדפות נשמרות במכשיר הזה</small></p><form method="dialog"><button>סגירה</button></form></dialog><div id="burst" aria-hidden="true"></div><dialog id="network" aria-labelledby="netTitle" oncancel="event.preventDefault()"><svg aria-hidden="true" viewBox="0 0 90 70"><path d="M7 21Q45 -8 83 21"/><path d="M19 35Q45 14 71 35"/><path d="M31 48Q45 36 59 48"/><circle cx="45" cy="60" r="4" fill="#39f4d2" stroke="none"/></svg><h2 id="netTitle">רגע, החיבור נקטע</h2><p id="netText">בדקו שה־Wi-Fi או הנתונים הסלולריים פועלים. אפשר גם לנסות לעבור ביניהם.</p><small role="status" id="netHint">מנסים להתחבר מחדש אוטומטית…</small><button id="retry" onclick="retryConnection()">ניסיון חוזר</button></dialog>
+.slashHint{display:block;margin:4px 0 6px;line-height:1.5}.forms:empty{display:none}.forms{display:flex;flex-direction:column;gap:3px;background:#f3efff;color:#3b2a74;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14px;text-align:start}html[lang=en] .slashHint,html[lang=en] .forms,html[lang=es] .slashHint,html[lang=es] .forms{display:none}</style><dialog id="audioSettings" aria-labelledby="soundHeading"><h2 id="soundHeading">הגדרות שמע</h2><label><input id="fxSwitch" type="checkbox" onchange="audioParty.change()"> אפקטים קוליים</label><label><input id="musicSwitch" type="checkbox" onchange="audioParty.change()"> מוזיקה בחדר ההמתנה</label><label for="level">עוצמת השמע <output id="value"></output></label><input type="range" id="level" min="0" max="100" step="1" oninput="audioParty.change()"><p><small>ההעדפות נשמרות במכשיר הזה</small></p><form method="dialog"><button>סגירה</button></form></dialog><div id="burst" aria-hidden="true"></div><dialog id="network" aria-labelledby="netTitle" oncancel="event.preventDefault()"><svg aria-hidden="true" viewBox="0 0 90 70"><path d="M7 21Q45 -8 83 21"/><path d="M19 35Q45 14 71 35"/><path d="M31 48Q45 36 59 48"/><circle cx="45" cy="60" r="4" fill="#39f4d2" stroke="none"/></svg><h2 id="netTitle">רגע, החיבור נקטע</h2><p id="netText">בדקו שה־Wi-Fi או הנתונים הסלולריים פועלים. אפשר גם לנסות לעבור ביניהם.</p><small role="status" id="netHint">מנסים להתחבר מחדש אוטומטית…</small><button id="retry" onclick="retryConnection()">ניסיון חוזר</button></dialog>
 <dialog id="experience" dir="rtl" aria-labelledby="gameRating"><h2 id="gameRating">איך היה לכם במשחק?</h2><p>אפשר למלא רק שדה אחד. המשוב יגיע למנהל המשחק בלי שם השחקן. אין לכלול פרטים מזהים.</p>
 <label for="good">💚 מה אהבתם?</label><textarea id="good" rows="3" maxlength="500" dir="auto"></textarea>
 <label for="improve">💡 מה כדאי לשפר?</label><textarea id="improve" rows="3" maxlength="500" dir="auto"></textarea>
@@ -78,7 +78,7 @@ html[lang=en] body:not(.landing) header h1{font-size:min(8vw,34px)}#audioSetting
 <dialog id="catalog" dir="rtl"><button onclick="this.parentNode.close()">סגירה</button><h2>כל השאלות</h2><div id="list"></div><button onclick="this.parentNode.close()">סגירה</button></dialog>
 <dialog id="writer" dir="rtl"><h2>שאלה אישית</h2><p>עד 5 שאלות לכל שחקן. שם הכותב לא יוצג. כתבו בלי פרטים מזהים.</p><textarea rows="3" maxlength="140" placeholder="מי ישכנע/תשכנע את כולנו לצאת ואז יירדם/תירדם בדרך?" id="draft"></textarea><small class="slashHint">כדי שהשאלה תתאים לכולם, מילה שמשתנה בזכר ובנקבה כותבים עם קו נטוי: <b>ישכח/תשכח</b>, <b>עצלן/עצלנית</b>.</small><div class="forms" id="draftForms" aria-live="polite"></div><small>אפשר להצביע לכולם. לדוגמה, <span id="draftExample">מי יחכה/תחכה להודעה עד הבוקר?</span></small><label id="mature"><input type="checkbox" id="explicit"> שאלה לגיל 18 ומעלה</label><p id="feedback" role="alert"></p><button onclick="send('submit',{q:el('draft').value,explicit:el('explicit').checked})">שליחת שאלה</button><button class="alt" onclick="el('writer').close()">ביטול</button></dialog><dialog id="proposal" dir="rtl"><h2>המלצה על שאלה</h2><p>אם נבחר בשאלה שלך, היא עשויה להופיע במשחקים אחרים בלי השם שלך. אין לכלול שמות או פרטים מזהים.</p><textarea rows="4" maxlength="150" dir="auto" id="suggestion" placeholder="כתבו כאן שאלה אחת"></textarea><small class="slashHint">כדי שהשאלה תתאים לכולם, מילה שמשתנה בזכר ובנקבה כותבים עם קו נטוי: <b>ישכח/תשכח</b>, <b>עצלן/עצלנית</b>.</small><div class="forms" id="suggestionForms" aria-live="polite"></div><label><input type="checkbox" id="allowUse"> אני <span id="consentVerb">מסכים/ה</span> שהשאלה תועבר לבדיקה ותוכל להופיע במשחקים אחרים.</label><p role="alert" id="ideaError"></p><button onclick="propose()">שליחת המלצה</button><button class="alt" onclick="el('proposal').close()">ביטול</button></dialog><dialog id="shareGameDialog"><h2>שיתוף המשחק</h2><input readonly id="publicLink" dir="ltr" aria-label="קישור למשחק"><button onclick="copyGame()">העתקת קישור למשחק</button><a id="whatsGame" onclick="shareClick('gameWA')" target="_blank" rel="noopener noreferrer">שיתוף בוואטסאפ</a><p id="copyStatus" role="status"></p><form method="dialog"><button class="alt">סגירה</button></form></dialog>
 <button hidden id="writeTip" onclick="openWriter()"><strong>💡 יש לכם שאלה שתפיל את החברים?</strong><small>לחצו כאן כדי להוסיף אותה למשחק</small></button>
-<main><nav id="top"><button id="lang" onclick="switchLanguage()">◎ English</button><button id="sound" aria-haspopup="dialog" onclick="el('audioSettings').showModal()">🔇 צלילים כבויים</button></nav><header>
+<main><nav id="top"><select id="lang" aria-label="Language · שפה · Idioma · اللغة" onchange="switchLanguage(this.value)"><option value="he">◎ עברית</option><option value="en">◎ English</option><option value="es">◎ Español</option><option value="ar">◎ العربية</option></select><button id="sound" aria-haspopup="dialog" onclick="el('audioSettings').showModal()">🔇 צלילים כבויים</button></nav><header>
 <svg aria-hidden="true" viewBox="0 0 400 210" class="conf" fill="#ffdd46"><path id="star" d="M82 25q0 14 12 15-12 1-12 15 0-14-12-15 12-1 12-15"/><use href="#star" x="234" y="28"/><use href="#star" x="-38" y="110"/><use href="#star" x="272" y="92"/><g fill="none" stroke-width="7" stroke-linecap="round"><path stroke="#00f7df" d="M16 37q7-14 16 0t16 0M353 166q7-14 16 0t16 0"/><path stroke="#ff6edc" d="M338 22q0 11 12 8t12 9M80 177q13 0 9-12t13-10"/><path stroke="#ffdb36" d="M123 57l-12-15m4 31-19-4m185-12 13-14m-5 28 19-4"/></g></svg>
 <svg id="jewel" aria-hidden="true" viewBox="0 0 160 114"><defs><linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff47f"/><stop offset=".42" stop-color="#ffcf08"/><stop offset=".72" stop-color="#ffa20c"/><stop offset="1" stop-color="#bc5100"/></linearGradient><radialGradient id="orb" cx=".34" cy=".26" r=".77"><stop stop-color="#fff"/><stop offset=".3" stop-color="#fff271"/><stop offset=".72" stop-color="#ffbd00"/><stop offset="1" stop-color="#eb7c06"/></radialGradient></defs><g transform="rotate(8 80 55)"><path fill="url(#gold)" stroke="#ffde4f" stroke-width="3" d="M29 88L10 32Q58 78 80 10Q103 76 150 32L130 88Q80 71 29 88Z"/><ellipse cx="80" cy="89" rx="51" ry="14" fill="#ac4700" stroke="url(#orb)" stroke-width="7"/><g fill="url(#orb)"><circle cx="12" cy="30" r="11"/><circle cx="80" cy="12" r="11"/><circle cx="148" cy="30" r="11"/></g><path fill="#7921c7" stroke="#ffed84" stroke-width="2" d="M80 36l11 16-11 15-11-15Z M38 54l6 8-6 8-6-8Z M121 54l6 8-6 8-6-8Z"/><path fill="#d590ff" d="M80 38v15H70Z"/></g></svg>
 <h1>מי הכי?</h1>משפחה וחברים</header><dialog id="guide" aria-labelledby="guide-heading" dir="rtl">
@@ -97,25 +97,28 @@ html[lang=en] body:not(.landing) header h1{font-size:min(8vw,34px)}#audioSetting
 <section id="app"></section><p class="error" id="err" role="alert"></p><footer id="foot"><button onclick="el('guide').showModal()">איך משחקים?</button><small>בזכותכם המשחק משתפר מיום ליום</small></footer></main><script>
 /* GAME_DATA */
 const language=document.documentElement.lang;
+// Hebrew and Arabic questions use "masculine/feminine" pairs; English and Spanish are written neutrally.
+const PAGES={he:'/',en:'/en.html',es:'/es.html',ar:'/ar.html'},GENDERED=language==='he'||language==='ar';
 let addressMode='m';
 try{if(localStorage.getItem('mh-address')==='f')addressMode='f'}catch{}
 // "ישכח/תשכח" shows each player the form they chose. Short endings ("שמח/ה", "האקס/ית") are added to the word.
 function genderForm(q,mode){
+ if(language==='ar')return String(q).replace(/([\u0621-\u0652]+)\/([\u0621-\u0652]+)/g,(pair,m,f)=>mode==='m'?m:f);
  const endings={'צריך':'צריכה','אוהב':'אוהבת','האקס':'האקסית','שיכור':'שיכורה','ער':'ערה','מסכים':'מסכימה'},finals={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
  // Keeps a leading ו/ה/ש... that was written only on the masculine word (ועצלן/עצלנית → ועצלנית).
  const lead=(m,f)=>{let p='';while(p.length<2&&m.length-p.length>2&&'והשלבכמ'.includes(m[p.length])&&f[0]!==m[p.length])p+=m[p.length];return p&&f[0]===m[p.length]?p:''};
  return String(q).replace(/([א-ת]+)\/([א-ת]+)/g,(pair,m,f)=>mode==='m'?m:(f.length===1||f==='ית'?endings[m]||m.slice(0,-1)+(finals[m.at(-1)]||m.at(-1))+f:lead(m,f)+f));
 }
 function wording(q){
- if(language!=='he')return q;
+ if(!GENDERED)return q;
  return genderForm(q,addressMode);
 }
 // Live preview under the question boxes, so players see how their question reads for men and for women.
 function updateForms(box){
  const out=document.getElementById(box.id+'Forms');if(!out)return;
- if(language!=='he'){out.innerHTML='';return}
+ if(!GENDERED){out.innerHTML='';return}
  const lines=box.value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
- out.innerHTML=lines.filter(q=>/[א-ת]\/[א-ת]/.test(q)).map(q=>'<span>זכר: '+esc(genderForm(q,'m'))+'</span><span>נקבה: '+esc(genderForm(q,'f'))+'</span>').join('');
+ out.innerHTML=lines.filter(q=>/[\u05d0-\u05ea\u0621-\u0652]\/[\u05d0-\u05ea\u0621-\u0652]/.test(q)).map(q=>'<span>זכר: '+esc(genderForm(q,'m'))+'</span><span>נקבה: '+esc(genderForm(q,'f'))+'</span>').join('');
 }
 document.addEventListener('input',e=>{if(['draft','suggestion','initial'].includes(e.target.id))updateForms(e.target)});
 function chooseForm(mode){
@@ -131,12 +134,13 @@ function updateExamples(){
  el('consentVerb').textContent=wording('מסכים/ה')
 }
 function addressPicker(){
- if(language!=='he')return '';
+ if(!GENDERED)return '';
  return '<div id="address" role="radiogroup" aria-label="לשון פנייה">לשון פנייה'+['m','f'].map(v=>`<label><input type="radio" name="address" value="${v}" ${addressMode===v?'checked':''} onchange="chooseForm(this.value)"><span>${v==='m'?'זכר':'נקבה'}</span></label>`).join('')+'</div>'
 }
-function switchLanguage(){
- const dest=new URL(location.href);dest.pathname=language==='he'?'/en.html':'/';
- dest.searchParams.set('lang',language==='he'?'en':'he');localStorage.setItem('mh-language',language==='he'?'en':'he');
+function switchLanguage(to){
+ if(!PAGES[to]||to===language)return;
+ const dest=new URL(location.href);dest.pathname=PAGES[to];
+ dest.searchParams.set('lang',to);try{localStorage.setItem('mh-language',to)}catch{}
  if(document.getElementById('name'))sessionStorage.setItem('mh-setup',JSON.stringify({name:el('name').value,code:el('code').value,mode:screenMode,modes:selectedModes(),initial:el('initial').value,total:el('total').value,auto:el('auto').value,mix:el('mixCustom').checked,custom:el('customSettings').open,allow:el('allow18').checked}));
  location.replace(dest.href)
 }
@@ -167,7 +171,7 @@ function returnHome(){
 }
 async function checkInvite(){
  checkingInvite=true;
- app.innerHTML='<p role="status">'+(language==='he'?'בודקים את ההזמנה…':'Checking your invite…')+'</p>';
+ app.innerHTML='<p role="status">'+({he:'בודקים את ההזמנה…',en:'Checking your invite…',es:'Comprobando tu invitación…',ar:'جارٍ التحقق من الدعوة…'}[language])+'</p>';
  try{
   const [res,v]=await requestGame({action:'invitation',code:inviteCode,invite:inviteKey});
   if(!res.ok){showNetwork();return}
@@ -317,7 +321,7 @@ async function send(action,extra={}){if(demo){demoAction(action,extra);return}if
 }
 if(s.error==='expiredInvite'){returnHome();return}if(!res.ok)throw Error(s.error);if(s.reviewed)clearExperience();if(action==='suggest'){el('proposal').close();el('allowUse').checked=false;el('suggestion').value='';el('ideaError').textContent=''};if(inviteCode)clearInvite();session={id:s.id,code:s.code,invite:s.invite};sessionStorage.setItem('mi-hachi-session',JSON.stringify(session));connectLive();if(action==='submit'||s.phase!=='lobby'){el('writer').close();el('draft').value='';el('feedback').textContent=''}if(s.deadline&&s.now)s.localDeadline=Date.now()+s.deadline-s.now;if(queuedRating?.index===s.index)s.rating=queuedRating.dir;state=s;err.textContent='';render();if(!s.custom||s.phase!=='lobby'||s.submitted>=5)hideTip();else if(action==='join')showTip();}catch(e){if(requestGeneration!==generation)return;if(action==='experience')el('reviewError').textContent=translatedError(e.message);if(action==='submit')el('feedback').textContent=translatedError(e.message);if(action==='suggest')el('ideaError').textContent=translatedError(e.message);err.textContent=translatedError(e.message);if(action==='state'&&e.message==='יש להצטרף למשחק'){generation++;queuedRating=null;queuedAction=null;demo=false;session=null;sessionStorage.removeItem('mi-hachi-session');home()}}finally{busy=false;const pending=queuedRating;queuedRating=null;if(pending&&state?.index===pending.index&&['vote','result'].includes(state.phase)){send('rate',pending)}else if(queuedAction){const next=queuedAction;queuedAction=null;send(next.action,next.extra)}}}function translatedError(m){return (/* ERRORS */{})[m]||m}
 function generalLink(){
- const url=new URL(language==='en'?'/en.html':'/',location.origin);
+ const url=new URL(PAGES[language]||'/',location.origin);
  url.searchParams.set('lang',language);url.searchParams.set('home','1');return url.href
 }
 async function shareGame(){
@@ -332,7 +336,7 @@ async function copyGame(){
  catch{el('publicLink').select();el('copyStatus').textContent='אפשר להעתיק את הקישור המסומן'}
 }
 function inviteLink() {
-  const url = new URL(language==="en"?"/en.html":"/", location.origin);
+  const url = new URL(PAGES[language]||"/", location.origin);
   url.searchParams.set("room", state.code);if(state.invite)url.searchParams.set('invite',state.invite);url.searchParams.set("lang",language);
   return url.href;
 }
@@ -450,7 +454,9 @@ document.addEventListener('visibilitychange',()=>{
  wsRetry=0;if(liveOpen()){send('state');return}
  if(!ws)connectLive();
  if(state?.phase!=='end')send('state')});
-if(language==='he'&&localStorage.getItem('mh-language')==='en'&&new URLSearchParams(location.search).get('lang')!=='he'){location.replace('/en.html'+location.search)}else if(incoming.has('room')||incoming.has('invite')){session=session?.code===inviteCode?session:null;checkInvite()}else if(incoming.has('home'))returnHome();else if(session)send('state');else home()</script></html>
+el('lang').value=language;
+const preferred=(()=>{try{return localStorage.getItem('mh-language')}catch{return null}})();
+if(language==='he'&&preferred&&preferred!=='he'&&PAGES[preferred]&&new URLSearchParams(location.search).get('lang')!=='he'){location.replace(PAGES[preferred]+location.search)}else if(incoming.has('room')||incoming.has('invite')){session=session?.code===inviteCode?session:null;checkInvite()}else if(incoming.has('home'))returnHome();else if(session)send('state');else home()</script></html>
 
 
 

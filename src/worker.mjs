@@ -7,6 +7,13 @@ import { Buffer } from 'node:buffer';
 import english from '../english.json';
 import banks from '../questions.json';
 import draw from '../deck.cjs';
+import spanish from '../languages/es.json';
+import arabic from '../languages/ar.json';
+
+// Question and category text for each extra language. Hebrew is the source; English keeps its original files.
+const LANGS = ['en', 'es', 'ar'];
+const TR = { en: { questions: english, categories: english, personal: '✍️ Personal question' }, es: spanish, ar: arabic };
+const langOf = l => LANGS.includes(l) ? l : 'he';
 
 const token = () => randomBytes(24).toString('hex');
 const hash = k => createHash('sha256').update(k).digest('hex');
@@ -39,7 +46,7 @@ const MIN_CUSTOM = 10;
 function allBanks(d) {
   const out = {};
   for (const [k, b] of Object.entries(banks)) out[k] = { title: b.title, adult: b.adult, questions: [] };
-  for (const [k, c] of Object.entries(d.categories || {})) out[k] = { title: c.title, adult: !!c.adult, questions: [], custom: true, en: c.en || '', hidden: !!c.hidden };
+  for (const [k, c] of Object.entries(d.categories || {})) out[k] = { title: c.title, adult: !!c.adult, questions: [], custom: true, en: c.en || '', es: c.es || '', ar: c.ar || '', hidden: !!c.hidden };
   return out;
 }
 // Players see a new category only while it is shown and has at least MIN_CUSTOM active questions.
@@ -49,7 +56,9 @@ function active(d, players = false) {
   if (players) for (const [k, b] of Object.entries(result)) if (b.custom && (b.hidden || b.questions.length < MIN_CUSTOM)) delete result[k];
   return result;
 }
-const categoryEn = b => b.custom ? (b.en || b.title) : english[b.title] || b.title;
+const categoryIn = (b, l) => b.custom ? (b[l] || b.en || b.title) : TR[l].categories[b.title] || english[b.title] || b.title;
+const categoryEn = b => categoryIn(b, 'en');
+const questionIn = (row, q, l) => row?.[l] || TR[l].questions[q] || row?.en || english[q] || q;
 const masculine = text => String(text).replace(/([א-ת]+)\/([א-ת]+)/g, '$1');
 function cutoff(today, n) {
   const d = new Date(today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - n + 1); return d.toISOString().slice(0, 10);
@@ -81,10 +90,11 @@ export class Stats extends DurableObject {
   }
   async catalog(lang) {
     const d = await this.load(), list = active(d, true);
-    for (const b of Object.values(list)) { delete b.en; delete b.hidden }
-    if (lang === 'en') {
-      const map = new Map(d.added.map(c => [c.q, c.en])), all = allBanks(d);
-      for (const [k, b] of Object.entries(list)) { b.title = categoryEn(all[k]); b.questions = b.questions.map(q => map.get(q) || english[q] || q) }
+    for (const b of Object.values(list)) { delete b.en; delete b.es; delete b.ar; delete b.hidden }
+    const l = langOf(lang);
+    if (l !== 'he') {
+      const added = new Map(d.added.map(c => [c.q, c])), all = allBanks(d);
+      for (const [k, b] of Object.entries(list)) { b.title = categoryIn(all[k], l); b.questions = b.questions.map(q => questionIn(added.get(q), q, l)) }
     }
     return list;
   }
@@ -97,7 +107,8 @@ export class Stats extends DurableObject {
     const ids = new Map(rows(d).map(c => [c.q, c]));
     const questions = draw(cats, modes, total, randomInt).map(c => {
       const row = ids.get(c.q);
-      return { ...c, key: row.key, en: row.en || english[c.q], categoryEn: categoryEn(all[row.mode]) };
+      const cat = all[row.mode];
+      return { ...c, key: row.key, en: questionIn(row, c.q, 'en'), es: questionIn(row, c.q, 'es'), ar: questionIn(row, c.q, 'ar'), categoryEn: categoryIn(cat, 'en'), categoryTr: { es: categoryIn(cat, 'es'), ar: categoryIn(cat, 'ar') } };
     });
     return { adult: modes.some(key => cats[key].adult), questions };
   }
@@ -147,8 +158,8 @@ export class Stats extends DurableObject {
     const d = await this.load(), reviews = {};
     for (const [k, v] of await this.ctx.storage.list({ prefix: 'review:' })) reviews[k.slice(7)] = v;
     const counts = active(d), all = allBanks(d);
-    const custom = Object.entries(d.categories || {}).map(([key, c]) => ({ key, title: c.title, en: c.en || '', adult: !!c.adult, hidden: !!c.hidden, active: counts[key].questions.length, min: MIN_CUSTOM }));
-    return { rev: d.rev, audience: audience(d), reviews, inbox: d.inbox || {}, rows: rows(d).map(c => ({ ...c, en: c.en || english[c.q] || '' })), days: d.days, personal: d.personal, categories: Object.fromEntries(Object.entries(all).map(([k, b]) => [k, b.title])), custom };
+    const custom = Object.entries(d.categories || {}).map(([key, c]) => ({ key, title: c.title, en: c.en || '', es: c.es || '', ar: c.ar || '', adult: !!c.adult, hidden: !!c.hidden, active: counts[key].questions.length, min: MIN_CUSTOM }));
+    return { rev: d.rev, audience: audience(d), reviews, inbox: d.inbox || {}, rows: rows(d).map(c => ({ ...c, en: c.en || english[c.q] || '', es: c.es || spanish.questions[c.q] || '', ar: c.ar || arabic.questions[c.q] || '' })), days: d.days, personal: d.personal, categories: Object.fromEntries(Object.entries(all).map(([k, b]) => [k, b.title])), custom };
   }
   // Same rules as the Netlify version; work on a copy so a refused change leaves nothing behind.
   async admin(a) {
@@ -164,13 +175,14 @@ export class Stats extends DurableObject {
       }
       if (['category-add', 'category-edit'].includes(a.op)) {
         const clean = (v, n) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '';
-        const name = clean(a.title, 40), emoji = clean(a.emoji, 8), en = clean(a.en, 40);
+        const name = clean(a.title, 40), emoji = clean(a.emoji, 8), en = clean(a.en, 40), es = clean(a.es, 40), ar = clean(a.ar, 40);
+        const withEmoji = t => t ? (emoji ? emoji + ' ' : '') + t : '';
         if (name.length < 2 || !/[א-ת]/.test(name)) return 'כתבו שם קטגוריה בעברית, לפחות 2 תווים';
         const title = (emoji ? emoji + ' ' : '') + name;
         const cats = d.categories ??= {};
         if (a.op === 'category-edit' && !own(cats, a.cat)) return 'הקטגוריה לא נמצאה';
         if (Object.entries(allBanks(d)).some(([k, b]) => k !== a.cat && b.title === title)) return 'כבר קיימת קטגוריה בשם הזה';
-        const value = { title, en: en ? (emoji ? emoji + ' ' : '') + en : '', adult: a.adult === true };
+        const value = { title, en: withEmoji(en), es: withEmoji(es), ar: withEmoji(ar), adult: a.adult === true };
         if (a.op === 'category-add') cats['c' + randomBytes(5).toString('hex')] = { ...value, hidden: false };
         else cats[a.cat] = { ...cats[a.cat], ...value };
         d.rev++; return;
@@ -185,9 +197,10 @@ export class Stats extends DurableObject {
       if (['add', 'edit'].includes(a.op)) {
         const mode = card?.mode || a.mode, q = typeof a.q === 'string' ? a.q.replace(/\s+/g, ' ').trim().replace(/[?？]+$/, '').trim() + '?' : '';
         if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q)) return 'בחרו קטגוריה ונוסח חדש באורך 3–160 תווים. בדקו גם בארכיון.';
-        const en = typeof a.en === 'string' ? a.en.trim().slice(0, 160) : '';
+        const text = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
+        const en = text(a.en), es = text(a.es), ar = text(a.ar);
         if (a.idea && !en) return 'הוסיפו גם נוסח באנגלית לפני האישור';
-        d.added.push({ mode, q, en, key: token() });
+        d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token() });
         if (card) (d.stats[card.key] ??= {}).hidden = true;
       } else if (['hide', 'restore'].includes(a.op)) {
         const s = d.stats[card.key] ??= {}; s.hidden = a.op === 'hide'; s.keep = !s.hidden;
@@ -325,13 +338,13 @@ function update(current, a, now) {
         error = 'אפשר לשלוח משוב בסיום המשחק בלבד. מלאו לפחות שדה אחד עד 500 תווים'; return r
       }
       r.reviewed ??= {};
-      if (!r.reviewed[id]) { queue(r, { review: { good, improve }, lang: a.lang === 'en' ? 'en' : 'he' }); r.reviewed[id] = true }
+      if (!r.reviewed[id]) { queue(r, { review: { good, improve }, lang: langOf(a.lang) }); r.reviewed[id] = true }
     }
     if (action === 'suggest') {
       const q = typeof a.q === 'string' ? a.q.trim().replace(/\s+/g, ' ') : '';
       if ((!r.finished?.[id] && r.phase !== 'end') || a.consent !== true || q.length < 5 || q.length > 150) { error = 'בדקו את ההמלצה ואשרו את שליחתה'; return r }
       r.sent ??= {};
-      if (!r.sent[id]) { queue(r, { idea: q, lang: a.lang === 'en' ? 'en' : 'he' }); r.sent[id] = true }
+      if (!r.sent[id]) { queue(r, { idea: q, lang: langOf(a.lang) }); r.sent[id] = true }
     }
     if (action === 'rate') {
       if (r.finished?.[id] || !['vote', 'result'].includes(r.phase) || a.index !== r.index || !['up', 'mid', 'down', null].includes(a.dir)) { error = 'הסיבוב הסתיים'; return r }
@@ -358,6 +371,12 @@ function update(current, a, now) {
   return [r0, error];
 }
 
+function questionView(card, l) {
+  if (l === 'he') return { personal: !!card.owner, q: card.q, category: card.category };
+  if (card.owner) return { personal: true, q: card.q, category: TR[l].personal + (card.category.includes('18+') ? ' 18+' : '') };
+  const category = l === 'en' ? card.categoryEn || english[card.category] : card.categoryTr?.[l] || TR[l].categories[card.category] || card.categoryEn || english[card.category];
+  return { personal: false, q: card[l] || TR[l].questions[card.q] || card.en || card.q, category: category || card.category };
+}
 // What one player sees. Same shape as the Netlify response.
 function view(room, id, lang) {
   let r = room;
@@ -367,7 +386,7 @@ function view(room, id, lang) {
     const ratings = Object.values(c.ratings || {}); return { q: c.q, up: ratings.filter(v => v === 'up').length, mid: ratings.filter(v => v === 'mid').length, down: ratings.filter(v => v === 'down').length }
   }) : [];
   const players = Object.entries(r.players).map(([key, name]) => ({ key: hash(key), name, score: ['end', 'result'].includes(r.phase) ? r.scores[key] || 0 : 0, count: r.phase === 'result' ? r.counts[key] || 0 : 0 }));
-  return { id, code: r.code, invite: r.phase === 'lobby' ? r.invite : undefined, adult: !!r.adult, host: id === r.host, players, phase: r.phase, index: r.index, total: r.q.length, mine, reviewed: !!r.reviewed?.[id], sent: !!r.sent?.[id], rating: card?.drafts?.[id], question: r.phase === 'lobby' || !card ? null : { personal: !!card.owner, q: lang === 'en' && !card.owner ? (card.en || card.q) : card.q, category: lang === 'en' ? (card.owner ? '✍️ Personal question' + (card.category.includes('18+') ? ' 18+' : '') : card.categoryEn || english[card.category] || card.category) : card.category }, only: r.only, custom: r.custom, auto: r.auto, approved: ready(r).length, submitted: r.cards.filter(c => c.owner === id).length, pending: id === r.host ? r.cards.filter(c => c.status === 'pending').map(({ q, key, explicit }) => ({ q, key, explicit })) : [], deadline: r.deadline, now: Date.now(), streak: r.streak || 0, timedOut: !!r.timedOut, voted: own(r.votes, id), received: Object.keys(r.votes).length };
+  return { id, code: r.code, invite: r.phase === 'lobby' ? r.invite : undefined, adult: !!r.adult, host: id === r.host, players, phase: r.phase, index: r.index, total: r.q.length, mine, reviewed: !!r.reviewed?.[id], sent: !!r.sent?.[id], rating: card?.drafts?.[id], question: r.phase === 'lobby' || !card ? null : questionView(card, langOf(lang)), only: r.only, custom: r.custom, auto: r.auto, approved: ready(r).length, submitted: r.cards.filter(c => c.owner === id).length, pending: id === r.host ? r.cards.filter(c => c.status === 'pending').map(({ q, key, explicit }) => ({ q, key, explicit })) : [], deadline: r.deadline, now: Date.now(), streak: r.streak || 0, timedOut: !!r.timedOut, voted: own(r.votes, id), received: Object.keys(r.votes).length };
 }
 
 export class Room extends DurableObject {
@@ -435,7 +454,7 @@ export class Room extends DurableObject {
     if (!room || room.expiresAt <= Date.now() || !own(room.players, id)) return new Response('Not in room', { status: 403 });
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server);
-    server.serializeAttachment({ id, lang: url.searchParams.get('lang') === 'en' ? 'en' : 'he' });
+    server.serializeAttachment({ id, lang: langOf(url.searchParams.get('lang')) });
     return new Response(null, { status: 101, webSocket: client });
   }
   async webSocketMessage(ws, message) {
@@ -445,7 +464,7 @@ export class Room extends DurableObject {
     let res;
     if (!ROOM_ACTIONS.has(a.action)) res = { status: 400, body: { error: 'פעולה לא תקינה' } };
     else {
-      try { res = await this.act({ ...a, id: att.id, lang: a.lang === 'en' ? 'en' : att.lang }, ws) }
+      try { res = await this.act({ ...a, id: att.id, lang: LANGS.includes(a.lang) ? a.lang : att.lang }, ws) }
       catch (e) { console.error('Room action failed', e?.message); res = { status: 503, body: { error: 'לא ניתן להתחבר למשחק כרגע. נסו שוב.' } } }
     }
     try { ws.send(JSON.stringify({ type: 'reply', rid: a.rid, status: res.status, body: res.body })) } catch { }
@@ -492,14 +511,16 @@ async function aiAction(env, a) {
   if (!text) return json(400, { error: 'כתבו קודם את השאלה' });
   if (!env.AI) return json(503, { error: 'התרגום האוטומטי לא זמין כרגע' });
   if (a.action === 'translate') {
-    const source = a.source === 'en' ? 'en' : 'he', target = source === 'he' ? 'en' : 'he';
+    const NAMES = { he: 'Hebrew', en: 'English', es: 'Spanish', ar: 'Arabic' };
+    const source = NAMES[a.source] ? a.source : 'he', target = NAMES[a.target] && a.target !== source ? a.target : source === 'he' ? 'en' : 'he';
+    const script = { he: /[א-ת]/, en: /[a-z]/i, es: /[a-záéíóúñ]/i, ar: /[\u0621-\u064a]/ }[target];
     const input = source === 'he' ? masculine(text) : text;
     let out = null;
     try { const r = await env.AI.run('@cf/meta/m2m100-1.2b', { text: input, source_lang: source, target_lang: target }); out = tidy(r?.translated_text) } catch (e) { console.error('m2m100 failed', e?.message) }
-    if (!out || !(target === 'he' ? /[א-ת]/ : /[a-z]/i).test(out)) out = tidy(await llm(env, [
-      { role: 'system', content: `Translate the user's party-game question from ${source === 'he' ? 'Hebrew' : 'English'} to ${source === 'he' ? 'English' : 'Hebrew'}. Keep it short, natural and playful, as a question about which person in the group fits. Reply with the translation only.` },
+    if (!out || !script.test(out)) out = tidy(await llm(env, [
+      { role: 'system', content: `Translate the user's party-game text from ${NAMES[source]} to ${NAMES[target]}. Keep it short, natural and playful. Reply with the translation only.` },
       { role: 'user', content: input }]));
-    if (!out || !(target === 'he' ? /[א-ת]/ : /[a-z]/i).test(out)) return json(503, { error: 'התרגום לא הצליח. נסו שוב או מלאו ידנית.' });
+    if (!out || !script.test(out)) return json(503, { error: 'התרגום לא הצליח. נסו שוב או מלאו ידנית.' });
     return json(200, { text: out.slice(0, 160) });
   }
   if (a.action === 'gender') {
@@ -616,7 +637,7 @@ async function api(request, env) {
   }
   try {
     for (let attempt = 0; attempt < 4; attempt++) {
-      const res = await roomStub(code).act({ ...a, action, code, id, name, visitor, prepared, lang: a.lang === 'en' ? 'en' : 'he' });
+      const res = await roomStub(code).act({ ...a, action, code, id, name, visitor, prepared, lang: langOf(a.lang) });
       if (action === 'create' && res.body?.error === 'נסו ליצור חדר שוב' && attempt < 3) { code = String(100000 + randomInt(900000)); continue }
       return json(res.status, res.body);
     }
