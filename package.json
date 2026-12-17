@@ -1,0 +1,17 @@
+{
+  "name": "mi-hachi",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  },
+  "scripts": {
+    "build": "node build-cf.cjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

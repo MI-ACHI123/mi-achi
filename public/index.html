@@ -1,0 +1,437 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מי הכי?</title><meta property="og:title" content="מי הכי?"><meta property="og:description" content="גלו מי הכי במשפחה או בחברים!"><meta property="og:locale" content="he_IL"><meta property="og:image:alt" content="מי הכי?"><meta property="og:type" content="website"><meta property="og:image" content="https://mi-achi-1.netlify.app/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="icon" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#312060"><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#312060,#56359a);font-family:Arial,sans-serif;color:#38265c;min-height:100vh}main{max-width:540px;margin:auto;padding:24px}header{text-align:center;background:linear-gradient(120deg,#7c3aed,#007d80);color:white;border-radius:28px;padding:25px;margin-bottom:18px}h1{margin:8px}section{background:white;border-radius:24px;padding:22px;box-shadow:0 8px 30px #17495a18}button,input,select{font:inherit;width:100%;padding:14px;border-radius:14px;margin:6px 0;border:1px solid #c5dce2}button{background:#007d80;color:white;border:0;font-weight:bold;cursor:pointer}button.alt{background:#ffd166;color:#412b12}button:disabled{opacity:.5}h2{text-align:center}small{color:#52717c}.bar{background:#e9f3f6;border-radius:12px;overflow:hidden;margin:8px 0 16px}.fill{background:#f59e0b;height:12px;transition:width .3s}.code{font-size:42px;letter-spacing:8px;text-align:center;font-weight:bold}.error{color:#a32121} .players{display:grid;grid-template-columns:1fr 1fr;gap:8px} .players button{min-height:65px} .winner{animation:pop .5s ease;color:#087747}.error{background:#fff0f0;border-radius:10px;padding:8px}.error:empty{display:none}.players button:nth-child(4n+2){background:#6940b8}.players button:nth-child(4n+3){background:#b84b12}.players button:nth-child(4n){background:#087747}@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}} input[type=checkbox]{width:auto;margin-inline-end:8px}#category-title{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#f1ecff;color:#38265c;padding:13px;margin:10px 0}
+#category-title:after{content:'⌄';font-size:20px;line-height:1}
+#category-title[aria-expanded=true]:after{transform:rotate(180deg)}
+#chosen{font-size:12px;font-weight:400;margin-inline-start:auto}
+#mix{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:min(172px,75%);gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 3px 10px;margin-bottom:12px}
+#mix label{scroll-snap-align:start}
+.age-check{display:flex;align-items:center;gap:8px;padding:13px;margin:14px 0 22px;border:1px solid #e6c274;border-radius:14px;background:#fff6df;color:#573c07;font-weight:bold}
+.age-check input{width:19px;height:19px;margin:0;accent-color:#007d80}
+label[for=total]{display:block;margin-top:14px}
+#create:disabled{cursor:not-allowed}
+#mix label{display:flex;align-items:center;cursor:pointer;font-size:14px;border:1px solid #ded8ea;border-radius:12px;min-height:46px;padding:6px;background:#faf9ff}
+#mix input{flex:none;width:17px;height:17px;accent-color:#007d80;margin:0 0 0 6px}
+#mix label:has(:checked){background:#e2f7f4;border-color:#007d80;color:#00595d;font-weight:bold}
+#mix label:focus-within{outline:2px solid #6940b8}
+@media(max-width:400px){#category-title{flex-wrap:wrap}#chosen{font-size:11px}}button[hidden],[hidden]{display:none!important}#help{width:auto;display:block;margin:0 auto 14px;padding:6px 13px;font-size:14px;color:#38265c;background:#f1ecff}
+dialog{border:0;border-radius:22px;max-width:min(410px,90vw);max-height:85dvh;padding:20px;color:#38265c}
+dialog::backdrop{background:#211536a8}dialog ol{padding-inline-start:22px;line-height:1.5}dialog li{margin:10px 0}
+dialog{overflow-wrap:anywhere}dialog textarea{font:inherit;width:100%;border-radius:12px;padding:10px}summary{padding:12px;cursor:pointer}#catalog{text-align:right}#catalog summary{position:sticky;top:0;background:white}#customSettings{border-radius:12px;background:#f1ecff;padding:10px}#customSettings label{margin:6px;display:block}#customSettings input,#writer input{width:auto}.opinion{display:flex;align-items:center;justify-content:space-between;margin:8px auto 16px;padding:3px;border-radius:18px;width:min(285px,90%);background:#eee6ff;color:#4b297d;font-weight:bold;font-size:14px;direction:rtl}
+.opinion{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;padding:5px 8px 8px;justify-items:center}
+.opinion span{grid-column:1/-1}
+.opinion button.middle{background:#1464c4;color:white;width:min(100%,112px);font-size:15px;font-weight:700}
+.opinion button{display:grid;place-items:center;border:none;width:44px;height:40px;padding:0;margin:0;border-radius:15px;background:#087956;box-shadow:none;opacity:1;transition:transform .15s}
+.opinion button:last-child{background:#c8324a}.opinion button:active{transform:scale(.92)}.opinion button[aria-pressed=true]{outline:2px solid #241042}.opinion:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.7}
+.opinion svg{fill:white;width:22px;height:22px}.opinion button:last-child svg{transform:rotate(180deg)}
+body{background:radial-gradient(ellipse at 105% 0,#00b8c7 0,transparent 28%),radial-gradient(ellipse at -10% 100%,#00c2bc 0,transparent 27%),radial-gradient(ellipse at 48% 22%,#9031ed,#44099c 56%,#21075e);background-attachment:fixed;min-height:100dvh}
+main{padding:14px 16px 22px;max-width:485px}header{position:relative;background:none;margin:0;padding:12px 0 22px;font-weight:800;font-size:21px;text-shadow:0 3px 3px #2c064b70}
+header h1{font-size:clamp(48px,9vh,80px);letter-spacing:-2px;line-height:1;margin:6px auto 10px;font-weight:1000;text-shadow:0 5px 0 #30036c,0 8px 9px #280557}
+#jewel{display:block;width:clamp(82px,15vh,130px);margin:auto;filter:drop-shadow(0 6px 4px #370674);animation:bob 4s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-4px) rotate(4deg)}}@media(prefers-reduced-motion:reduce){#jewel{animation:none}}
+.conf{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}#top,#foot{display:flex;justify-content:space-between;align-items:center;gap:10px}#top button,#foot button{font-size:14px;border:1px solid #ffffff85;background:#2c08563d;color:white;border-radius:32px;width:auto;min-height:38px;padding:7px 14px;margin:0}
+#foot{flex-direction:column;margin-top:18px}#foot small,.motto{font-size:13px;color:#fff;opacity:.93;text-align:center}
+#app{border-radius:30px;box-shadow:0 14px 32px #19004566}
+#app input:not([type=checkbox]){background:#f2f1ff;border:2px solid #dddafc;color:#292456;font-weight:bold}
+#app #name{padding-inline-start:49px;margin:0 0 10px;font-size:18px}
+#who{position:relative}
+#address{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 12px;font-size:14px;color:#443769;font-weight:700}
+#address label{display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer;margin:0}
+#address span{border-radius:16px;background:#f4efff;border:1px solid #dfd4f8;min-width:60px;padding:7px 10px}
+#address input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#address input:checked+span{background:#6135bf;color:white;border-color:#6135bf}
+#address input:focus-visible+span{outline:3px solid #1260b4;outline-offset:2px}#who svg{position:absolute;inset-inline-start:15px;top:14px}
+#menu button.hero{background:linear-gradient(#9328ff,#5700cb);box-shadow:0 5px 0 #3d008e,0 8px 14px #3a066224;border-radius:19px;font-size:21px;font-weight:900;margin:8px 0 14px;display:flex;align-items:center;justify-content:center;gap:10px}
+#menu button.join{background:linear-gradient(#13ecdc,#00c9b7);color:#09324a;box-shadow:0 5px 0 #00847e,0 8px 14px #19546929}
+#menu button:active{transform:translateY(3px)}#quick{margin:5px 0 0;padding:10px;background:none;text-decoration:underline;color:#462180}
+#menu svg{width:27px;height:27px}#back{background:#f1edff;color:#502a88;width:auto;margin:0 0 14px;padding:8px 15px}#proposal{width:min(92vw,420px)}#proposal label{display:block;line-height:1.5;margin:12px auto}#proposal input{width:auto}#ideaError{color:#a21e2b}.motto{color:#5a4977;display:block}
+body:not(.landing) header{padding:0 0 12px;font-size:14px}body:not(.landing) h1{font-size:34px}body:not(.landing) #jewel{width:50px}body:not(.landing) .conf,body:not(.landing) #foot{display:none}
+#app{overflow-wrap:anywhere}#app h2{font-size:clamp(21px,5vw,26px)}
+html[lang=en] h1{font-size:clamp(32px,8.3vw,46px);letter-spacing:-1.5px}
+@media(max-height:690px){.landing #jewel{width:66px}.landing h1{font-size:43px}.landing header{padding:3px 0 12px;font-size:17px}.landing #app{padding:17px}.landing #foot{margin-top:10px}#menu button.hero{padding:11px}}
+#network{border:none;border-radius:28px;padding:24px;margin:auto;width:min(380px,90vw);box-sizing:border-box;background:linear-gradient(140deg,#4611a0,#6624c8 65%,#106578);color:white;text-align:center;box-shadow:0 15px 60px #16023277;font:17px Arial,sans-serif}
+#network::backdrop{background:#170736bb;backdrop-filter:blur(5px)}
+#network h2{font-size:24px;margin:12px 0 8px}#network p{line-height:1.45;margin:10px 0}#network small{display:block;color:#e9e4ff;font-size:14px}
+#network button{background:#39f4d2;color:#1e1552;border:0;border-radius:15px;font:700 17px Arial,sans-serif;width:100%;padding:14px;cursor:pointer;margin:18px 0 0}
+#network svg{width:86px;height:70px;stroke:#ffde50;fill:none;stroke-linecap:round;stroke-width:6}
+@media(prefers-reduced-motion:no-preference){#network path{animation:signal 1.6s ease-in-out infinite alternate}#network path:nth-child(2){animation-delay:.3s}#network path:nth-child(3){animation-delay:.6s}@keyframes signal{from{opacity:.22}to{opacity:1}}}#experience label{font-weight:bold;display:block}#experience textarea{margin:6px 0 14px;resize:vertical}#reviewError{color:#a21e2b}#experience{width:min(420px,92vw)}#reviewBtn{background:#6525c9;color:white}@font-face{font-family:MHDisplay;src:url('/mh-title.woff') format('woff');font-weight:700;font-display:swap}header h1,html[lang=en] header h1{font-family:MHDisplay,Arial,sans-serif;font-weight:700;-webkit-text-stroke:.025em;letter-spacing:0;white-space:nowrap}
+html[lang=en] header h1{font-size:min(10vw,49px)}
+html[lang=en] body:not(.landing) header h1{font-size:min(8vw,34px)}#audioSettings{width:min(385px,91vw)}#audioSettings label{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:bold}#audioSettings input{accent-color:#6625bf}#audioSettings input[type=checkbox]{width:23px;height:23px;margin:0}#audioSettings output{margin-inline-start:auto;color:#6220c0}#burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}#burst i{position:absolute;width:8px;height:15px;top:-20px;animation:rain 1.65s ease-in forwards}@keyframes rain{to{transform:translate(30px,108vh) rotate(720deg)}}#countdown{font-size:78px;text-align:center;font-weight:bold;color:#6822bf}#menu .writeHint{margin:2px 0 0;color:#62269b;font-size:14px;text-align:center;font-weight:800}
+#menu .smallActions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#menu .smallActions button{font-size:14px;width:auto;padding:10px 6px;margin:4px 0 0;min-height:44px}
+#gameShare{display:inline-flex;gap:6px;align-items:center;background:#f1ebff;color:#542894}
+#gameShare svg{width:17px;height:17px}
+#shareGameDialog{width:min(92vw,400px);text-align:center}
+#whatsGame{display:block;background:#087954;color:#fff;text-decoration:none;padding:12px;border-radius:14px;font-weight:700}
+#writeTip{position:fixed;z-index:15;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,395px);padding:13px 12px;background:#341562;color:white;box-shadow:0 5px 24px #19083255;border-radius:18px;margin:0}
+#writeTip small{display:block;color:#ffe28d;margin-top:3px}
+.writeCard{background:#fff6de;border:1px solid #f8d390;border-radius:20px;text-align:center;padding:10px 12px;margin:14px 0;color:#532949}
+.writeCard button{font-size:18px;padding:12px 6px;border-radius:14px;color:#42173c;background:linear-gradient(105deg,#ffce52,#ffa772);box-shadow:0 3px #e58042;margin:0 0 8px}
+.writeCard small{display:block;color:#613c56;line-height:1.55}
+.writeCard b{font-size:14px}
+@media(prefers-reduced-motion:no-preference){#writeTip{animation:tipIn .28s ease-out}.writeCard i{display:inline-block;animation:pencil 2.8s ease-in-out infinite;font-style:normal}}
+@keyframes tipIn{from{opacity:0;transform:translate(-50%,-12px)}}
+@keyframes pencil{12%{transform:rotate(-14deg)}24%{transform:rotate(10deg)}36%,100%{transform:rotate(0)}}
+</style><dialog id="audioSettings" aria-labelledby="soundHeading"><h2 id="soundHeading">הגדרות שמע</h2><label><input id="fxSwitch" type="checkbox" onchange="audioParty.change()"> אפקטים קוליים</label><label><input id="musicSwitch" type="checkbox" onchange="audioParty.change()"> מוזיקה בחדר ההמתנה</label><label for="level">עוצמת השמע <output id="value"></output></label><input type="range" id="level" min="0" max="100" step="1" oninput="audioParty.change()"><p><small>ההעדפות נשמרות במכשיר הזה</small></p><form method="dialog"><button>סגירה</button></form></dialog><div id="burst" aria-hidden="true"></div><dialog id="network" aria-labelledby="netTitle" oncancel="event.preventDefault()"><svg aria-hidden="true" viewBox="0 0 90 70"><path d="M7 21Q45 -8 83 21"/><path d="M19 35Q45 14 71 35"/><path d="M31 48Q45 36 59 48"/><circle cx="45" cy="60" r="4" fill="#39f4d2" stroke="none"/></svg><h2 id="netTitle">רגע, החיבור נקטע</h2><p id="netText">בדקו שה־Wi-Fi או הנתונים הסלולריים פועלים. אפשר גם לנסות לעבור ביניהם.</p><small role="status" id="netHint">מנסים להתחבר מחדש אוטומטית…</small><button id="retry" onclick="retryConnection()">ניסיון חוזר</button></dialog>
+<dialog id="experience" dir="rtl" aria-labelledby="gameRating"><h2 id="gameRating">איך היה לכם במשחק?</h2><p>אפשר למלא רק שדה אחד. המשוב יגיע למנהל המשחק בלי שם השחקן. אין לכלול פרטים מזהים.</p>
+<label for="good">💚 מה אהבתם?</label><textarea id="good" rows="3" maxlength="500" dir="auto"></textarea>
+<label for="improve">💡 מה כדאי לשפר?</label><textarea id="improve" rows="3" maxlength="500" dir="auto"></textarea>
+<p id="reviewError" role="alert"></p><button onclick="sendExperience()">שליחת משוב</button><button class="alt" onclick="el('experience').close()">ביטול</button></dialog>
+<dialog id="catalog" dir="rtl"><button onclick="this.parentNode.close()">סגירה</button><h2>כל השאלות</h2><div id="list"></div><button onclick="this.parentNode.close()">סגירה</button></dialog>
+<dialog id="writer" dir="rtl"><h2>שאלה אישית</h2><p>עד 5 שאלות לכל שחקן. שם הכותב לא יוצג. כתבו בלי פרטים מזהים.</p><textarea rows="3" maxlength="140" placeholder="מי ישכנע/תשכנע את כולנו לצאת ואז יירדם/תירדם בדרך?" id="draft"></textarea><small>אפשר להצביע לכולם. לדוגמה, <span id="draftExample">מי יחכה/תחכה להודעה עד הבוקר?</span></small><label id="mature"><input type="checkbox" id="explicit"> שאלה לגיל 18 ומעלה</label><p id="feedback" role="alert"></p><button onclick="send('submit',{q:el('draft').value,explicit:el('explicit').checked})">שליחת שאלה</button><button class="alt" onclick="el('writer').close()">ביטול</button></dialog><dialog id="proposal" dir="rtl"><h2>המלצה על שאלה</h2><p>אם נבחר בשאלה שלך, היא עשויה להופיע במשחקים אחרים בלי השם שלך. אין לכלול שמות או פרטים מזהים.</p><textarea rows="4" maxlength="150" dir="auto" id="suggestion" placeholder="כתבו כאן שאלה אחת"></textarea><label><input type="checkbox" id="allowUse"> אני <span id="consentVerb">מסכים/ה</span> שהשאלה תועבר לבדיקה ותוכל להופיע במשחקים אחרים.</label><p role="alert" id="ideaError"></p><button onclick="propose()">שליחת המלצה</button><button class="alt" onclick="el('proposal').close()">ביטול</button></dialog><dialog id="shareGameDialog"><h2>שיתוף המשחק</h2><input readonly id="publicLink" dir="ltr" aria-label="קישור למשחק"><button onclick="copyGame()">העתקת קישור למשחק</button><a id="whatsGame" onclick="shareClick('gameWA')" target="_blank" rel="noopener noreferrer">שיתוף בוואטסאפ</a><p id="copyStatus" role="status"></p><form method="dialog"><button class="alt">סגירה</button></form></dialog>
+<button hidden id="writeTip" onclick="openWriter()"><strong>💡 יש לכם שאלה שתפיל את החברים?</strong><small>לחצו כאן כדי להוסיף אותה למשחק</small></button>
+<main><nav id="top"><button id="lang" onclick="switchLanguage()">◎ English</button><button id="sound" aria-haspopup="dialog" onclick="el('audioSettings').showModal()">🔇 צלילים כבויים</button></nav><header>
+<svg aria-hidden="true" viewBox="0 0 400 210" class="conf" fill="#ffdd46"><path id="star" d="M82 25q0 14 12 15-12 1-12 15 0-14-12-15 12-1 12-15"/><use href="#star" x="234" y="28"/><use href="#star" x="-38" y="110"/><use href="#star" x="272" y="92"/><g fill="none" stroke-width="7" stroke-linecap="round"><path stroke="#00f7df" d="M16 37q7-14 16 0t16 0M353 166q7-14 16 0t16 0"/><path stroke="#ff6edc" d="M338 22q0 11 12 8t12 9M80 177q13 0 9-12t13-10"/><path stroke="#ffdb36" d="M123 57l-12-15m4 31-19-4m185-12 13-14m-5 28 19-4"/></g></svg>
+<svg id="jewel" aria-hidden="true" viewBox="0 0 160 114"><defs><linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff47f"/><stop offset=".42" stop-color="#ffcf08"/><stop offset=".72" stop-color="#ffa20c"/><stop offset="1" stop-color="#bc5100"/></linearGradient><radialGradient id="orb" cx=".34" cy=".26" r=".77"><stop stop-color="#fff"/><stop offset=".3" stop-color="#fff271"/><stop offset=".72" stop-color="#ffbd00"/><stop offset="1" stop-color="#eb7c06"/></radialGradient></defs><g transform="rotate(8 80 55)"><path fill="url(#gold)" stroke="#ffde4f" stroke-width="3" d="M29 88L10 32Q58 78 80 10Q103 76 150 32L130 88Q80 71 29 88Z"/><ellipse cx="80" cy="89" rx="51" ry="14" fill="#ac4700" stroke="url(#orb)" stroke-width="7"/><g fill="url(#orb)"><circle cx="12" cy="30" r="11"/><circle cx="80" cy="12" r="11"/><circle cx="148" cy="30" r="11"/></g><path fill="#7921c7" stroke="#ffed84" stroke-width="2" d="M80 36l11 16-11 15-11-15Z M38 54l6 8-6 8-6-8Z M121 54l6 8-6 8-6-8Z"/><path fill="#d590ff" d="M80 38v15H70Z"/></g></svg>
+<h1>מי הכי?</h1>משפחה וחברים</header><dialog id="guide" aria-labelledby="guide-heading" dir="rtl">
+<h2 id="guide-heading">איך משחקים?</h2>
+<ol>
+<li><b>פותחים חדר.</b> מזינים שם, בוחרים קטגוריה אחת או כמה קטגוריות ואת מספר השאלות ולוחצים על ״יצירת משחק חדש״.</li>
+<li><b>מזמינים חברים.</b> לוחצים על ״שיתוף בוואטסאפ״, בוחרים איש קשר או קבוצה ושולחים. אם ההודעה לא הופיעה, אפשר להעתיק את ההזמנה המלאה ולהדביק בצ׳אט.</li>
+<li><b>מצטרפים.</b> כל משתתף פותח את הקישור בטלפון שלו, מזין שם ולוחץ על ״הצטרפות למשחק״. אפשר גם להזין את קוד החדר בן שש הספרות. בקטגוריות 18+ נדרש אישור גיל.</li>
+<li><b>מתחילים.</b> צריך לפחות שני שחקנים. כשהחדר מוכן, מי שפתח אותו לוחץ על ״מתחילים!״. אחרי תחילת המשחק ההצטרפות נסגרת.</li>
+<li><b>מצביעים.</b> יש 30 שניות לבחור שם אחד, כולל השם שלכם. כשתסתיים ההצבעה או ייגמר הזמן, תראו כמה קולות קיבל כל שחקן.</li>
+<li><b>ממשיכים.</b> מנהל החדר לוחץ על ״המשך״. כל קול שניתן לשחקן מצטרף לסכום שלו. בשאלה האחרונה כל משתתף יכול ללחוץ על ״להמשיך לתוצאות״ ולראות את הדירוג והמשוב בזמן שנוח לו.</li>
+</ol>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input style="width:auto" id="usageOpt" type="checkbox" onchange="setUsage(this.checked)">לאפשר ספירת ביקורים חוזרים במכשיר זה</label>
+<small>למדידת משחקים חוזרים נשמר בדפדפן מזהה אקראי ל־30 יום. במסך הניהול מוצגים מספרים בלבד. אפשר לכבות כאן בכל עת.</small>
+<button class="alt" onclick="catalogOpen()">עיון בכל השאלות</button><form method="dialog"><button>הבנתי</button></form></dialog>
+<section id="app"></section><p class="error" id="err" role="alert"></p><footer id="foot"><button onclick="el('guide').showModal()">איך משחקים?</button><small>בזכותכם המשחק משתפר מיום ליום</small></footer></main><script>
+/* GAME_DATA */
+const language=document.documentElement.lang;
+let addressMode='m';
+try{if(localStorage.getItem('mh-address')==='f')addressMode='f'}catch{}
+function wording(q){
+ if(language!=='he')return q;
+ const endings={'צריך':'צריכה','אוהב':'אוהבת','האקס':'האקסית','שיכור':'שיכורה','ער':'ערה','מסכים':'מסכימה'};
+ return q.replace(/([א-ת]+)\/([א-ת]+)/g,(pair,m,f)=>addressMode==='m'?m:(f.length===1||f==='ית'?endings[m]||pair:f));
+}
+function chooseForm(mode){
+ addressMode=mode;
+ try{localStorage.setItem('mh-address',mode)}catch{}
+ updateExamples()
+}
+function updateExamples(){
+ if(language!=='he')return;
+ el('draft').placeholder=wording('מי ישכנע/תשכנע את כולנו לצאת ואז יירדם/תירדם בדרך?');
+ el('initial').placeholder=wording('מי יחכה/תחכה להודעה עד הבוקר?');
+ el('draftExample').textContent=wording('מי יחכה/תחכה להודעה עד הבוקר?');
+ el('consentVerb').textContent=wording('מסכים/ה')
+}
+function addressPicker(){
+ if(language!=='he')return '';
+ return '<div id="address" role="radiogroup" aria-label="לשון פנייה">לשון פנייה'+['m','f'].map(v=>`<label><input type="radio" name="address" value="${v}" ${addressMode===v?'checked':''} onchange="chooseForm(this.value)"><span>${v==='m'?'זכר':'נקבה'}</span></label>`).join('')+'</div>'
+}
+function switchLanguage(){
+ const dest=new URL(location.href);dest.pathname=language==='he'?'/en.html':'/';
+ dest.searchParams.set('lang',language==='he'?'en':'he');localStorage.setItem('mh-language',language==='he'?'en':'he');
+ if(document.getElementById('name'))sessionStorage.setItem('mh-setup',JSON.stringify({name:el('name').value,code:el('code').value,mode:screenMode,modes:selectedModes(),initial:el('initial').value,total:el('total').value,auto:el('auto').value,mix:el('mixCustom').checked,custom:el('customSettings').open,allow:el('allow18').checked}));
+ location.replace(dest.href)
+}
+function propose(){
+ const q=el('suggestion').value.trim();
+ if(q.length<5||!el('allowUse').checked){el('ideaError').textContent='כתבו לפחות 5 תווים ואשרו את השימוש בשאלה';return}
+ send('suggest',{q,consent:true})
+}
+let screenMode='menu',firstHome=true;
+function screenShow(mode){
+ if(mode==='menu'&&inviteCode){clearInvite();el('code').value=''}
+ screenMode=mode;document.body.classList.toggle('landing',mode==='menu');
+ for(const id of ['menu','setup','joining'])el(id).hidden=id!==mode;
+ el('back').hidden=mode==='menu';err.textContent='';window.scrollTo(0,0)
+}
+const incoming=new URLSearchParams(location.search);
+let inviteCode=incoming.get('room')||'',inviteKey=incoming.get('invite')||'',checkingInvite=false,expiryTimer,tipTimer;
+function clearInvite(){
+ clearTimeout(expiryTimer);inviteCode=inviteKey='';
+ const clean=new URL(location.href);
+ for(const key of ['room','invite','home'])clean.searchParams.delete(key);
+ history.replaceState(null,'',clean.href)
+}
+function returnHome(){
+ clearInvite();session=null;sessionStorage.removeItem('mi-hachi-session');sessionStorage.removeItem('mh-setup');
+ firstHome=false;err.textContent='';home()
+}
+async function checkInvite(){
+ checkingInvite=true;
+ app.innerHTML='<p role="status">'+(language==='he'?'בודקים את ההזמנה…':'Checking your invite…')+'</p>';
+ try{
+  const [res,v]=await requestGame({action:'invitation',code:inviteCode,invite:inviteKey});
+  if(!res.ok){showNetwork();return}
+  checkingInvite=false;
+  if(!v.open){returnHome();return}
+  if(session?.code===inviteCode&&session.invite===inviteKey){clearInvite();await send('state');return}
+  session=null;sessionStorage.removeItem('mi-hachi-session');
+  expiryTimer=setTimeout(()=>{if(inviteCode&&!session&&!busy&&screenMode==='joining')returnHome()},v.remaining);
+  home()
+ }catch{showNetwork()}
+} let demo=false;let app=document.querySelector('#app'),err=document.querySelector('#err'),session=JSON.parse(sessionStorage.getItem('mi-hachi-session')||'null'),state,generation=0,busy=false,queuedRating=null,queuedAction=null;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));/* SOUND_ENGINE */
+audioParty.init();
+function selectedModes() {
+  return Array.from(document.querySelectorAll('#mix input:checked'), input => input.value);
+}
+function toggleCategories(button) {
+  const grid = document.querySelector('#mix');
+  grid.hidden = !grid.hidden;
+  button.setAttribute('aria-expanded', String(!grid.hidden));
+}
+function el(id){return document.getElementById(id)}
+function catalogOpen(){
+ el('list').innerHTML=Object.values(banks).filter(b=>!b.adult||el('adult').checked).map(b=>'<details><summary>'+esc(b.title)+' · '+b.questions.length+'</summary><ol>'+b.questions.map(q=>'<li>'+esc(wording(q))+'</li>').join('')+'</ol></details>').join('')+(el('adult').checked?'':'<p>לצפייה בשאלות למבוגרים בחרו קטגוריית 18+ ואשרו גיל במסך הראשי.</p>');
+ el('catalog').showModal()
+}
+function updateOptions(input) {
+  if(input?.checked)for(const x of el('mix').querySelectorAll('input'))if((input.value==='personal')!==(x.value==='personal'))x.checked=false;
+  const only=selectedModes().includes('personal');
+  el('addCustom').hidden=only;if(only&&input?.value==='personal')el('customSettings').open=true;
+  el('rules').hidden=!(only||el('mixCustom').checked);
+  el('total').hidden=document.querySelector('label[for=total]').hidden=el('demo').hidden=only;
+  const modes = selectedModes();
+  document.querySelector('#chosen').textContent = modes.length ? 'נבחרו ' + modes.length + ' מתוך ' + (Object.keys(banks).length+1) : 'אפשר לבחור כמה יחד';
+  err.textContent = '';
+  const available = new Set(modes.flatMap(mode => banks[mode]?.questions||[])).size;
+  const total = document.querySelector('#total');
+  for (const option of total.options) option.disabled = available > 0 && +option.value > available;
+  if(available>0&&available<15){total.options[0].disabled=false;total.options[0].textContent=String(available);total.options[0].value='15'}else{total.options[0].textContent='15';total.options[0].value='15'}
+  if (available && +total.value > available) total.value = '15';
+  const needsAge = (!el("rules").hidden&&el("allow18").checked)|| modes.some(mode => banks[mode]?.adult);
+  document.querySelector('#age').hidden = !needsAge;
+  if (!needsAge) document.querySelector('#adult').checked = false;
+  document.querySelector('#create').disabled = !modes.length || (needsAge && !document.querySelector('#adult').checked);
+}
+function settings() {
+  const modes = selectedModes();
+  const adult = document.querySelector('#adult').checked;
+  if (!modes.length || (modes.some(mode => banks[mode]?.adult) && !adult)) {
+    err.textContent = modes.length ? 'יש לאשר גיל 18 ומעלה' : 'בחרו לפחות קטגוריה אחת';
+    return null;
+  }
+  const initial=el('rules').hidden?[]:el('initial').value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
+  if(initial.length>5){err.textContent='אפשר להוסיף עד חמש שאלות, אחת בכל שורה';return null}
+  return { modes, adult,initial,mixCustom:el("mixCustom").checked,auto:el("auto").value==="yes",allow18:el("allow18").checked, total: +document.querySelector('#total').value };
+}
+let reconnecting=false;
+function showNetwork(){
+ if(demo)return;
+ const overlay=el('network');
+ if(!overlay.open){audioParty.reconnect(true);overlay.showModal()}
+}
+function hideNetwork(){if(el('network').open){el('network').close();audioParty.reconnect(false)}}
+async function requestGame(data){
+ if(liveOpen()&&LIVE_ACTIONS.has(data.action))return liveRequest(data);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9500);
+ try{
+ const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal,cache:'no-store'});
+ const json=await res.json();
+ if(!json||typeof json!=='object')throw Error();
+ hideNetwork();return [res,json]
+ }catch{
+ showNetwork();throw Error('לא התקבל אישור. בדקו אם הפעולה נקלטה לפני ניסיון נוסף')
+ }finally{clearTimeout(timer)}
+}
+async function retryConnection(){
+ if(demo||reconnecting||busy)return;
+ reconnecting=true;el('retry').disabled=true;
+ try{
+ if(checkingInvite)await checkInvite();else if(session)await send('state');
+ else await syncCatalog()
+ }finally{reconnecting=false;el('retry').disabled=false}
+}
+window.addEventListener('offline',showNetwork);
+window.addEventListener('online',retryConnection);
+window.addEventListener('pageshow',()=>{if(el('network').open)retryConnection()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/game-worker.js').catch(()=>{});
+function sendExperience(){
+ const good=el('good').value.trim(),improve=el('improve').value.trim();
+ if(!good&&!improve){el('reviewError').textContent='מלאו לפחות אחד משני השדות';return}
+ send('experience',{good,improve})
+}
+function clearExperience(){
+ el('experience').close();el('good').value='';el('improve').value='';el('reviewError').textContent=''
+}
+async function syncCatalog(){
+ try{
+ const [response,data]=await requestGame({action:'catalog',lang:language});
+ if(!response.ok)throw Error();Object.assign(banks,data);
+ if(el('mix'))updateOptions();
+ }catch{if(el('mix'))err.textContent='עדכון המאגר נכשל. יש לרענן את הדף.'}
+}
+function home(){closeLive();hideTip();el("writer").close();audioParty.reset();state=null;clearExperience();el('lang').hidden=false;syncCatalog();el('draft').value='';app.innerHTML=`<button id="back" onclick="screenShow('menu')">חזרה</button>
+<div id="who"><svg width="25" height="25" viewBox="0 0 24 24" stroke="#34305e" fill="none" stroke-width="2"><circle cx="12" cy="7" r="5"/><path d="M3 22v-2a9 7 0 0118 0v2z"/></svg><input id="name" autocomplete="nickname" placeholder="השם שלך" maxlength="30"></div>
+${addressPicker()}
+<div id="menu"><button class="hero" onclick="screenShow('setup')"><svg viewBox="0 0 28 28" stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="14" cy="14" r="12"/><path d="M7 14h14M14 7v14"/></svg>יצירת משחק חדש</button><button class="hero join" onclick="screenShow('joining')"><svg viewBox="0 0 28 28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="9" r="5"/><path d="M1 24a9 8 0 0118 0M18 4a5 5 0 010 10M20 16q7 0 7 8"/></svg>הצטרפות למשחק</button><p class="writeHint">✨ ידעתם? אפשר גם לכתוב שאלות משלכם!</p><div class="smallActions"><button id="quick" onclick="demoStart()">🎮 התנסות במשחק</button><button id="gameShare" onclick="shareGame()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10v11h14V10M12 15V3M7 8l5-5 5 5"/></svg>שיתוף המשחק</button></div></div><div id="setup" hidden><button type="button" id="category-title" aria-expanded="true" aria-controls="mix" onclick="toggleCategories(this)">בחירת קטגוריות<small id="chosen" aria-live="polite"></small></button>
+<div id="mix" role="group" aria-labelledby="category-title" onchange="updateOptions(event.target)"><label><input type="checkbox" value="personal">✍️ שאלות אישיות בלבד</label>${Object.entries(banks).map(([key,bank]) => '<label><input type="checkbox" value="'+key+'"> '+esc(bank.title)+'</label>').join('')}</div>
+<details id="customSettings"><summary>✍️ שאלות אישיות</summary><label id="addCustom"><input type="checkbox" id="mixCustom" checked onchange="updateOptions()"> לשלב שאלות של השחקנים</label><div id="rules"><label for="initial">השאלות שלך לחדר · עד 5, אחת בכל שורה</label><textarea id="initial" rows="3" maxlength="710" style="width:100%;font:inherit;padding:10px;border-radius:12px;resize:vertical" placeholder="מי יחכה/תחכה להודעה עד הבוקר?"></textarea><small>השאלות שלך ייכנסו עם יצירת החדר. שאר השחקנים יוכלו להוסיף בחדר ההמתנה. אם יש יותר שאלות אישיות מסבבים, המשחק יתארך כדי לכלול את כולן.</small><select id="auto" aria-label="אישור שאלות השחקנים"><option value="yes" selected>אישור אוטומטי</option><option value="no">אישור מנהל לכל שאלה</option></select><label><input id="allow18" type="checkbox" onchange="updateOptions()"> הגבלת החדר לגיל 18+ כדי לאפשר תוכן למבוגרים</label></div></details><label id="age" class="age-check" hidden><input id="adult" type="checkbox" onchange="updateOptions()"> מלאו לי 18 שנים</label>
+<label for="total">מספר שאלות</label><select id="total"><option>15</option><option>30</option><option>60</option><option>100</option></select><button id="demo" onclick="demoStart()" class="alt">🎮 התנסות ללא שרת</button><button id="create" disabled onclick="enter('create')">יצירת משחק חדש</button></div><div id="joining" hidden><input id="code" placeholder="קוד משחק" inputmode="numeric" maxlength="6" value="${/^\d{6}$/.test(inviteCode)?inviteCode:""}"><label id="join-age" class="age-check" hidden><input id="join-adult" type="checkbox"> מלאו לי 18 שנים</label><button class="alt" onclick="enter('join')">הצטרפות למשחק</button></div>`;
+const saved=JSON.parse(sessionStorage.getItem('mh-setup')||'null');sessionStorage.removeItem('mh-setup');
+if(saved){for(const k of ['name','code','initial','auto','total'])el(k).value=saved[k];for(const i of el('mix').querySelectorAll('input'))i.checked=saved.modes.includes(i.value);el('mixCustom').checked=saved.mix;el('customSettings').open=saved.custom;el('allow18').checked=saved.allow}
+updateExamples();screenShow(saved?.mode||(firstHome&&el('code').value?'joining':'menu'));firstHome=false;updateOptions()}
+function enter(action) {
+  const options = action === 'create' ? settings() : {adult: document.querySelector('#join-adult').checked};
+  if (!options) return;
+  if(action==='join'&&inviteKey&&el('code').value.trim()===inviteCode)options.invite=inviteKey;
+  send(action, {...options, name: document.querySelector('#name').value, code: document.querySelector('#code').value.trim()});
+}
+function allowUsage(){
+ try{return localStorage.getItem('mh-no-stats')!=='1'&&navigator.globalPrivacyControl!==true}catch{return false}
+}
+function setUsage(enabled){
+ try{localStorage.setItem('mh-no-stats',enabled?'0':'1');if(!enabled)localStorage.removeItem('mh-browser')}catch{}
+}
+el('usageOpt').checked=allowUsage();el('usageOpt').disabled=navigator.globalPrivacyControl===true;
+function visitorId(){
+ if(!allowUsage())return;
+ try{
+  let v=JSON.parse(localStorage.getItem('mh-browser')||'null');
+  if(!v||!(v.until>Date.now())||!v.id){
+   v={id:crypto.randomUUID().replaceAll('-',''),until:Date.now()+30*86400000};
+   localStorage.setItem('mh-browser',JSON.stringify(v))
+  }
+  return v.id
+ }catch{return}
+}
+function shareClick(channel){
+ if(demo||!allowUsage())return;
+ fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'shareClick',channel}),keepalive:true}).catch(()=>{})
+}
+async function send(action,extra={}){if(demo){demoAction(action,extra);return}if(busy){if(action==="rate"){queuedRating=extra;return}if(action!=="state"&&!queuedAction)queuedAction={action,extra};return}busy=true;const requestGeneration=generation;try{let [res,s]=await requestGame({...session,lang:language,action,...extra,visitor:['create','join'].includes(action)?visitorId():undefined});if(requestGeneration!==generation)return;if (s.ageRequired && action === 'join') {
+  document.querySelector('#join-age').hidden = false;
+  document.querySelector('#join-adult').focus();
+}
+if(s.error==='expiredInvite'){returnHome();return}if(!res.ok)throw Error(s.error);if(s.reviewed)clearExperience();if(action==='suggest'){el('proposal').close();el('allowUse').checked=false;el('suggestion').value='';el('ideaError').textContent=''};if(inviteCode)clearInvite();session={id:s.id,code:s.code,invite:s.invite};sessionStorage.setItem('mi-hachi-session',JSON.stringify(session));connectLive();if(action==='submit'||s.phase!=='lobby'){el('writer').close();el('draft').value='';el('feedback').textContent=''}if(s.deadline&&s.now)s.localDeadline=Date.now()+s.deadline-s.now;if(queuedRating?.index===s.index)s.rating=queuedRating.dir;state=s;err.textContent='';render();if(!s.custom||s.phase!=='lobby'||s.submitted>=5)hideTip();else if(action==='join')showTip();}catch(e){if(requestGeneration!==generation)return;if(action==='experience')el('reviewError').textContent=translatedError(e.message);if(action==='submit')el('feedback').textContent=translatedError(e.message);if(action==='suggest')el('ideaError').textContent=translatedError(e.message);err.textContent=translatedError(e.message);if(action==='state'&&e.message==='יש להצטרף למשחק'){generation++;queuedRating=null;queuedAction=null;demo=false;session=null;sessionStorage.removeItem('mi-hachi-session');home()}}finally{busy=false;const pending=queuedRating;queuedRating=null;if(pending&&state?.index===pending.index&&['vote','result'].includes(state.phase)){send('rate',pending)}else if(queuedAction){const next=queuedAction;queuedAction=null;send(next.action,next.extra)}}}function translatedError(m){return (/* ERRORS */{})[m]||m}
+function generalLink(){
+ const url=new URL(language==='en'?'/en.html':'/',location.origin);
+ url.searchParams.set('lang',language);url.searchParams.set('home','1');return url.href
+}
+async function shareGame(){
+ const url=generalLink(),title='מי הכי?',text='גלו מי הכי במשפחה או בחברים!';
+ if(navigator.share)try{await navigator.share({title,text,url});shareClick('nativeShare');return}catch(e){if(e.name==='AbortError')return}
+ el('publicLink').value=url;el('copyStatus').textContent='';
+ el('whatsGame').href='https://wa.me/?text='+encodeURIComponent('🎮 '+title+' '+text+'\n'+url);
+ el('shareGameDialog').showModal()
+}
+async function copyGame(){
+ try{await navigator.clipboard.writeText(generalLink());el('copyStatus').textContent='הקישור הועתק!'}
+ catch{el('publicLink').select();el('copyStatus').textContent='אפשר להעתיק את הקישור המסומן'}
+}
+function inviteLink() {
+  const url = new URL(language==="en"?"/en.html":"/", location.origin);
+  url.searchParams.set("room", state.code);if(state.invite)url.searchParams.set('invite',state.invite);url.searchParams.set("lang",language);
+  return url.href;
+}
+function invitation() {
+  return [
+    '🎮 *הוזמנת לשחק איתנו!*',
+    '',
+    '👑 *מי הכי?*' + (state.adult ? ' (18+)' : ''),
+    'חושבים שאתם מכירים אחד את השני? בואו נבדוק! 😈',
+    '',
+    '🔑 קוד החדר: ' + state.code,
+    '',
+    'אפשר להצטרף עד תחילת המשחק ולכל היותר 30 דקות מפתיחת החדר.',
+    '👇 לחצו על הקישור והצטרפו למשחק',
+    inviteLink()
+  ].join('\n');
+}
+async function copyInvite(full = false) {
+  const text = full ? invitation() : inviteLink();
+  try {
+    await navigator.clipboard.writeText(text);
+    document.querySelector('#invite-status').textContent = full ? 'ההזמנה הועתקה' : 'הקישור הועתק';
+  } catch {
+    prompt('העתיקו את ההזמנה', text);
+  }
+}
+function shareInvite() {
+  shareClick('roomWA');
+  const target = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    ? 'https://api.whatsapp.com/send'
+    : 'https://web.whatsapp.com/send';
+  const url = new URL(target);
+  url.searchParams.set('text', invitation());
+  window.open(url.href, '_blank', 'noopener,noreferrer');
+}
+function personal(s){
+ if(!s.custom)return '';
+ let out=`<div class="writeCard"><button onclick="openWriter()" ${s.submitted>=5?'disabled':''}><i>✍️</i> ${s.submitted>=5?'שלחתם 5 שאלות':'הוסיפו שאלות משלכם'}</button>
+ ${s.submitted>=5?'':'<b>תפתיעו את החברים בשאלות אישיות 😏</b>'}
+ <small>שאלות שאושרו לחדר <b>${s.approved}</b> · שלחתם <b dir="ltr">${s.submitted}/5</b></small>
+ <small>${s.auto?'אישור אוטומטי':'באישור מנהל'} · כולם משתתפים בהצבעה</small></div>`;
+ for(const c of s.pending)out+='<p>'+esc(c.q)+(c.explicit?' 18+':'')+'</p>'+[true,false].map(v=>`<button class="alt" onclick="send('review',{key:'${c.key}',accept:${v}})">${v?'אישור':'דחייה'}</button>`).join('');
+ return out;
+}
+function hideTip(){clearTimeout(tipTimer);el('writeTip').hidden=true}
+function showTip(){
+ hideTip();el('writeTip').hidden=false;tipTimer=setTimeout(hideTip,4000)
+}
+function openWriter(){hideTip();if(!state?.custom||state.phase!=='lobby'||state.submitted>=5)return;el('mature').hidden=!state.adult;el('explicit').checked=false;el('feedback').textContent='';el('writer').showModal()}
+function pickRating(index,dir){
+ if(!state||state.index!==index||!['vote','result'].includes(state.phase))return;
+ const choice=state.rating===dir?null:dir;
+ state.rating=choice;
+ render();
+ send('rate',{index,dir:choice});
+}
+function opinion(s){
+ if(demo)return '';
+ const button=(dir,label)=>`<button class="${dir==='mid'?'middle':''}" aria-label="${label}" aria-pressed="${s.rating===dir}" onclick="pickRating(${s.index},'${dir}')">${dir==='mid'?label:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v12H2zm6 0 5-8c2-1 3 1 3 3l-1 4h5q3 0 2 4l-2 7q-.5 2-3 2H8z"/></svg>'}</button>`;
+ return '<div class="opinion" role="group" aria-label="משוב על השאלה"><span role="status">'+(s.rating?'אפשר לשנות או ללחוץ שוב לביטול':'אהבת את השאלה?')+'</span>'+button('up','אהבתי את השאלה')+button('mid','ככה ככה')+button('down','לא אהבתי את השאלה')+'</div>'
+}
+function render(){el('lang').hidden=demo;document.body.classList.remove('landing');let s=state,rolling=audioParty.frame(s,render),counting=audioParty.count(s);let p=s.players;let html=`<small>${demo?"הדגמה · קולות מדומים":"חדר "+s.code} · ${p.length} משתתפים</small>`;if(counting){html+='<h2>מוכנים?</h2><div id="countdown">'+counting+'</div>'}else if(rolling){html+='<h2>🥁 סופרים את הקולות…</h2>'}else if(s.phase==='lobby'){html+=`<h2>מחכים למשתתפים</h2><div class="code">${s.code}</div>${personal(s)}${demo?'':'<small>אפשר להצטרף עד תחילת המשחק ולכל היותר 30 דקות מפתיחת החדר.</small>'}<button onclick="copyInvite()" ${demo?"hidden":""}>העתקת קישור הזמנה</button><button class="alt" onclick="shareInvite()" ${demo?"hidden":""}>שיתוף בוואטסאפ</button><button onclick="copyInvite(true)" ${demo?"hidden":""}>העתקת ההזמנה המלאה</button><small role="status" id="invite-status"></small>${p.map(x=>'<p>👤 '+esc(x.name)+'</p>').join('')}${s.host?`<button class="alt" ${p.length<2||(s.only&&!s.approved)?'disabled':''} onclick="send('start')">מתחילים!</button>`:'<p>ממתינים למנהל המשחק</p>'}`;}else if(s.phase==='end'){html+='<h2 class="winner">🏆 תוצאות סופיות</h2>'+p.sort((a,b)=>b.score-a.score).map((x,i)=>`<p>${i===0?'👑':'⭐'} ${esc(x.name)} — ${x.score} קולות</p>`).join('');if(!demo)html+=`<button id="reviewBtn" ${s.reviewed?'disabled':''} onclick="el('experience').showModal()">${s.reviewed?'תודה על המשוב שלכם!':'💬 משוב על המשחק'}</button><button class="alt" ${s.sent?'disabled':''} onclick="el('proposal').showModal()">${s.sent?'תודה על ההמלצה!':'💡 להמליץ על שאלה'}</button><small class="motto">בזכותכם המשחק משתפר מיום ליום</small>`;if(s.mine?.length)html+='<h3>המשוב על השאלות שלך</h3>'+s.mine.map(c=>'<p>'+esc(c.q)+'<br>👍 '+c.up+' · 🔵 ככה ככה '+(c.mid||0)+' · 👎 '+c.down+'</p>').join('');}else{const cat=esc(s.question.category || 'מי הכי?');html+=`<p>${cat} · ${s.index+1}/${s.total}</p><div class="bar"><div class="fill" style="width:${(s.index+1)/s.total*100}%"></div></div><h2>${esc(s.question.personal?s.question.q:wording(s.question.q))}</h2>${opinion(s)}`;if(s.phase==='vote'){html+=`<p id="timer"></p><p>${s.received}/${p.length} הצביעו</p>${s.voted?'<h2>✓ ההצבעה נקלטה</h2><p>מחכים לכולם...</p>':`<div class="players">${p.map(x=>`<button onclick="send('vote',{target:'${x.key}',index:state.index})">${esc(x.name)}</button>`).join('')}</div>`}`;}else{let max=Math.max(...p.map(x=>x.count)),w=p.filter(x=>x.count===max&&max>0);html+=`<h2 class="winner">${w.length?'🎉 '+w.map(x=>esc(x.name)).join(' ו־'):'לא התקבלו קולות'}</h2>`+p.slice().sort((a,b)=>b.count-a.count).map(x=>{let n=s.received?Math.round(x.count/s.received*100):0;return `<div>${esc(x.name)} · ${n}% (${x.count})</div><div class="bar"><div class="fill" style="width:${n}%"></div></div>`}).join('')+(s.index===s.total-1||s.host?`<button class="alt" onclick="send('next',{index:${s.index}})">${s.index===s.total-1?'להמשיך לתוצאות':'המשך'}</button>`:'<p>מחכים למנהל המשחק</p>');}}html+='<button style="background:#607d86" onclick="if(confirm(\'לצאת מהמשחק?\')){generation++;queuedRating=null;queuedAction=null;demo=false;session=null;sessionStorage.removeItem(\'mi-hachi-session\');home()}">יציאה למסך הראשי</button>';app.innerHTML=html;tick()}function demoStart(){
+  const options = screenMode==="setup"&&selectedModes().length ? settings() : { modes:['family'], total:Math.min(30,+document.querySelector('#total').value) };
+  if (!options) return;
+  demo=true;
+  err.textContent='';
+  session=null;
+  sessionStorage.removeItem('mi-hachi-session');
+  const {modes}=options;const total=Math.min(options.total,modes.reduce((n,k)=>n+banks[k].questions.length,0));if(!total){demo=false;err.textContent='אין שאלות פעילות בקטגוריה';return}
+  const n=document.querySelector('#name').value.trim()||'אני';
+  const q=draw(banks,modes,total,limit=>Math.floor(Math.random()*limit));
+  state={code:'DEMO',host:true,players:[n,'דני (הדגמה)','נועה (הדגמה)','גל (הדגמה)'].map((name,i)=>({key:String(i),name,score:0,count:0})),phase:'lobby',index:0,total,questions:q};render()}function demoAction(action,extra){let s=state;if(action==='start'||action==='next'){if(action==='next')s.index++;if(s.index>=s.total)s.phase='end';else{s.phase='vote';s.question=s.questions[s.index];s.deadline=Date.now()+30000+(s.index===0?3000:0);s.timedOut=false;s.received=0;s.voted=false;s.players.forEach(p=>p.count=0)}}else if(action==='vote'&&s.phase==='vote'){s.players[+extra.target].count++;for(let i=0;i<3;i++)s.players[Math.floor(Math.random()*4)].count++;s.players.forEach(p=>p.score+=p.count);s.received=4;s.phase='result'}render()}function tick(){audioParty.tick(state,render);let t=document.querySelector('#timer');if(demo&&state?.phase==='vote'&&Date.now()>=state.deadline){state.timedOut=true;state.phase='result';render();return}if(t&&state)t.textContent='⏱ '+Math.max(0,Math.ceil(((state.localDeadline||state.deadline)-Date.now())/1000))+' שניות';}setInterval(tick,250);
+// Live connection: the server pushes every change. Polling runs only while it is not connected.
+var ws=null,wsSeq=0,wsWaiting=new Map(),wsRetry=0,wsTimer=null,endSynced=false;
+var LIVE_ACTIONS=new Set(['state','start','vote','experience','suggest','rate','next','submit','review']);
+function liveOpen(){return !!ws&&ws.readyState===1}
+function liveRequest(data){return new Promise((resolve,reject)=>{
+ const rid=++wsSeq,fail=()=>{wsWaiting.delete(rid);showNetwork();reject(Error('לא התקבל אישור. בדקו אם הפעולה נקלטה לפני ניסיון נוסף'))};
+ const t=setTimeout(fail,9500);wsWaiting.set(rid,{resolve,reject,t});
+ try{const {id,code,invite,...rest}=data;ws.send(JSON.stringify({...rest,rid}))}catch{clearTimeout(t);fail()}
+})}
+function dropWaiting(){for(const w of wsWaiting.values()){clearTimeout(w.t);w.reject(Error('לא התקבל אישור. בדקו אם הפעולה נקלטה לפני ניסיון נוסף'))}wsWaiting.clear()}
+function pushState(s){
+ if(!session||demo||!s||s.code!==session.code||s.id!==session.id)return;
+ if(s.reviewed)clearExperience();
+ if(s.phase!=='lobby'){el('writer').close();el('draft').value='';el('feedback').textContent=''}
+ if(s.deadline&&s.now)s.localDeadline=Date.now()+s.deadline-s.now;
+ if(queuedRating?.index===s.index)s.rating=queuedRating.dir;else if(busy&&state?.index===s.index)s.rating=state.rating;
+ state=s;render();
+ if(!s.custom||s.phase!=='lobby'||s.submitted>=5)hideTip()
+}
+function connectLive(){
+ if(!session||demo||ws||document.hidden||!('WebSocket' in window))return;
+ clearTimeout(wsTimer);wsTimer=null;
+ const url=new URL('/ws',location.href);url.protocol=location.protocol==='https:'?'wss:':'ws:';url.search='';
+ url.searchParams.set('code',session.code);url.searchParams.set('id',session.id);url.searchParams.set('lang',language);
+ let sock;try{sock=new WebSocket(url.href)}catch{return}
+ ws=sock;
+ sock.onopen=()=>{if(ws!==sock)return;wsRetry=0;send('state')};
+ sock.onmessage=e=>{if(ws!==sock)return;let m;try{m=JSON.parse(e.data)}catch{return}
+  if(m.type==='reply'){const w=wsWaiting.get(m.rid);if(!w)return;clearTimeout(w.t);wsWaiting.delete(m.rid);hideNetwork();w.resolve([{ok:m.status>=200&&m.status<300,status:m.status},m.body||{}])}
+  else if(m.type==='state')pushState(m.body)};
+ sock.onclose=()=>{if(ws!==sock)return;ws=null;dropWaiting();
+  if(!session||demo||document.hidden||(state?.phase==='end'&&wsRetry>=3))return;
+  wsTimer=setTimeout(connectLive,Math.min(30000,1000*2**wsRetry++))};
+}
+function closeLive(){clearTimeout(wsTimer);wsTimer=null;wsRetry=0;const s=ws;ws=null;if(s){s.onclose=null;s.onmessage=null;try{s.close()}catch{}}dropWaiting()}
+setInterval(()=>{if(el('network').open){retryConnection();return}
+ if(!session||demo||checkingInvite||document.hidden||liveOpen())return;
+ if(!ws&&!wsTimer)connectLive();
+ if(state?.phase==='end'){if(!endSynced){endSynced=true;send('state')}return}
+ endSynced=false;send('state')},3000);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden||!session||demo||checkingInvite)return;
+ wsRetry=0;if(liveOpen()){send('state');return}
+ if(!ws)connectLive();
+ if(state?.phase!=='end')send('state')});
+if(language==='he'&&localStorage.getItem('mh-language')==='en'&&new URLSearchParams(location.search).get('lang')!=='he'){location.replace('/en.html'+location.search)}else if(incoming.has('room')||incoming.has('invite')){session=session?.code===inviteCode?session:null;checkInvite()}else if(incoming.has('home'))returnHome();else if(session)send('state');else home()</script></html>
+
+
+
