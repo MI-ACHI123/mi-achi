@@ -17,7 +17,7 @@ dialog{border:0;border-radius:22px;max-width:min(410px,90vw);max-height:85dvh;pa
 dialog::backdrop{background:#211536a8}dialog ol{padding-inline-start:22px;line-height:1.5}dialog li{margin:10px 0}
 dialog{overflow-wrap:anywhere}dialog textarea{font:inherit;width:100%;border-radius:12px;padding:10px}summary{padding:12px;cursor:pointer}#catalog{text-align:right}#catalog summary{position:sticky;top:0;background:white}#customSettings{border-radius:12px;background:#f1ecff;padding:10px}#customSettings label{margin:6px;display:block}#customSettings input,#writer input{width:auto}.opinion{display:flex;align-items:center;justify-content:space-between;margin:8px auto 16px;padding:3px;border-radius:18px;width:min(285px,90%);background:#eee6ff;color:#4b297d;font-weight:bold;font-size:14px;direction:rtl}
 .opinion{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;padding:5px 8px 8px;justify-items:center}
-.opinion span{grid-column:1/-1}
+.opinion span{grid-column:1/-1}html[dir=ltr] .opinion span{direction:ltr}
 .opinion button.middle{background:#1464c4;color:white;width:min(100%,112px);font-size:15px;font-weight:700}
 .opinion button{display:grid;place-items:center;border:none;width:44px;height:40px;padding:0;margin:0;border-radius:15px;background:#087956;box-shadow:none;opacity:1;transition:transform .15s}
 .opinion button:last-child{background:#c8324a}.opinion button:active{transform:scale(.92)}.opinion button[aria-pressed=true]{outline:2px solid #241042}.opinion:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.7}
