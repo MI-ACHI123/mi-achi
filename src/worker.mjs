@@ -392,13 +392,13 @@ export class Stats extends DurableObject {
       };
       if (a.op === 'delete') { erase(card); d.rev++; return }
       if (['add', 'edit'].includes(a.op)) {
-        const mode = card?.mode || a.mode, q = typeof a.q === 'string' ? a.q.replace(/\s+/g, ' ').trim().replace(/[?？]+$/, '').trim() + '?' : '';
+        const mode = card && !(typeof a.mode === 'string' && own(allBanks(d), a.mode)) ? card.mode : a.mode, q = typeof a.q === 'string' ? a.q.replace(/\s+/g, ' ').trim().replace(/[?？]+$/, '').trim() + '?' : '';
         const text = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
         const en = text(a.en), es = text(a.es), ar = text(a.ar);
         if (a.op === 'edit' && q === card.q) {
-          // Same Hebrew: only the translations change, and the ratings stay.
-          const own_ = d.added.find(x => x.key === card.key), t = { en, es, ar };
-          if (own_) Object.assign(own_, t); else (d.fixes ??= {})[card.key] = t;
+          // Same Hebrew: translations and category can change, and the ratings stay.
+          const own_ = d.added.find(x => x.key === card.key), t = { en, es, ar, mode };
+          if (own_) Object.assign(own_, t); else (d.fixes ??= {})[card.key] = { ...d.fixes?.[card.key], ...t };
           d.rev++; return;
         }
         if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q && x.key !== card?.key)) return 'בחרו קטגוריה ונוסח באורך 3–160 תווים שעוד לא קיים במאגר.';

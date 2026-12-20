@@ -293,7 +293,7 @@ async function translateTo(l){
  catch(e){if(id===sequence)note(e.message||'התרגום לא הצליח. מלאו ידנית.')}
 }
 function addToCategory(key){edit();$('mode').value=key}
-function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=!!c;$('mode').value=c?.mode||$('category').value||lastMode()||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('esText').value=c?.es||'';$('arText').value=c?.ar||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'תיקון תרגום בלבד שומר את הדירוגים. שינוי בעברית מחליף את השאלה: הנוסח הישן נמחק והדירוגים מתחילים מאפס.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();editorReset(!!c);$('editor').showModal()}
+function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=false;$('mode').value=c?.mode||$('category').value||lastMode()||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('esText').value=c?.es||'';$('arText').value=c?.ar||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'העברה לקטגוריה אחרת או תיקון תרגום שומרים את הדירוגים. שינוי בעברית מחליף את השאלה: הנוסח הישן נמחק והדירוגים מתחילים מאפס.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();editorReset(!!c);$('editor').showModal()}
 async function save(more){
  const he=$('question').value.trim(),en=$('enText').value.trim();
  if(idea&&(!/[א-ת]/.test(he)||!/[a-z]/i.test(en))){$('editorError').textContent='לפני אישור ההמלצה יש למלא נוסח בעברית ובאנגלית.';return}
