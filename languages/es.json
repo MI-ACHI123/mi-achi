@@ -1,7 +1,7 @@
 {
  "locale": "es_ES",
  "personal": "✍️ Pregunta personal",
- "howto": "<ol><li>Escribe tu nombre. Crea una partida y elige las categorías y el número de preguntas.</li><li>Comparte el enlace o el código de seis dígitos. Los invitados se unen desde su móvil. Las salas para adultos piden confirmar la edad.</li><li>Con al menos dos jugadores, el anfitrión puede empezar. Después ya no se puede unir nadie más.</li><li>Vota por un jugador en 30 segundos. Puedes votarte a ti mismo. Valorar la pregunta es opcional.</li><li>Cuando todos votan o se acaba el tiempo, el anfitrión avanza. Los votos se suman en cada ronda.</li><li>Tras la última pregunta, cada jugador ve los resultados por su cuenta, puede enviar su opinión y sugerir una pregunta.</li></ol>",
+ "howto": "<ol><li>Escribe tu nombre. Crea una partida y elige las categorías y el número de preguntas.</li><li>Comparte el enlace o el código de seis dígitos. Los invitados se unen desde su móvil. Las salas para adultos piden confirmar la edad.</li><li>Con al menos dos jugadores, el anfitrión puede empezar. Después ya no se puede unir nadie más.</li><li>Vota por un jugador en 30 segundos. Puedes votarte a ti mismo. Valorar la pregunta es opcional.</li><li>Cuando todos votan o se acaba el tiempo, el anfitrión avanza. Los votos se suman en cada ronda.</li><li>Tras la última pregunta, cada jugador ve los resultados por su cuenta, puede enviar su opinión y sugerir una pregunta.</li><li>Con 5 jugadores o más, no puedes votarte a ti mismo.</li></ol>",
  "ui": {
   "מי הכי?": "¿Quién es más?",
   "גלו מי הכי במשפחה או בחברים!": "¡Descubre quién es el más… en tu familia o con tus amigos!",

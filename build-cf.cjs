@@ -24,7 +24,7 @@ fs.writeFileSync('dist/index.html', game.replace('/* GAME_DATA */', () => data(b
 const languages = {
   en: {
     ui: uiEn, errors: errorsEn, questions: english, categories: english, locale: 'en_US', dir: 'ltr',
-    howto: '<ol><li>Enter your name. Create a game and select categories and rounds.</li><li>Share the link or six-digit room code. Guests can join from their phones. Adult rooms require age confirmation.</li><li>With at least two players, the host can start. No new players can join after that.</li><li>Vote for one player within 30 seconds. You can vote for yourself. Rating the question is optional.</li><li>After all votes or when time runs out, the host advances. Votes add up across rounds.</li><li>After the last question, each player can open the results independently, send feedback and suggest a question.</li></ol>'
+    howto: '<ol><li>Enter your name. Create a game and select categories and rounds.</li><li>Share the link or six-digit room code. Guests can join from their phones. Adult rooms require age confirmation.</li><li>With at least two players, the host can start. No new players can join after that.</li><li>Vote for one player within 30 seconds. You can vote for yourself. Rating the question is optional.</li><li>After all votes or when time runs out, the host advances. Votes add up across rounds.</li><li>After the last question, each player can open the results independently, send feedback and suggest a question.</li><li>With 5 or more players, you can\'t vote for yourself.</li></ol>'
   },
   es: { ...require('./languages/es.json'), dir: 'ltr' },
   ar: { ...require('./languages/ar.json'), dir: 'rtl' }

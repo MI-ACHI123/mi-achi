@@ -381,6 +381,7 @@ function update(current, a, now) {
     if (action === 'vote' && r.phase === 'vote' && a.index === r.index && !own(r.votes, id)) {
       if (now < r.opens) { error = 'ההצבעה עדיין לא נפתחה'; return r }
       const target = Object.keys(r.players).find(k => hash(k) === a.target);
+      if (target === id && Object.keys(r.players).length >= 5) { error = 'אי אפשר להצביע לעצמך'; return r }
       if (target) { r.votes[id] = target; if (Object.keys(r.votes).length === Object.keys(r.players).length) reveal(r) }
     }
     if (action === 'next' && r.phase === 'result' && a.index === r.index) {
@@ -413,7 +414,7 @@ function view(room, id, lang) {
     const ratings = Object.values(c.ratings || {}); return { q: c.q, up: ratings.filter(v => v === 'up').length, mid: ratings.filter(v => v === 'mid').length, down: ratings.filter(v => v === 'down').length }
   }) : [];
   const players = Object.entries(r.players).map(([key, name]) => ({ key: hash(key), name, score: ['end', 'result'].includes(r.phase) ? r.scores[key] || 0 : 0, count: r.phase === 'result' ? r.counts[key] || 0 : 0 }));
-  return { id, code: r.code, invite: r.phase === 'lobby' ? r.invite : undefined, adult: !!r.adult, host: id === r.host, players, phase: r.phase, index: r.index, total: r.q.length, mine, reviewed: !!r.reviewed?.[id], sent: !!r.sent?.[id], rating: card?.drafts?.[id], question: r.phase === 'lobby' || !card ? null : questionView(card, langOf(lang)), only: r.only, custom: r.custom, auto: r.auto, approved: ready(r).length, submitted: r.cards.filter(c => c.owner === id).length, pending: id === r.host ? r.cards.filter(c => c.status === 'pending').map(({ q, key, explicit }) => ({ q, key, explicit })) : [], deadline: r.deadline, now: Date.now(), streak: r.streak || 0, timedOut: !!r.timedOut, voted: own(r.votes, id), received: Object.keys(r.votes).length };
+  return { id, self: hash(id), code: r.code, invite: r.phase === 'lobby' ? r.invite : undefined, adult: !!r.adult, host: id === r.host, players, phase: r.phase, index: r.index, total: r.q.length, mine, reviewed: !!r.reviewed?.[id], sent: !!r.sent?.[id], rating: card?.drafts?.[id], question: r.phase === 'lobby' || !card ? null : questionView(card, langOf(lang)), only: r.only, custom: r.custom, auto: r.auto, approved: ready(r).length, submitted: r.cards.filter(c => c.owner === id).length, pending: id === r.host ? r.cards.filter(c => c.status === 'pending').map(({ q, key, explicit }) => ({ q, key, explicit })) : [], deadline: r.deadline, now: Date.now(), streak: r.streak || 0, timedOut: !!r.timedOut, voted: own(r.votes, id), received: Object.keys(r.votes).length };
 }
 
 export class Room extends DurableObject {
