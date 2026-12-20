@@ -35,6 +35,7 @@ for (const [lang, t] of Object.entries(languages)) {
     .replace("e.message==='יש להצטרף למשחק'", () => 'translatedError(e.message)===' + JSON.stringify(t.errors['יש להצטרף למשחק']));
   for (const key of Object.keys(t.ui).sort((a, b) => b.length - a.length)) page = page.replaceAll(key, t.ui[key]);
   const translated = JSON.parse(JSON.stringify(banks));
+  if (lang === 'ar') delete translated.army; // Not shown in Arabic (matches HIDDEN_IN in src/worker.mjs).
   for (const bank of Object.values(translated)) {
     bank.title = t.categories[bank.title]; bank.questions = bank.questions.map(q => t.questions[q]);
     if (!bank.title || bank.questions.some(q => !q)) throw Error('Translation missing in ' + lang + ': ' + JSON.stringify(Object.values(banks).find(b => b === bank)?.title || bank.title));

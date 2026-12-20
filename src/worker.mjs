@@ -13,6 +13,9 @@ import arabic from '../languages/ar.json';
 // Question and category text for each extra language. Hebrew is the source; English keeps its original files.
 const LANGS = ['en', 'es', 'ar'];
 const TR = { en: { questions: english, categories: english, personal: '✍️ Personal question' }, es: spanish, ar: arabic };
+// Categories that are not shown in a language, and are taken out of any room with a player in that language.
+const HIDDEN_IN = { ar: ['army'] };
+const hiddenTitles = l => (HIDDEN_IN[l] || []).map(k => banks[k]?.title).filter(Boolean);
 const langOf = l => LANGS.includes(l) ? l : 'he';
 
 const token = () => randomBytes(24).toString('hex');
@@ -92,6 +95,7 @@ export class Stats extends DurableObject {
     const d = await this.load(), list = active(d, true);
     for (const b of Object.values(list)) { delete b.en; delete b.es; delete b.ar; delete b.hidden }
     const l = langOf(lang);
+    for (const k of HIDDEN_IN[l] || []) delete list[k];
     if (l !== 'he') {
       const added = new Map(d.added.map(c => [c.q, c])), all = allBanks(d);
       for (const [k, b] of Object.entries(list)) { b.title = categoryIn(all[k], l); b.questions = b.questions.map(q => questionIn(added.get(q), q, l)) }
@@ -271,6 +275,13 @@ function reveal(r, timedOut = false) {
   r.streak = leader ? (r.leader === leader ? r.streak + 1 : 1) : 0; r.leader = leader;
 }
 function round(r, now) { r.phase = 'vote'; r.votes = {}; r.counts = {}; r.timedOut = false; r.opens = now + (r.index === 0 ? 3000 : 0); r.deadline = r.opens + 30000 }
+// Swaps out questions from categories hidden in the language of any player in the room.
+function dropHidden(r) {
+  const titles = new Set(Object.values(r.langs || {}).flatMap(hiddenTitles));
+  if (!titles.size) return;
+  const ok = c => !titles.has(c.category), spare = (r.reserve || []).filter(c => ok(c) && !r.q.some(x => x.q === c.q));
+  r.q = r.q.map(c => ok(c) ? c : spare.shift()).filter(Boolean);
+}
 function normalize(r) { for (const k of ['votes', 'counts', 'scores']) r[k] = r[k] || {}; return r }
 function queue(r, x) { (r.outbox ??= []).push({ ...x, id: token(), day: day(), until: r.expiresAt }) }
 // Drafts are private to the player. Only committed ratings enter the outbox.
@@ -292,7 +303,7 @@ function update(current, a, now) {
     if (action === 'create') {
       if (current && current.expiresAt > now) { error = 'נסו ליצור חדר שוב'; return current }
       const p = a.prepared;
-      return { code: a.code, modes: a.modes ?? [a.mode], visitors: visitor ? [visitor] : [], invite: randomBytes(16).toString('hex'), adult: p.adult, only: p.only, custom: p.only || a.mixCustom !== false, auto: a.auto !== false, cards: p.seeds, host: id, players: { [id]: name }, q: p.questions, index: 0, phase: 'lobby', expiresAt: now + 30 * 60 * 1000 };
+      return { code: a.code, modes: a.modes ?? [a.mode], visitors: visitor ? [visitor] : [], invite: randomBytes(16).toString('hex'), adult: p.adult, only: p.only, custom: p.only || a.mixCustom !== false, auto: a.auto !== false, cards: p.seeds, host: id, players: { [id]: name }, langs: { [id]: a.lang || 'he' }, reserve: p.reserve || [], q: p.questions, index: 0, phase: 'lobby', expiresAt: now + 30 * 60 * 1000 };
     }
     if (action === 'join' && a.invite !== undefined && (!current || current.invite !== a.invite || current.expiresAt <= now || current.phase !== 'lobby')) {
       error = 'expiredInvite'; return current
@@ -304,7 +315,7 @@ function update(current, a, now) {
       if (r.phase !== 'lobby') { error = 'החדר אינו פתוח'; return current }
       if (Object.keys(r.players).length >= 30) { error = 'החדר מלא'; return current }
       if (Object.values(r.players).includes(name)) { error = 'השם כבר תפוס'; return current }
-      r.players[id] = name; if (visitor) (r.visitors ??= []).push(visitor);
+      r.players[id] = name; (r.langs ??= {})[id] = a.lang || 'he'; if (visitor) (r.visitors ??= []).push(visitor);
     }
     if (!own(r.players, id)) { error = 'יש להצטרף למשחק'; return current }
     if (action === 'submit' || action === 'review') {
@@ -322,6 +333,7 @@ function update(current, a, now) {
     }
     if (r.phase === 'vote' && now >= r.deadline) reveal(r, true);
     if (action === 'start' && id === r.host && r.phase === 'lobby' && Object.keys(r.players).length >= 2) {
+      dropHidden(r);
       const extra = ready(r).map(({ q, explicit, owner }) => ({ q, owner, category: '✍️ שאלה אישית' + (explicit ? ' 18+' : '') }));
       if (r.only && !extra.length) { error = 'חסרה שאלה מאושרת שמתאימה לשחקנים'; return r }
       const n = r.q.length;
@@ -329,7 +341,7 @@ function update(current, a, now) {
       r.expiresAt = now + 24 * 60 * 60 * 1000;
       r.cards = []; round(r, now); r.startedAt = now; r.startDay = day();
       queue(r, { players: Object.keys(r.players).length, modes: [...new Set(r.modes || [])], visitors: [...new Set(r.visitors || [])] });
-      delete r.visitors;
+      delete r.visitors; delete r.reserve;
     }
     if (action === 'experience') {
       const clean = v => typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : '';
@@ -612,12 +624,17 @@ async function api(request, env) {
     const modes = a.modes ?? [a.mode];
     const only = Array.isArray(modes) && modes.length === 1 && modes[0] === 'personal';
     const total = [15, 30, 60, 100].includes(a.total) ? a.total : 15;
-    let adult = false, questions = [];
+    let adult = false, questions = [], reserve = [];
     if (!only) {
       let drawn;
       try { drawn = await stats.prepare(modes, total) } catch { return json(503, { error: 'טעינת המאגר נכשלה, נסו שוב' }) }
       if (drawn.error) return json(400, { error: drawn.error });
       adult = drawn.adult; questions = drawn.questions;
+      const hidden = Object.values(HIDDEN_IN).flat().filter(k => modes.includes(k));
+      if (hidden.length) {
+        const rest = modes.filter(k => !hidden.includes(k)), from = rest.length ? rest : ['friends', 'fun', 'family'];
+        try { const more = await stats.prepare(from, total); if (!more.error) reserve = more.questions.filter(c => !questions.some(x => x.q === c.q)) } catch { }
+      }
     }
     adult ||= (only || a.mixCustom !== false) && a.allow18 === true;
     if (adult && a.adult !== true) return json(403, { ageRequired: true, error: AGE_ERROR });
@@ -633,7 +650,7 @@ async function api(request, env) {
         seeds.push({ owner: id, key: token(), q: q + '?', explicit: false, status: 'ok' });
       }
     }
-    prepared = { questions, seeds, adult, only };
+    prepared = { questions, seeds, adult, only, reserve };
   }
   try {
     for (let attempt = 0; attempt < 4; attempt++) {
