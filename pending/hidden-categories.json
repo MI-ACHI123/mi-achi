@@ -1,0 +1,572 @@
+{
+ "note": "Categories hidden from the game on 2026-12-20. Restore by putting them back in questions.json. Translations included.",
+ "categories": {
+  "island": {
+   "title": "🏝️ הישרדות",
+   "adult": false,
+   "title_en": "🏝️ Survival",
+   "title_es": "🏝️ Supervivencia",
+   "title_ar": "🏝️ البقاء على قيد الحياة",
+   "questions": [
+    {
+     "he": "מי יקים/תקים ברית עם שני אנשים שכבר תכננו להדיח אותו/אותה?",
+     "en": "Who forms an alliance with two people plotting their exit?",
+     "es": "¿Quién hace una alianza con dos personas que ya planeaban expulsarle?",
+     "ar": "مَن سيعقد/ستعقد تحالفًا مع شخصين خططا مسبقًا لإقصائه/لإقصائها؟"
+    },
+    {
+     "he": "מי יבנה/תבנה ערסל לפני שיש גג למחסה?",
+     "en": "Who builds a hammock before a roof?",
+     "es": "¿Quién construye una hamaca antes de tener techo en el refugio?",
+     "ar": "مَن سيبني/ستبني أرجوحة نوم قبل أن يكون للملجأ سقف؟"
+    },
+    {
+     "he": "מי ייתן/תיתן שמות לתרנגולות ויהפוך/ותהפוך את כולם לצמחונים?",
+     "en": "Who names the chickens and turns everyone vegetarian?",
+     "es": "¿Quién les pone nombre a las gallinas y convierte a todos en vegetarianos?",
+     "ar": "مَن سيسمّي/ستسمّي الدجاجات ويحوّل/وتحوّل الجميع إلى نباتيين؟"
+    },
+    {
+     "he": "מי יחביא/תחביא קוקוס ליום שחור ויישב/ותישב עליו בטעות?",
+     "en": "Who hides an emergency coconut and sits on it?",
+     "es": "¿Quién esconde un coco para emergencias y se sienta encima sin querer?",
+     "ar": "مَن سيخبّئ/ستخبّئ جوزة هند ليوم أسود ويجلس/وتجلس عليها بالخطأ؟"
+    },
+    {
+     "he": "מי ישכנע/תשכנע את השבט שחלוקת הוראות נחשבת עבודה?",
+     "en": "Who convinces the tribe giving orders counts as work?",
+     "es": "¿Quién convence a la tribu de que dar órdenes cuenta como trabajo?",
+     "ar": "مَن سيقنع/ستقنع القبيلة بأن توزيع الأوامر يُعتبر عملًا؟"
+    },
+    {
+     "he": "מי יצייר/תצייר על החול ״הצילו״ בכתב שאף אחד לא מבין?",
+     "en": "Who writes an illegible SOS in the sand?",
+     "es": "¿Quién dibuja «socorro» en la arena con una letra que nadie entiende?",
+     "ar": "مَن سيكتب/ستكتب «النجدة» على الرمل بخط لا يفهمه أحد؟"
+    },
+    {
+     "he": "מי יתנדב/תתנדב לשמור בלילה בגלל הנחירות במחנה?",
+     "en": "Who volunteers for night watch to escape the snoring?",
+     "es": "¿Quién se ofrece a hacer la guardia nocturna por los ronquidos del campamento?",
+     "ar": "مَن سيتطوع/ستتطوع للحراسة الليلية بسبب الشخير في المخيم؟"
+    },
+    {
+     "he": "מי ישתמש/תשתמש בחולצה האחרונה בתור דגל לשבט?",
+     "en": "Who uses their last shirt as the tribe flag?",
+     "es": "¿Quién usa su última camiseta como bandera de la tribu?",
+     "ar": "مَن سيستخدم/ستستخدم آخر قميص له/لها كعلم للقبيلة؟"
+    },
+    {
+     "he": "מי יבקש/תבקש הצבעה חוזרת בטענה שזו הייתה רק חזרה?",
+     "en": "Who requests a revote claiming that was a rehearsal?",
+     "es": "¿Quién pide repetir la votación diciendo que era solo un ensayo?",
+     "ar": "مَن سيطلب/ستطلب إعادة التصويت بحجة أنه كان مجرد تمرين؟"
+    },
+    {
+     "he": "מי יהפוך/תהפוך צדף לשרשרת חסינות ויצליח/ותצליח למכור את הסיפור?",
+     "en": "Who passes off a shell necklace as an immunity idol?",
+     "es": "¿Quién convierte una concha en un collar de inmunidad y consigue vender la historia?",
+     "ar": "مَن سيحوّل/ستحوّل صدفة إلى قلادة حصانة وينجح/وتنجح في إقناع الجميع بالقصة؟"
+    },
+    {
+     "he": "מי יבזבז/תבזבז משאלה על כרית מהבית?",
+     "en": "Who wastes a wish on a pillow from home?",
+     "es": "¿Quién malgasta un deseo en una almohada de casa?",
+     "ar": "مَن سيضيّع/ستضيّع أمنية على وسادة من البيت؟"
+    },
+    {
+     "he": "מי ימצא/תמצא מים מתוקים תוך כדי חיפוש פרטיות?",
+     "en": "Who finds fresh water while looking for privacy?",
+     "es": "¿Quién encuentra agua dulce mientras buscaba un poco de intimidad?",
+     "ar": "مَن سيجد/ستجد ماءً عذبًا أثناء البحث عن بعض الخصوصية؟"
+    },
+    {
+     "he": "מי יבנה/תבנה רפסודה ויקרא/ותקרא לה על שם מי שסירב לעזור?",
+     "en": "Who names a raft after the person who refused to help?",
+     "es": "¿Quién construye una balsa y le pone el nombre de quien se negó a ayudar?",
+     "ar": "مَن سيبني/ستبني طوفًا ويسمّيه/وتسمّيه على اسم مَن رفض المساعدة؟"
+    },
+    {
+     "he": "מי יקבע/תקבע כללים למקלחת באי שאין בו מקלחת?",
+     "en": "Who sets shower rules on an island with no shower?",
+     "es": "¿Quién pone normas para la ducha en una isla sin ducha?",
+     "ar": "مَن سيضع/ستضع قواعد للاستحمام في جزيرة لا يوجد فيها حمام؟"
+    },
+    {
+     "he": "מי יחזור/תחזור ממשימת אוכל עם מתכון?",
+     "en": "Who returns from a food challenge with a recipe?",
+     "es": "¿Quién vuelve de una prueba de comida con una receta?",
+     "ar": "مَن سيعود/ستعود من مهمة الطعام بوصفة؟"
+    },
+    {
+     "he": "מי ינסה/תנסה להתיידד עם קוף ויאבד/ותאבד את ארוחת הבוקר?",
+     "en": "Who befriends a monkey and loses breakfast?",
+     "es": "¿Quién intenta hacerse amigo de un mono y pierde el desayuno?",
+     "ar": "مَن سيحاول/ستحاول مصادقة قرد ويخسر/وتخسر فطوره/فطورها؟"
+    },
+    {
+     "he": "מי יציע/תציע להדיח את היחיד שיודע לבשל?",
+     "en": "Who suggests voting out the only cook?",
+     "es": "¿Quién propone expulsar al único que sabe cocinar?",
+     "ar": "مَن سيقترح/ستقترح إقصاء الوحيد الذي يعرف الطبخ؟"
+    },
+    {
+     "he": "מי יפתח/תפתח עסק להחלפת פירות תמורת תורנויות?",
+     "en": "Who starts trading fruit for chores?",
+     "es": "¿Quién abre un negocio de cambiar fruta por turnos de tareas?",
+     "ar": "مَن سيفتح/ستفتح مشروعًا لمبادلة الفواكه بالمناوبات؟"
+    },
+    {
+     "he": "מי יבקש/תבקש מהמצלמה לצלם מהצד הטוב גם אחרי שבוע בגשם?",
+     "en": "Who asks for their good side after a week in the rain?",
+     "es": "¿Quién le pide a la cámara que le grabe por su lado bueno después de una semana bajo la lluvia?",
+     "ar": "مَن سيطلب/ستطلب من الكاميرا التصوير من الجانب الجميل حتى بعد أسبوع تحت المطر؟"
+    },
+    {
+     "he": "מי יחלק/תחלק אורז גרגר גרגר כדי שלא יריבו?",
+     "en": "Who divides rice grain by grain to prevent fights?",
+     "es": "¿Quién reparte el arroz grano a grano para que nadie se pelee?",
+     "ar": "مَن سيوزّع/ستوزّع الأرز حبة حبة حتى لا يتشاجروا؟"
+    },
+    {
+     "he": "מי ירצה/תרצה להישאר על האי כי אין הודעות מהעבודה?",
+     "en": "Who wants to stay on the island to avoid work messages?",
+     "es": "¿Quién querría quedarse en la isla porque no le llegan mensajes del trabajo?",
+     "ar": "مَن سيرغب/سترغب في البقاء على الجزيرة لأنه لا توجد رسائل من العمل؟"
+    },
+    {
+     "he": "מי יצליח/תצליח לסכסך בין שני שבטים בלי לצאת מהמחנה?",
+     "en": "Who turns two tribes against each other without leaving camp?",
+     "es": "¿Quién logra enfrentar a dos tribus sin salir del campamento?",
+     "ar": "مَن سينجح/ستنجح في إشعال الفتنة بين قبيلتين دون مغادرة المخيم؟"
+    },
+    {
+     "he": "מי ישאל/תשאל את המודח אם אפשר לקבל את הנעליים שלו?",
+     "en": "Who asks the departing contestant for their shoes?",
+     "es": "¿Quién le pregunta al expulsado si le puede dar sus zapatos?",
+     "ar": "مَن سيسأل/ستسأل المُقصى إن كان يمكن أن يأخذ/تأخذ حذاءه؟"
+    },
+    {
+     "he": "מי יבכה/תבכה כשיגיע מכתב מהבית ויגלה/ותגלה שזה חשבון?",
+     "en": "Who cries over mail from home and finds a bill?",
+     "es": "¿Quién llora cuando llega una carta de casa y descubre que es una factura?",
+     "ar": "مَن سيبكي/ستبكي عند وصول رسالة من البيت ثم يكتشف/تكتشف أنها فاتورة؟"
+    },
+    {
+     "he": "מי ינצח/תנצח במשימת שיווי משקל בזכות שנים באוטובוס?",
+     "en": "Who wins a balance challenge thanks to years riding buses?",
+     "es": "¿Quién gana una prueba de equilibrio gracias a años en el autobús?",
+     "ar": "مَن سيفوز/ستفوز في تحدي التوازن بفضل سنوات في الحافلة؟"
+    },
+    {
+     "he": "מי ישכנע/תשכנע את כולם לוותר על הפרס לכבוד יום ההולדת שלו/שלה?",
+     "en": "Who convinces everyone to give up the prize for their birthday?",
+     "es": "¿Quién convence a todos de renunciar al premio por su cumpleaños?",
+     "ar": "مَن سيقنع/ستقنع الجميع بالتنازل عن الجائزة احتفالًا بعيد ميلاده/ميلادها؟"
+    },
+    {
+     "he": "מי יחלום/תחלום על שניצל ויתעורר/ותתעורר עם עלה בפה?",
+     "en": "Who dreams of schnitzel and wakes up chewing a leaf?",
+     "es": "¿Quién sueña con un escalope y se despierta con una hoja en la boca?",
+     "ar": "مَن سيحلم/ستحلم بالشنيتسل ويستيقظ/وتستيقظ وفي فمه/فمها ورقة شجر؟"
+    },
+    {
+     "he": "מי יהפוך/תהפוך לדמות המובילה בשבט בזכות השכמה מוקדמת?",
+     "en": "Who becomes leader just by getting up early?",
+     "es": "¿Quién se convierte en líder de la tribu solo por madrugar?",
+     "ar": "مَن سيصبح/ستصبح الشخصية القيادية في القبيلة فقط بفضل الاستيقاظ المبكر؟"
+    },
+    {
+     "he": "מי יצביע/תצביע לעצמו/לעצמה כדי לחזור בזמן לחג?",
+     "en": "Who votes themselves out to be home for the holiday?",
+     "es": "¿Quién vota contra sí mismo para volver a tiempo para la fiesta?",
+     "ar": "مَن سيصوّت/ستصوّت ضد نفسه/نفسها ليعود/لتعود في الوقت المناسب للعيد؟"
+    },
+    {
+     "he": "מי יגיע/תגיע לגמר בלי שאף אחד יזכור באיזה שבט התחיל?",
+     "en": "Who reaches the final without anyone remembering their tribe?",
+     "es": "¿Quién llega a la final sin que nadie recuerde en qué tribu empezó?",
+     "ar": "مَن سيصل/ستصل إلى النهائي دون أن يتذكر أحد في أي قبيلة بدأ/بدأت؟"
+    }
+   ]
+  },
+  "social": {
+   "title": "📱 רשתות חברתיות",
+   "adult": false,
+   "title_en": "📱 Social media",
+   "title_es": "📱 Redes sociales",
+   "title_ar": "📱 مواقع التواصل",
+   "questions": [
+    {
+     "he": "מי יעלה/תעלה סטורי בשביל צופה אחד ויבדוק/ותבדוק אם הגיע?",
+     "en": "Who posts a story for one person and checks if they saw it?",
+     "es": "¿Quién sube una historia para una sola persona y revisa si la vio?",
+     "ar": "مَن سينشر/ستنشر قصة لمشاهد واحد ويتحقق/وتتحقق إن رآها؟"
+    },
+    {
+     "he": "מי מוחק/מוחקת תמונה אם החברים לא הגיבו בזמן?",
+     "en": "Who deletes a photo if friends don’t comment fast enough?",
+     "es": "¿Quién borra una foto si los amigos no la comentan a tiempo?",
+     "ar": "مَن يحذف/تحذف صورة إذا لم يعلّق الأصدقاء في الوقت المناسب؟"
+    },
+    {
+     "he": "מי מגיב/מגיבה ״איפה זה?״ כשהמיקום כתוב בענק?",
+     "en": "Who asks “Where is this?” under a huge location tag?",
+     "es": "¿Quién comenta «¿dónde es esto?» cuando la ubicación está en letras gigantes?",
+     "ar": "مَن يعلّق/تعلّق «أين هذا؟» والموقع مكتوب بخط ضخم؟"
+    },
+    {
+     "he": "מי ינהל/תנהל חשבון לכלב ויגיב/ותגיב לו מהפרטי?",
+     "en": "Who runs the dog’s account and comments from their own?",
+     "es": "¿Quién lleva la cuenta del perro y le comenta desde la suya?",
+     "ar": "مَن سيدير/ستدير حسابًا للكلب ويعلّق/وتعلّق عليه من حسابه/حسابها الخاص؟"
+    },
+    {
+     "he": "מי יעשה/תעשה לייק בטעות לתמונה מ־2016 וישקול/ותשקול לעבור מדינה?",
+     "en": "Who accidentally likes a photo from 2016 and considers moving abroad?",
+     "es": "¿Quién da like sin querer a una foto de 2016 y piensa en mudarse de país?",
+     "ar": "مَن سيضع/ستضع إعجابًا بالخطأ على صورة من 2016 ويفكر/وتفكر في الهجرة؟"
+    },
+    {
+     "he": "מי יעלה/תעלה תמונה עם יד מסתורית ברקע כדי שיחשבו שיש לו/לה זוגיות?",
+     "en": "Who posts a mystery hand to suggest a new romance?",
+     "es": "¿Quién sube una foto con una mano misteriosa de fondo para que crean que tiene pareja?",
+     "ar": "مَن سينشر/ستنشر صورة فيها يد غامضة في الخلفية ليظنوا أن لديه/لديها علاقة؟"
+    },
+    {
+     "he": "מי מתעד/מתעדת אימון ארוך יותר מהאימון עצמו?",
+     "en": "Who spends longer filming the workout than working out?",
+     "es": "¿Quién tarda más grabando el entrenamiento que entrenando?",
+     "ar": "مَن يوثّق/توثّق التمرين وقتًا أطول من التمرين نفسه؟"
+    },
+    {
+     "he": "מי מצלם/מצלמת סרטון התנצלות עם תאורה מקצועית?",
+     "en": "Who films an apology with professional lighting?",
+     "es": "¿Quién graba un vídeo de disculpa con iluminación profesional?",
+     "ar": "مَن يصوّر/تصوّر فيديو اعتذار بإضاءة احترافية؟"
+    },
+    {
+     "he": "מי יפסיק/תפסיק לעקוב וימשיך/ותמשיך לבדוק ידנית?",
+     "en": "Who unfollows someone and keeps checking manually?",
+     "es": "¿Quién deja de seguir a alguien y sigue entrando a mirar su perfil?",
+     "ar": "مَن سيلغي/ستلغي المتابعة ويستمر/وتستمر في الدخول للبحث يدويًا؟"
+    },
+    {
+     "he": "מי מעלה תמונה מחופשה קודמת כשמשעמם במשרד?",
+     "en": "Who posts old vacation photos when bored at work?",
+     "es": "¿Quién sube fotos de unas vacaciones pasadas cuando se aburre en la oficina?",
+     "ar": "مَن ينشر/تنشر صورة من عطلة سابقة عندما يشعر/تشعر بالملل في المكتب؟"
+    },
+    {
+     "he": "מי כותב/כותבת ״הרבה שאלו אותי״ אחרי שאלה מאמא?",
+     "en": "Who writes “Lots of you asked” after one question from Mom?",
+     "es": "¿Quién escribe «muchos me han preguntado» después de una pregunta de su madre?",
+     "ar": "مَن يكتب/تكتب «كثيرون سألوني» بعد سؤال واحد من أمه/أمها؟"
+    },
+    {
+     "he": "מי יעלה/תעלה סקר ויבחר/ותבחר דווקא באפשרות שהפסידה?",
+     "en": "Who posts a poll and picks the losing option?",
+     "es": "¿Quién hace una encuesta y elige justo la opción que perdió?",
+     "ar": "مَن سينشر/ستنشر استطلاعًا ويختار/وتختار بالذات الخيار الخاسر؟"
+    },
+    {
+     "he": "מי יפתח/תפתח חשבון נוסף כדי לראות סטורי של מי שחסם אותו/אותה?",
+     "en": "Who creates a second account to watch stories after getting blocked?",
+     "es": "¿Quién abre otra cuenta para ver las historias de quien le bloqueó?",
+     "ar": "مَن سيفتح/ستفتح حسابًا آخر ليرى/لترى قصص مَن حظره/حظرها؟"
+    },
+    {
+     "he": "מי יסתיר/תסתיר סטורי מהבוס וישכח/ותשכח שהם חברים בפייסבוק?",
+     "en": "Who hides stories from the boss but forgets Facebook?",
+     "es": "¿Quién oculta sus historias al jefe y olvida que son amigos en Facebook?",
+     "ar": "مَن سيخفي/ستخفي القصة عن المدير وينسى/وتنسى أنهما صديقان على فيسبوك؟"
+    },
+    {
+     "he": "מי יעשה/תעשה סדר בקלוז פרנדס אחרי כל ריב?",
+     "en": "Who revises their Close Friends list after every fight?",
+     "es": "¿Quién reorganiza su lista de mejores amigos después de cada pelea?",
+     "ar": "مَن سيرتّب/سترتّب قائمة الأصدقاء المقربين بعد كل شجار؟"
+    },
+    {
+     "he": "מי יכתוב/תכתוב תגובה חריפה וימחק/ותמחק לפני השליחה?",
+     "en": "Who writes a savage comment then deletes it before sending?",
+     "es": "¿Quién escribe un comentario brutal y lo borra antes de enviarlo?",
+     "ar": "مَن سيكتب/ستكتب تعليقًا لاذعًا ويحذفه/وتحذفه قبل الإرسال؟"
+    },
+    {
+     "he": "מי יזהה/תזהה מסעדה לפי פינה של צלחת בתמונה?",
+     "en": "Who recognizes a restaurant from the corner of a plate?",
+     "es": "¿Quién reconoce un restaurante por la esquina de un plato en una foto?",
+     "ar": "مَن سيعرف/ستعرف المطعم من زاوية صحن في الصورة؟"
+    },
+    {
+     "he": "מי יעלה/תעלה תמונה קבוצתית שכולם בה עם עיניים עצומות חוץ ממנו/ממנה?",
+     "en": "Who posts the group photo where only their eyes are open?",
+     "es": "¿Quién sube la foto de grupo en la que todos tienen los ojos cerrados menos él o ella?",
+     "ar": "مَن سينشر/ستنشر صورة جماعية عيون الجميع فيها مغمضة ما عداه/عداها؟"
+    },
+    {
+     "he": "מי יחסום/תחסום מישהו ויבקש/ותבקש עדכונים דרך חבר?",
+     "en": "Who blocks someone and requests updates through a friend?",
+     "es": "¿Quién bloquea a alguien y pide novedades a través de un amigo?",
+     "ar": "مَن سيحظر/ستحظر شخصًا ويطلب/وتطلب أخباره عبر صديق؟"
+    },
+    {
+     "he": "מי יקנה/תקנה מוצר רק כדי לצלם שהוא לא עובד?",
+     "en": "Who buys something just to film it not working?",
+     "es": "¿Quién compra un producto solo para grabar que no funciona?",
+     "ar": "مَن سيشتري/ستشتري منتجًا فقط ليصوّر/لتصوّر أنه لا يعمل؟"
+    },
+    {
+     "he": "מי יגלה/תגלה דרך הטלפון של חבר שהסטורי הוסתר בכוונה?",
+     "en": "Who discovers a hidden story on a friend’s phone?",
+     "es": "¿Quién descubre en el móvil de un amigo que le ocultaron una historia a propósito?",
+     "ar": "مَن سيكتشف/ستكتشف من هاتف صديق أن القصة أُخفيت عنه/عنها عمدًا؟"
+    },
+    {
+     "he": "מי מקפיד/מקפידה על פיד בצבעים תואמים והחדר שלו/שלה הפוך?",
+     "en": "Who has a coordinated feed and a chaotic bedroom?",
+     "es": "¿Quién tiene un feed con colores coordinados y la habitación hecha un desastre?",
+     "ar": "مَن يحرص/تحرص على صفحة بألوان متناسقة وغرفته/وغرفتها مقلوبة؟"
+    },
+    {
+     "he": "מי יפתח/תפתח כל הודעה קולית ב״בקצרה״ ויגיע/ותגיע לשבע דקות?",
+     "en": "Who starts seven-minute voice notes with “Long story short”?",
+     "es": "¿Quién empieza cada audio con «resumiendo» y llega a siete minutos?",
+     "ar": "مَن سيبدأ/ستبدأ كل رسالة صوتية بـ«باختصار» ويصل/وتصل إلى سبع دقائق؟"
+    },
+    {
+     "he": "מי יחזיר/תחזיר מישהו לקלוז רק לערב אחד כדי שיראה מה הוא מפסיד?",
+     "en": "Who adds someone back to Close Friends for one night to show them what they’re missing?",
+     "es": "¿Quién vuelve a añadir a alguien a mejores amigos solo una noche para que vea lo que se pierde?",
+     "ar": "مَن سيعيد/ستعيد شخصًا إلى المقربين لليلة واحدة فقط ليرى ما يخسره؟"
+    },
+    {
+     "he": "מי יודע/יודעת מי נפרד לפי תמונה שנעלמה מהפרופיל?",
+     "en": "Who spots a breakup from a missing profile photo?",
+     "es": "¿Quién sabe quién rompió por una foto que desapareció del perfil?",
+     "ar": "مَن يعرف/تعرف مَن انفصل من صورة اختفت من الملف الشخصي؟"
+    },
+    {
+     "he": "מי מפרסם/מפרסמת ציטוט עמוק כדי שמישהו ישאל מה קרה?",
+     "en": "Who posts a deep quote hoping someone asks what happened?",
+     "es": "¿Quién publica una frase profunda para que alguien pregunte qué pasó?",
+     "ar": "مَن ينشر/تنشر اقتباسًا عميقًا حتى يسأل أحد ماذا حدث؟"
+    },
+    {
+     "he": "מי מעלה צילום מסך בלי לשים לב ללשוניות הפתוחות?",
+     "en": "Who shares a screenshot without checking open tabs?",
+     "es": "¿Quién sube una captura de pantalla sin fijarse en las pestañas abiertas?",
+     "ar": "مَن ينشر/تنشر لقطة شاشة دون الانتباه إلى التبويبات المفتوحة؟"
+    },
+    {
+     "he": "מי יכריז/תכריז על הפסקה מהרשתות ויחזור/ותחזור לעדכן איך הולך?",
+     "en": "Who announces a social media break then posts updates about it?",
+     "es": "¿Quién anuncia un descanso de las redes y vuelve para contar cómo le va?",
+     "ar": "مَن سيعلن/ستعلن عن استراحة من مواقع التواصل ثم يعود/تعود ليحكي/لتحكي كيف تسير؟"
+    },
+    {
+     "he": "מי יחכה/תחכה לצפייה של האקס/ית לפני מחיקת הסטורי?",
+     "en": "Who waits for an ex to see a story before deleting it?",
+     "es": "¿Quién espera a que su ex vea la historia antes de borrarla?",
+     "ar": "مَن سينتظر/ستنتظر أن يشاهد الحبيب السابق القصة قبل حذفها؟"
+    },
+    {
+     "he": "מי יגיע/תגיע למיליון צפיות דווקא בסרטון שצולם בטעות?",
+     "en": "Who gets a million views on an accidental video?",
+     "es": "¿Quién llega al millón de visualizaciones justo con un vídeo grabado sin querer?",
+     "ar": "مَن سيصل/ستصل إلى مليون مشاهدة بالذات بفيديو صُوِّر بالخطأ؟"
+    }
+   ]
+  },
+  "wedding": {
+   "title": "💍 חתונות וגירושים",
+   "adult": false,
+   "title_en": "💍 Weddings & divorce",
+   "title_es": "💍 Bodas y divorcios",
+   "title_ar": "💍 أعراس وطلاق",
+   "questions": [
+    {
+     "he": "מי יתכנן/תתכנן חתונה קטנה ויסיים/ותסיים עם הסעות משלוש ערים?",
+     "en": "Who plans a small wedding and ends up running buses from three cities?",
+     "es": "¿Quién planea una boda pequeña y termina con autobuses desde tres ciudades?",
+     "ar": "مَن سيخطط/ستخطط لعرس صغير ثم ينتهي/تنتهي بحافلات من ثلاث مدن؟"
+    },
+    {
+     "he": "מי יבכה/תבכה בטעימות עוד לפני החופה?",
+     "en": "Who cries at the wedding menu tasting?",
+     "es": "¿Quién llora en la prueba del menú antes de la ceremonia?",
+     "ar": "مَن سيبكي/ستبكي في تذوق قائمة الطعام قبل العرس؟"
+    },
+    {
+     "he": "מי יזמין/תזמין אקסים כדי להראות להם מה הפסידו?",
+     "en": "Who invites exes to show them what they missed?",
+     "es": "¿Quién invita a sus ex para enseñarles lo que se perdieron?",
+     "ar": "مَن سيدعو/ستدعو الأحباب السابقين ليُريهم/لتُريهم ما خسروه؟"
+    },
+    {
+     "he": "מי יוותר/תוותר על אולם בשביל חצי שנה בדרום אמריקה?",
+     "en": "Who trades a wedding venue for six months in South America?",
+     "es": "¿Quién renunciaría al salón de bodas por medio año en Sudamérica?",
+     "ar": "مَن سيتنازل/ستتنازل عن قاعة الأفراح مقابل نصف سنة في أمريكا الجنوبية؟"
+    },
+    {
+     "he": "מי יריב/תריב על סידורי הישיבה עם מישהו שבכלל לא מגיע?",
+     "en": "Who argues about seating with someone who isn’t coming?",
+     "es": "¿Quién discute por la distribución de mesas con alguien que ni siquiera va a venir?",
+     "ar": "مَن سيتشاجر/ستتشاجر على ترتيب الجلوس مع شخص لن يأتي أصلًا؟"
+    },
+    {
+     "he": "מי יבטל/תבטל חתונה שבוע מראש גם אחרי תשלום כל המקדמות?",
+     "en": "Who would cancel a wedding a week out after paying every deposit?",
+     "es": "¿Quién cancelaría una boda una semana antes aunque ya pagó todas las señales?",
+     "ar": "مَن سيلغي/ستلغي العرس قبل أسبوع حتى بعد دفع كل العرابين؟"
+    },
+    {
+     "he": "מי יקבע/תקבע תאריך לפי לוח המשחקים?",
+     "en": "Who picks a wedding date around sports fixtures?",
+     "es": "¿Quién elige la fecha de la boda según el calendario de partidos?",
+     "ar": "مَن سيحدد/ستحدد موعد العرس حسب جدول المباريات؟"
+    },
+    {
+     "he": "מי יעז/תעז לשאול את החתן בבוקר החתונה אם הוא באמת בטוח?",
+     "en": "Who dares to ask the groom if he’s sure on the big day?",
+     "es": "¿Quién se atrevería a preguntarle al novio la mañana de la boda si está realmente seguro?",
+     "ar": "مَن سيجرؤ/ستجرؤ على سؤال العريس صباح العرس إن كان متأكدًا فعلًا؟"
+    },
+    {
+     "he": "מי יעשה/תעשה כניסה לחופה לצלילי שיר פתיחה של סדרה?",
+     "en": "Who walks down the aisle to a TV theme song?",
+     "es": "¿Quién entra a la ceremonia con la sintonía de una serie?",
+     "ar": "مَن سيدخل/ستدخل إلى العرس على أنغام شارة مسلسل؟"
+    },
+    {
+     "he": "מי יגלה/תגלה בחתונה של עצמו/עצמה קרובי משפחה חדשים?",
+     "en": "Who discovers new relatives at their own wedding?",
+     "es": "¿Quién descubre parientes nuevos en su propia boda?",
+     "ar": "مَن سيكتشف/ستكتشف أقارب جددًا في عرسه/عرسها؟"
+    },
+    {
+     "he": "מי ישמור/תשמור את הברכות מהאורחים ויזרוק/ותזרוק את טבלת הצ׳קים?",
+     "en": "Who keeps the cards and throws away the gift spreadsheet?",
+     "es": "¿Quién guarda las dedicatorias de los invitados y tira la tabla de los regalos?",
+     "ar": "مَن سيحتفظ/ستحتفظ ببطاقات التهنئة ويرمي/وترمي جدول الهدايا؟"
+    },
+    {
+     "he": "מי יזמין/תזמין צלם נוסף רק בשביל הכלב?",
+     "en": "Who hires a photographer just for the dog?",
+     "es": "¿Quién contrata un fotógrafo extra solo para el perro?",
+     "ar": "مَن سيحجز/ستحجز مصورًا إضافيًا فقط من أجل الكلب؟"
+    },
+    {
+     "he": "מי יגיע/תגיע עם דייט לחתונה של האקס/ית רק כדי לא להיראות לבד?",
+     "en": "Who brings a date to an ex’s wedding just to avoid arriving alone?",
+     "es": "¿Quién va con una cita a la boda de su ex solo para no parecer solo?",
+     "ar": "مَن سيأتي/ستأتي مع موعد إلى عرس الحبيب السابق فقط حتى لا يبدو/تبدو وحيدًا/وحيدة؟"
+    },
+    {
+     "he": "מי יבקש/תבקש מהדי־ג׳יי רשימת שירים שאסור להשמיע בכתב?",
+     "en": "Who gives the DJ a written list of banned songs?",
+     "es": "¿Quién le da al DJ por escrito una lista de canciones prohibidas?",
+     "ar": "مَن سيعطي/ستعطي الدي جي قائمة مكتوبة بالأغاني الممنوعة؟"
+    },
+    {
+     "he": "מי יגלה/תגלה על אירוסים של חבר קרוב מהסטורי ויעמיד/ותעמיד פנים שזה לא פוגע?",
+     "en": "Who pretends it didn’t hurt to learn of a close friend’s engagement online?",
+     "es": "¿Quién se entera del compromiso de un amigo íntimo por una historia y finge que no le duele?",
+     "ar": "مَن سيعرف/ستعرف بخطوبة صديق مقرب من القصص ويتظاهر/وتتظاهر أن الأمر لا يؤلم؟"
+    },
+    {
+     "he": "מי יתעקש/תתעקש שחבר ישיר בחופה למרות שכולנו שמענו אותו?",
+     "en": "Who insists a friend sing at the wedding despite hearing them sing?",
+     "es": "¿Quién insiste en que un amigo cante en la ceremonia aunque todos lo hemos oído cantar?",
+     "ar": "مَن سيصرّ/ستصرّ أن يغني صديق في العرس رغم أننا كلنا سمعناه؟"
+    },
+    {
+     "he": "מי ידאג/תדאג שבכל שולחן יהיה לפחות רווק אחד מתאים לשידוך?",
+     "en": "Who seats an eligible single at every table?",
+     "es": "¿Quién se asegura de que en cada mesa haya al menos un soltero para emparejar?",
+     "ar": "مَن سيحرص/ستحرص أن يكون على كل طاولة أعزب مناسب واحد على الأقل؟"
+    },
+    {
+     "he": "מי יבדוק/תבדוק כמה הזוג נתן בחתונה הקודמת לפני כתיבת הצ׳ק?",
+     "en": "Who checks the couple’s previous gift before writing a check?",
+     "es": "¿Quién mira cuánto les regaló la pareja en la boda anterior antes de decidir el regalo?",
+     "ar": "مَن سيتحقق/ستتحقق كم أعطى الزوجان في العرس السابق قبل أن يقرر/تقرر الهدية؟"
+    },
+    {
+     "he": "מי יחגוג/תחגוג יום נישואים בתאריך הלא נכון בביטחון מלא?",
+     "en": "Who confidently celebrates the wrong anniversary date?",
+     "es": "¿Quién celebra el aniversario en la fecha equivocada con total seguridad?",
+     "ar": "مَن سيحتفل/ستحتفل بذكرى الزواج في التاريخ الخطأ بثقة كاملة؟"
+    },
+    {
+     "he": "מי יהפוך/תהפוך את ירח הדבש לטיול עם החבר׳ה?",
+     "en": "Who turns the honeymoon into a group vacation?",
+     "es": "¿Quién convierte la luna de miel en un viaje con los amigos?",
+     "ar": "مَن سيحوّل/ستحوّل شهر العسل إلى رحلة مع الشلة؟"
+    },
+    {
+     "he": "מי יכניס/תכניס להסכם ממון סעיף על מכונת הקפה?",
+     "en": "Who adds the coffee machine to the prenup?",
+     "es": "¿Quién mete en el acuerdo prenupcial una cláusula sobre la cafetera?",
+     "ar": "مَن سيضيف/ستضيف إلى اتفاق ما قبل الزواج بندًا عن آلة القهوة؟"
+    },
+    {
+     "he": "מי ידרוש/תדרוש משמורת משותפת על המנוי ליציע?",
+     "en": "Who demands joint custody of season tickets?",
+     "es": "¿Quién exigiría custodia compartida del abono del estadio?",
+     "ar": "مَن سيطالب/ستطالب بحضانة مشتركة لاشتراك الملعب؟"
+    },
+    {
+     "he": "מי יעשה/תעשה מסיבת גירושים באותו אולם בשביל ההנחה?",
+     "en": "Who books the same venue for a divorce party for the discount?",
+     "es": "¿Quién hace la fiesta de divorcio en el mismo salón para conseguir descuento?",
+     "ar": "مَن سيقيم/ستقيم حفلة طلاق في نفس القاعة من أجل الخصم؟"
+    },
+    {
+     "he": "מי ישמור/תשמור על קשר עם החמות גם אחרי הגירושים?",
+     "en": "Who keeps in touch with their mother-in-law after divorce?",
+     "es": "¿Quién sigue en contacto con su exsuegra después del divorcio?",
+     "ar": "مَن سيبقى/ستبقى على تواصل مع الحماة حتى بعد الطلاق؟"
+    },
+    {
+     "he": "מי יתחתן/תתחתן שוב עם אותו אדם ויבקש/ותבקש שנבוא בלי מתנות?",
+     "en": "Who remarries the same person and says no gifts this time?",
+     "es": "¿Quién se vuelve a casar con la misma persona y pide que vengamos sin regalos?",
+     "ar": "مَن سيتزوج/ستتزوج نفس الشخص مرة أخرى ويطلب/وتطلب أن نأتي بدون هدايا؟"
+    },
+    {
+     "he": "מי יחלק/תחלק את החברים לפי מי שהכיר אותם קודם?",
+     "en": "Who divides friends by who knew them first?",
+     "es": "¿Quién reparte a los amigos según quién los conoció primero?",
+     "ar": "مَن سيقسّم/ستقسّم الأصدقاء حسب مَن تعرّف عليهم أولًا؟"
+    },
+    {
+     "he": "מי יישאר/תישאר בקבוצה המשפחתית של הצד השני בשביל המתכונים?",
+     "en": "Who stays in the ex’s family chat for recipes?",
+     "es": "¿Quién se queda en el grupo familiar de su ex por las recetas?",
+     "ar": "مَن سيبقى/ستبقى في مجموعة عائلة الطرف الآخر من أجل الوصفات؟"
+    },
+    {
+     "he": "מי ילך/תלך לטיפול זוגי וינסה/ותנסה לגייס את המטפל לצד שלו/שלה?",
+     "en": "Who tries to recruit the couples therapist to their side?",
+     "es": "¿Quién va a terapia de pareja e intenta poner al terapeuta de su lado?",
+     "ar": "مَن سيذهب/ستذهب إلى علاج زوجي ويحاول/وتحاول كسب المعالج إلى صفه/صفها؟"
+    },
+    {
+     "he": "מי יחגוג/תחגוג חתונת כסף בשחזור מדויק של התמונות?",
+     "en": "Who recreates wedding photos for their silver anniversary?",
+     "es": "¿Quién celebra las bodas de plata recreando exactamente las fotos?",
+     "ar": "مَن سيحتفل/ستحتفل بالذكرى الفضية بإعادة الصور بالضبط؟"
+    },
+    {
+     "he": "מי יחדש/תחדש נדרים רק כדי לתקן את בחירת השיר?",
+     "en": "Who renews vows just to fix the song choice?",
+     "es": "¿Quién renueva los votos solo para cambiar la canción que eligió?",
+     "ar": "مَن سيجدد/ستجدد العهود فقط لتصحيح اختيار الأغنية؟"
+    }
+   ]
+  }
+ }
+}
