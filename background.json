@@ -1,15 +1,107 @@
 {
- "note": "Short questions that drift up the home screen background, written per language. Hebrew and Arabic use masculine/feminine slashes. Names are per language.",
- "questions": {
-  "he": ["מי יצעק/תצעק ״הפתעה״ לאדם הלא נכון?", "מי יעלה/תעלה למטוס עם שלוש שכבות?", "מי יחבק/תחבק אדם זר עד הסוף?", "מי יגיד/תגיד ״אני צריך/ה זמן לעצמי״?", "מי יתקן/תתקן למורה שגיאת כתיב?", "מי יקבע/תקבע פגישה על יותר מדי פגישות?"],
-  "en": ["Who yells “Surprise!” at the wrong person?", "Who flies in three layers to skip a suitcase?", "Who hugs a stranger way too long?", "Who says “I need me-time” then goes out?", "Who corrects the teacher’s spelling?", "Who books a meeting about too many meetings?"],
-  "es": ["¿Quién grita «¡Sorpresa!» a la persona equivocada?", "¿Quién sube al avión con tres capas de ropa?", "¿Quién abraza a un desconocido hasta el final?", "¿Quién pide «tiempo para sí» y sale cada noche?", "¿Quién corrige la ortografía del profe?", "¿Quién organiza una reunión sobre tantas reuniones?"],
-  "ar": ["مَن سيصرخ/ستصرخ «مفاجأة!» للشخص الخطأ؟", "مَن سيركب/ستركب الطائرة بثلاث طبقات ملابس؟", "مَن سيعانق/ستعانق غريبًا حتى النهاية؟", "مَن سيقول/ستقول «أحتاج وقتًا لنفسي»؟", "مَن سيصحح/ستصحح أخطاء الإملاء للمعلم؟", "مَن سيحجز/ستحجز اجتماعًا عن كثرة الاجتماعات؟"]
- },
+ "note": "Questions on the home screen background, in Hebrew as in questions.json; each language page shows the game's own translations. Names are per language.",
+ "questions": [
+  "מי יעביר/תעביר רכילות רק כדי ״לוודא שזה נכון״?",
+  "מי יזמין/תזמין אקסים כדי להראות להם מה הפסידו?",
+  "מי יזייף/תזייף שינה כדי להקשיב לשיחה?",
+  "מי יציע/תציע חצי חצי בחשבון של סטייק מול סלט?"
+ ],
  "names": {
-  "he": { "m": ["איתי", "עומר", "יונתן", "אורי", "נועם", "דניאל", "רועי", "אלון", "גיא", "עידו"], "f": ["נועה", "שירה", "מאיה", "תמר", "יעל", "ליה", "אגם", "רוני", "הילה", "עדי"] },
-  "en": { "m": ["Jake", "Tyler", "Ethan", "Mason", "Logan", "Ryan", "Caleb", "Noah", "Dylan", "Austin"], "f": ["Emily", "Madison", "Ashley", "Olivia", "Chloe", "Hailey", "Grace", "Ava", "Brooke", "Kayla"] },
-  "es": { "m": ["Mateo", "Diego", "Javier", "Pablo", "Hugo", "Lucas", "Carlos", "Álvaro"], "f": ["Lucía", "Sofía", "Valeria", "Carmen", "Martina", "Paula", "Elena", "Daniela"] },
-  "ar": { "m": ["محمد", "أحمد", "يوسف", "عمر", "كريم", "آدم", "سامي", "خالد"], "f": ["نور", "ليان", "مريم", "سلمى", "رنا", "جنى", "هبة", "ياسمين"] }
+  "he": {
+   "m": [
+    "איתי",
+    "עומר",
+    "יונתן",
+    "אורי",
+    "נועם",
+    "דניאל",
+    "רועי",
+    "אלון",
+    "גיא",
+    "עידו"
+   ],
+   "f": [
+    "נועה",
+    "שירה",
+    "מאיה",
+    "תמר",
+    "יעל",
+    "ליה",
+    "אגם",
+    "רוני",
+    "הילה",
+    "עדי"
+   ]
+  },
+  "en": {
+   "m": [
+    "Jake",
+    "Tyler",
+    "Ethan",
+    "Mason",
+    "Logan",
+    "Ryan",
+    "Caleb",
+    "Noah",
+    "Dylan",
+    "Austin"
+   ],
+   "f": [
+    "Emily",
+    "Madison",
+    "Ashley",
+    "Olivia",
+    "Chloe",
+    "Hailey",
+    "Grace",
+    "Ava",
+    "Brooke",
+    "Kayla"
+   ]
+  },
+  "es": {
+   "m": [
+    "Mateo",
+    "Diego",
+    "Javier",
+    "Pablo",
+    "Hugo",
+    "Lucas",
+    "Carlos",
+    "Álvaro"
+   ],
+   "f": [
+    "Lucía",
+    "Sofía",
+    "Valeria",
+    "Carmen",
+    "Martina",
+    "Paula",
+    "Elena",
+    "Daniela"
+   ]
+  },
+  "ar": {
+   "m": [
+    "محمد",
+    "أحمد",
+    "يوسف",
+    "عمر",
+    "كريم",
+    "آدم",
+    "سامي",
+    "خالد"
+   ],
+   "f": [
+    "نور",
+    "ليان",
+    "مريم",
+    "سلمى",
+    "رنا",
+    "جنى",
+    "هبة",
+    "ياسمين"
+   ]
+  }
  }
 }

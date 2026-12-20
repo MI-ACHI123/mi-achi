@@ -17,7 +17,7 @@ let html = fs.readFileSync('public/index.html', 'utf8');
 html = html.replace(/(<meta property="og:image" content=")[^"]+/, (_, prefix) => prefix + new URL('/share-v7-he.jpg', origin).href);
 const game = html.replace('/* SOUND_ENGINE */', () => fs.readFileSync('sounds.js', 'utf8'));
 const background = require('./background.json');
-const bgData = (tr, l) => JSON.stringify({ questions: background.questions[l] || [], names: background.names[l] }).replaceAll('<', '\\u003c');
+const bgData = (tr, l) => JSON.stringify({ questions: background.questions.map(q => tr ? tr[q] : q).filter(Boolean), names: background.names[l] }).replaceAll('<', '\\u003c');
 const data = b => 'const banks=' + JSON.stringify(b).replaceAll('<', '\\u003c') + ';\n' + draw.toString();
 fs.writeFileSync('dist/index.html', game.replace('/* GAME_DATA */', () => data(banks)).replace('/* BG_DATA */{questions:[],names:{m:[],f:[]}}', () => bgData(null, 'he')));
 
