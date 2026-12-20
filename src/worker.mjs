@@ -507,10 +507,10 @@ export class Room extends DurableObject {
 
 /* ---------- translation and male/female wording for the admin screen (Workers AI) ---------- */
 const LLMS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/google/gemma-3-12b-it', '@cf/meta/llama-3.1-8b-instruct-fast'];
-async function llm(env, messages) {
+async function llm(env, messages, tokens = 200) {
   for (const model of LLMS) {
     try {
-      const r = await env.AI.run(model, { messages, max_tokens: 200, temperature: 0.2 });
+      const r = await env.AI.run(model, { messages, max_tokens: tokens, temperature: 0.2 });
       const t = String(r?.response ?? r?.result?.response ?? '').trim();
       if (t) return t;
     } catch (e) { console.error('AI model failed', model, e?.message) }
@@ -518,20 +518,61 @@ async function llm(env, messages) {
   return null;
 }
 const tidy = t => String(t || '').split('\n')[0].replace(/^["'“”״«»]+|["'“”״«»]+$/g, '').trim();
+// Translates one Hebrew question into English, Spanish and Arabic in one call, in the game's own style.
+// Uses the best free Workers AI model, with real questions from the same category as examples.
+const ARABIC_PAIR = /([\u0621-\u0652]+)\/([\u0621-\u0652]+)/;
+function examplesFor(mode) {
+  const pool = (banks[mode] || banks.friends).questions.filter(q => english[q] && TR.es.questions[q] && TR.ar.questions[q] && ARABIC_PAIR.test(TR.ar.questions[q]));
+  const picked = [];
+  while (pool.length && picked.length < 6) picked.push(pool.splice(randomInt(pool.length), 1)[0]);
+  return picked.map(q => ({ he: q, out: { en: english[q], es: TR.es.questions[q], ar: TR.ar.questions[q] } }));
+}
+async function translateAll(env, text, mode) {
+  const system = `You translate questions for "Who's Most Likely?", a party game played by friends. You get one Hebrew question and reply with JSON only: {"en": "...", "es": "...", "ar": "..."}.
+Rules:
+- Translate the meaning, jokes and slang, never word by word. Sound like a native speaker writing a fun party game.
+- English starts with "Who" and is short and punchy. Spanish starts with "¿Quién" and uses Spain Spanish, neutral for any gender. Arabic starts with "مَن" in clear, friendly Arabic.
+- Hebrew writes male/female forms as "masculine/feminine" with a slash. In Arabic do the same for every word that describes the person being asked about: one whole word on each side of the slash, masculine first, like سينسى/ستنسى. Words about a partner of the opposite gender are reversed. English and Spanish have no slashes.
+- Replace things only Israelis know (shekels, army slang, Israeli foods or places) with something any player understands.
+- Keep each translation under 120 characters and end with a question mark.`;
+  const messages = [{ role: 'system', content: system }];
+  for (const x of examplesFor(mode)) messages.push({ role: 'user', content: x.he }, { role: 'assistant', content: JSON.stringify(x.out) });
+  messages.push({ role: 'user', content: text });
+  const raw = await llm(env, messages, 400);
+  let out = {};
+  try { out = JSON.parse(String(raw).slice(String(raw).indexOf('{'), String(raw).lastIndexOf('}') + 1)) } catch { }
+  const ok = { en: /^[^\u0590-\u05ff\u0600-\u06ff]*[a-z]/i, es: /^[^\u0590-\u05ff\u0600-\u06ff]*[a-záéíóúñ]/i, ar: /[\u0621-\u064a]/ };
+  const result = {};
+  for (const l of ['en', 'es', 'ar']) {
+    let t = tidy(out[l]);
+    if (l === 'ar' && t) t = t.replace(/\s*\/\s*/g, '/');
+    if (t && ok[l].test(t) && !/[\u0590-\u05ff]/.test(t)) result[l] = t.slice(0, 160);
+  }
+  return result;
+}
 async function aiAction(env, a) {
   const text = typeof a.text === 'string' ? a.text.replace(/\s+/g, ' ').trim().slice(0, 200) : '';
   if (!text) return json(400, { error: 'כתבו קודם את השאלה' });
   if (!env.AI) return json(503, { error: 'התרגום האוטומטי לא זמין כרגע' });
+  if (a.action === 'translateAll') {
+    if (!/[א-ת]/.test(text)) return json(400, { error: 'כתבו את השאלה בעברית' });
+    const result = await translateAll(env, text, typeof a.mode === 'string' ? a.mode : 'friends');
+    for (const l of ['en', 'es', 'ar']) if (!result[l]) {
+      try { const r = await aiAction(env, { action: 'translate', source: 'he', target: l, text }); if (r.status === 200) result[l] = (await r.json()).text } catch { }
+    }
+    if (!result.en && !result.es && !result.ar) return json(503, { error: 'התרגום לא הצליח. נסו שוב או מלאו ידנית.' });
+    return json(200, { ...result, text: result.en || result.es || result.ar });
+  }
   if (a.action === 'translate') {
     const NAMES = { he: 'Hebrew', en: 'English', es: 'Spanish', ar: 'Arabic' };
     const source = NAMES[a.source] ? a.source : 'he', target = NAMES[a.target] && a.target !== source ? a.target : source === 'he' ? 'en' : 'he';
     const script = { he: /[א-ת]/, en: /[a-z]/i, es: /[a-záéíóúñ]/i, ar: /[\u0621-\u064a]/ }[target];
     const input = source === 'he' ? masculine(text) : text;
-    let out = null;
-    try { const r = await env.AI.run('@cf/meta/m2m100-1.2b', { text: input, source_lang: source, target_lang: target }); out = tidy(r?.translated_text) } catch (e) { console.error('m2m100 failed', e?.message) }
-    if (!out || !script.test(out)) out = tidy(await llm(env, [
-      { role: 'system', content: `Translate the user's party-game text from ${NAMES[source]} to ${NAMES[target]}. Keep it short, natural and playful. Reply with the translation only.` },
+    // The large model understands slang and the game's style; the plain translation model is the backup.
+    let out = tidy(await llm(env, [
+      { role: 'system', content: `Translate a question from the party game "Who's Most Likely?" from ${NAMES[source]} to ${NAMES[target]}. Translate the meaning and the joke, not word by word, so it sounds like a native speaker wrote it. Keep it short and playful and keep the question mark. Reply with the translation only.` },
       { role: 'user', content: input }]));
+    if (!out || !script.test(out)) try { const r = await env.AI.run('@cf/meta/m2m100-1.2b', { text: input, source_lang: source, target_lang: target }); out = tidy(r?.translated_text) } catch (e) { console.error('m2m100 failed', e?.message) }
     if (!out || !script.test(out)) return json(503, { error: 'התרגום לא הצליח. נסו שוב או מלאו ידנית.' });
     return json(200, { text: out.slice(0, 160) });
   }
@@ -565,7 +606,7 @@ function validKey(request) {
   return key.startsWith('Bearer ') && timingSafeEqual(Buffer.from(hash(key.slice(7))), Buffer.from(digest));
 }
 async function adminRequest(stats, a, request, env) {
-  const ai = a.action === 'translate' || a.action === 'gender';
+  const ai = ['translate', 'translateAll', 'gender'].includes(a.action);
   const file = request.headers.has('authorization');
   const trusted = request.headers.get('X-MH-Admin') === '1' && ['same-origin', null].includes(request.headers.get('sec-fetch-site'));
   const logout = a.action === 'logout' || a.action === 'logoutAll';
@@ -603,7 +644,7 @@ async function api(request, env) {
   if (action === 'ping') return json(200, { online: true });
   const stats = env.STATS.get(env.STATS.idFromName('global'));
   try {
-    if (['dashboard', 'manage', 'logout', 'logoutAll', 'import', 'translate', 'gender'].includes(action)) return await adminRequest(stats, a, request, env);
+    if (['dashboard', 'manage', 'logout', 'logoutAll', 'import', 'translate', 'translateAll', 'gender'].includes(action)) return await adminRequest(stats, a, request, env);
     if (action === 'shareClick') {
       if (!['roomWA', 'gameWA', 'nativeShare'].includes(a.channel)) return json(400, { error: 'invalid channel' });
       await stats.shareClick(a.channel);

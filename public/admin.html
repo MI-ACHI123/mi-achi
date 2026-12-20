@@ -1,6 +1,18 @@
 <!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>מי הכי? · ניהול המשחק</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:#271c49;font:16px Arial,sans-serif}header{background:linear-gradient(115deg,#26204d,#52379a);color:white}main,header div{max-width:1020px;margin:auto;padding:20px}header div,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:23px}h2{font-size:20px}button,select,input,textarea,.file{background:white;font:inherit;color:inherit;border:1px solid #dedceb;border-radius:12px;padding:11px 13px;max-width:100%;min-height:44px}button,.file{cursor:pointer;font-weight:bold}button:hover{border-color:#6742bf}button:disabled{opacity:.4}.primary,.file{background:#5235a0;color:white;border:0}.teal{background:#047669;color:white}header button{color:#392364}section,article,dialog,.tile{background:white;border:1px solid #e6e3f2;border-radius:19px;padding:18px;margin-bottom:14px;box-shadow:0 3px 11px #24143b05}small,.hint{color:#625d77;font-size:14px;line-height:1.55}#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile b{display:block;font-size:29px;margin-top:6px}.tile{border-top:4px solid #6744b4}.tile:last-child{border-color:#05816e}#trend{display:flex;align-items:end;height:172px;gap:6px;margin:12px 0;direction:ltr}#trend div{flex:1;text-align:center;min-width:0;font-size:12px}#trend i{display:block;background:#6946bb;border-radius:7px 7px 0 0;max-width:54px;margin:5px auto}#trend div:last-child i{background:#078273}article{overflow-wrap:anywhere}article h3{font-size:18px;margin-top:12px}.tag{background:#ede7ff;color:#563596;border-radius:15px;padding:5px 10px;font-size:13px}.auto,.hidden{background:#ffe5e9;color:#a3213a}.weak{background:#fff2cf;color:#835500}.active{background:#d8f6eb;color:#03644a}.bar{height:6px;background:#e8e6ef;border-radius:10px;margin:10px 0 14px;overflow:hidden}.bar i{display:block;background:#07836d;height:100%}#login{max-width:440px;margin:9vh auto;text-align:center;padding:28px}.file{display:inline-block;margin:12px}#notice{position:sticky;top:4px;z-index:2;background:#ffefbc;border-radius:10px;padding:10px}#notice:empty{display:none}#filters>*{flex:1 1 165px}dialog{width:min(94vw,450px);margin:auto;color:inherit}dialog::backdrop{background:#20173977}textarea{width:100%;margin:12px 0}#entries{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{margin:0;display:flex;flex-direction:column}article h3{flex:1}#pager{margin:18px 0}#editorError{color:#a3213a}#editor label{display:block}.forms{display:block;background:#f6f3ff;border-radius:10px;padding:8px 11px;margin:6px 0 10px;line-height:1.7}#catEditor input:not([type=checkbox]){width:100%;display:block;margin:6px 0 12px} @media(max-width:660px){#metrics{grid-template-columns:1fr 1fr}#entries{grid-template-columns:1fr}main,header div{padding:13px}.tile{padding:12px;margin-bottom:6px}#filters>*{flex-basis:43%;min-width:0;font-size:14px}#filters input{flex-basis:100%}h1{font-size:20px}}
+*{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:#271c49;font:16px Arial,sans-serif}header{background:linear-gradient(115deg,#26204d,#52379a);color:white}main,header div{max-width:1020px;margin:auto;padding:20px}header div,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:23px}h2{font-size:20px}button,select,input,textarea,.file{background:white;font:inherit;color:inherit;border:1px solid #dedceb;border-radius:12px;padding:11px 13px;max-width:100%;min-height:44px}button,.file{cursor:pointer;font-weight:bold}button:hover{border-color:#6742bf}button:disabled{opacity:.4}.primary,.file{background:#5235a0;color:white;border:0}.teal{background:#047669;color:white}header button{color:#392364}section,article,dialog,.tile{background:white;border:1px solid #e6e3f2;border-radius:19px;padding:18px;margin-bottom:14px;box-shadow:0 3px 11px #24143b05}small,.hint{color:#625d77;font-size:14px;line-height:1.55}#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile b{display:block;font-size:29px;margin-top:6px}.tile{border-top:4px solid #6744b4}.tile:last-child{border-color:#05816e}#trend{display:flex;align-items:end;height:172px;gap:6px;margin:12px 0;direction:ltr}#trend div{flex:1;text-align:center;min-width:0;font-size:12px}#trend i{display:block;background:#6946bb;border-radius:7px 7px 0 0;max-width:54px;margin:5px auto}#trend div:last-child i{background:#078273}article{overflow-wrap:anywhere}article h3{font-size:18px;margin-top:12px}.tag{background:#ede7ff;color:#563596;border-radius:15px;padding:5px 10px;font-size:13px}.auto,.hidden{background:#ffe5e9;color:#a3213a}.weak{background:#fff2cf;color:#835500}.active{background:#d8f6eb;color:#03644a}.bar{height:6px;background:#e8e6ef;border-radius:10px;margin:10px 0 14px;overflow:hidden}.bar i{display:block;background:#07836d;height:100%}#login{max-width:440px;margin:9vh auto;text-align:center;padding:28px}.file{display:inline-block;margin:12px}#notice{position:sticky;top:4px;z-index:2;background:#ffefbc;border-radius:10px;padding:10px}#notice:empty{display:none}#filters>*{flex:1 1 165px}dialog{width:min(94vw,450px);margin:auto;color:inherit}dialog::backdrop{background:#20173977}textarea{width:100%;margin:12px 0}#entries{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{margin:0;display:flex;flex-direction:column}article h3{flex:1}#pager{margin:18px 0}#editorError{color:#a3213a}#editor label{display:block}#editor{width:min(96vw,560px);max-height:94vh;overflow:auto;overscroll-behavior:contain;padding:18px 18px 0;border-radius:24px}@media(max-width:600px){#editor{width:100vw;max-width:100vw;inset:auto 0 0 0;margin:0;border-radius:24px 24px 0 0;max-height:90vh}}
+#editor .etop{display:flex;justify-content:space-between;align-items:center}#editor .etop h2{margin:0}#editor .x{border-radius:50%;width:38px;height:38px;min-height:0;padding:0;background:#f1eef9;border:0}
+#editor .tabs{display:flex;background:#f1eef9;border-radius:12px;padding:4px;margin:14px 0}#editor .tabs button{flex:1;border:0;background:none;min-height:36px;padding:6px;font-size:14px;color:#625d77}#editor .tabs button.on{background:#fff;color:#271c49;box-shadow:0 1px 4px #0001}
+#editor .lbl{font-size:13px;color:#625d77;margin:12px 0 7px;font-weight:bold}#editor .link{border:0;background:none;color:#5235a0;min-height:0;padding:0 6px;font-size:13px;text-decoration:underline}
+#editor .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}#editor .chips button{white-space:nowrap;border-radius:20px;padding:6px 12px;min-height:34px;font-size:14px;font-weight:normal}#editor .chips button.on{background:#5235a0;color:#fff;border-color:#5235a0}#editor .chips button:disabled{opacity:.35}
+#question,#bulkText{width:100%;border:2px solid #6742bf;border-radius:16px;padding:12px;font:bold 18px/1.4 Arial,sans-serif;resize:vertical}#bulkText{font-size:16px;font-weight:normal}
+#editor .small{min-height:34px;padding:6px 11px;font-size:13px;margin:8px 0 0}
+#preview{margin:14px 0 4px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#007d80);padding:14px;color:#fff;text-align:center}#preview small{color:#ffffffcc;font-size:12px}#preview h3{margin:6px 0 10px;font-size:19px}#preview .p{display:flex;gap:6px;justify-content:center}#preview i{font-style:normal;background:#ffffff26;border-radius:9px;padding:5px 10px;font-size:13px}
+#editor .tr{border:1px solid #e6e3f2;border-radius:16px;overflow:hidden}#editor .tr label{display:flex;gap:9px;align-items:center;padding:6px 10px;border-top:1px solid #f0eef7}#editor .tr label:first-child{border-top:0}#editor .tr .f{font-size:20px}#editor .tr textarea{flex:1;border:0;padding:6px;min-height:0;resize:none;font-size:15px;border-radius:8px}#editor .tr textarea:focus{outline:2px solid #d9d0f5}
+#editor .st{font-size:12px;white-space:nowrap;color:#8a84a3}#editor .st.ok{color:#03644a;background:#d8f6eb;border-radius:10px;padding:3px 8px}#editor .st.hand{color:#5235a0}
+#editor .ebar{position:sticky;bottom:0;background:#fff;display:flex;gap:9px;padding:12px 0 16px;margin-top:8px;border-top:1px solid #f0eef7}#editor .ebar button{flex:1;min-height:50px;border:0}#editor .more{background:#ede7ff;color:#4b2f93}
+#bulkList article{padding:10px 12px;margin:8px 0;border-radius:14px}#bulkList small{display:block}
+.fab{background:#ffd166!important;color:#3d2a07!important;border:0!important}.forms{display:block;background:#f6f3ff;border-radius:10px;padding:8px 11px;margin:6px 0 10px;line-height:1.7}#catEditor input:not([type=checkbox]){width:100%;display:block;margin:6px 0 12px} @media(max-width:660px){#metrics{grid-template-columns:1fr 1fr}#entries{grid-template-columns:1fr}main,header div{padding:13px}.tile{padding:12px;margin-bottom:6px}#filters>*{flex-basis:43%;min-width:0;font-size:14px}#filters input{flex-basis:100%}h1{font-size:20px}}
 #insights{background:linear-gradient(155deg,#fff,#faf8ff)}
 #insights .row{gap:8px}
 #insights h2,#insights h3{margin:0}
@@ -19,7 +31,7 @@
 #insights p{line-height:1.55;font-size:14px;color:#55486e}
 @media(max-width:660px){#summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#summary div{padding:10px}#summary b{font-size:22px}#insights select{font-size:14px}}
 .remember{display:flex;align-items:center;gap:9px;font-weight:700}.remember input{accent-color:#5235a0;min-height:22px;width:21px;height:21px;padding:0;margin:0}#logoutAll{color:#75315a}#login{max-width:510px;margin:22px auto}</style>
-<header><div><h1>👑 מי הכי? · ניהול המשחק</h1><button id="logout" hidden onclick="signOut(false)">התנתקות</button></div></header>
+<header><div><h1>👑 מי הכי? · ניהול המשחק</h1><span class="row"><button class="fab" id="fab" hidden onclick="edit()">＋ שאלה חדשה</button><button id="logout" hidden onclick="signOut(false)">התנתקות</button></span></div></header>
 <main><p id="notice" role="status"></p>
 <section id="login"><h2>כניסת מנהל</h2><p class="hint">בחרו את קובץ הגישה הפרטי מהמכשיר. הוא לא יישמר בדפדפן.</p><label class="remember"><input id="remember" type="checkbox" checked>זכור אותי במכשיר הזה</label>
 <p class="hint">במכשיר משותף יש להסיר את הסימון לפני בחירת הקובץ.</p><label class="file">בחירת קובץ גישה<input type="file" id="auth" hidden></label><p class="hint">אין לשתף את קובץ הגישה. אפשר להתנתק בכל עת.</p></section>
@@ -39,7 +51,20 @@
 <select id="kind" aria-label="סוג המשוב" onchange="showReviews()"><option value="">כל המשובים</option><option value="good">מה אהבו</option><option value="improve">מה לשפר</option></select>
 <div id="reviewList" style="margin-top:12px"></div></details></section><section><details id="recommend"><summary style="cursor:pointer;font-size:20px;font-weight:bold">📁 המלצות מהשחקנים <span class="tag" id="badge"></span></summary><p class="hint">ההמלצות ממתינות לבדיקה. רק לאחר בחירת קטגוריה ושמירה הן יופיעו בחדרים חדשים. הסירו פרטים מזהים לפני אישור.</p><div id="ideas"></div></details></section><section id="cats"><div class="row"><h2>🗂️ קטגוריות שהוספת</h2><button class="primary" onclick="editCategory()">＋ קטגוריה חדשה</button></div><p class="hint">קטגוריה חדשה מופיעה לשחקנים רק כשיש בה לפחות 10 שאלות פעילות. מוסיפים לה שאלות בכפתור "＋ שאלה לקטגוריה".</p><div id="catList"></div></section><section><div class="row"><h2>מאגר השאלות</h2><button class="primary" onclick="edit()">＋ שאלה חדשה</button><button onclick="downloadCsv()">ייצוא CSV לאקסל</button></div><p class="hint">אהבתי = נקודה, ככה ככה = חצי נקודה, לא אהבתי = אפס. פחות מ־40% אהדה אחרי 30 דירוגים מעבירים שאלה לארכיון. החזרה ידנית משאירה אותה פעילה. שינויים יחולו בחדרים חדשים.</p>
 <div class="row" id="filters"><input type="search" id="search" placeholder="חיפוש בשאלות" aria-label="חיפוש"><select id="category" aria-label="קטגוריה"></select><select id="status" aria-label="מצב"><option value="">כל המצבים</option><option value="live">פעילות</option><option value="weak">לשיפור</option><option value="archive">ארכיון</option><option value="new">פחות מ־30 דירוגים</option></select><select id="sort" aria-label="סדר"><option value="votes">הרבה דירוגים</option><option value="top">אהובות תחילה</option><option value="low">חלשות תחילה</option></select></div><p id="count" class="hint"></p></section><div id="entries"></div><div id="pager" class="row"></div></div>
-<dialog id="editor"><h2 id="title"></h2><select id="mode" aria-label="קטגוריית השאלה"></select><label>עברית<textarea dir="rtl" maxlength="160" rows="4" id="question" aria-label="נוסח השאלה"></textarea></label><div id="forms"></div><button onclick="genderize()" style="margin-bottom:12px">⚥ הצע ניסוח לשני המינים</button><label>אנגלית<textarea rows="3" dir="ltr" maxlength="160" id="enText"></textarea></label><div class="row"><button onclick="translateQuestion('he')">תרגום לאנגלית</button><button onclick="translateQuestion('en')">תרגום לעברית</button></div><label>ספרדית<textarea rows="2" dir="ltr" maxlength="160" id="esText"></textarea></label><label>ערבית<textarea rows="2" dir="rtl" maxlength="160" id="arText"></textarea></label><div class="row"><button onclick="translateTo('es')">תרגום לספרדית</button><button onclick="translateTo('ar')">תרגום לערבית</button></div><p class="hint">בערבית אפשר לכתוב זכר/נקבה עם קו נטוי, למשל سينسى/ستنسى.</p><p id="translationNote" role="status" style="color:#443584;font-size:14px;margin-top:10px"></p><button id="downloadModel" hidden>הורדה ותרגום במכשיר</button><p class="hint" id="info"></p><p id="editorError"></p><div class="row"><button class="teal" onclick="save()">שמירה</button><button onclick="$('editor').close()">ביטול</button></div></dialog>
+<dialog id="editor"><div class="etop"><h2 id="title"></h2><button class="x" onclick="$('editor').close()" aria-label="סגירה">✕</button></div>
+<div class="tabs" id="etabs"><button type="button" class="on" onclick="editorTab(0)">שאלה אחת</button><button type="button" onclick="editorTab(1)">כמה שאלות בבת אחת</button></div>
+<div id="single"><p class="lbl">קטגוריה</p><div class="chips" id="modeChips"></div><select id="mode" hidden aria-label="קטגוריית השאלה"></select>
+<p class="lbl">השאלה בעברית</p><textarea dir="rtl" maxlength="160" rows="2" id="question" aria-label="נוסח השאלה" placeholder="מי הכי…"></textarea>
+<div id="forms"></div><button type="button" class="small" onclick="genderize()">⚥ הצע ניסוח לשני המינים</button>
+<div class="preview" id="preview" hidden><small>ככה זה ייראה במשחק</small><h3 id="previewQ"></h3><div class="p"><i>דנה</i><i>יוסי</i><i>מיכל</i><i>אבי</i></div></div>
+<p class="lbl">תרגומים · נעשים לבד תוך כדי הקלדה <button type="button" class="link" onclick="autoTranslate(true)">תרגום מחדש</button></p>
+<div class="tr"><label><span class="f">🇺🇸</span><textarea rows="2" dir="ltr" maxlength="160" id="enText" aria-label="אנגלית"></textarea><span class="st" id="st-en"></span></label><label><span class="f">🇪🇸</span><textarea rows="2" dir="ltr" maxlength="160" id="esText" aria-label="ספרדית"></textarea><span class="st" id="st-es"></span></label><label><span class="f">🇸🇦</span><textarea rows="2" dir="rtl" maxlength="160" id="arText" aria-label="ערבית"></textarea><span class="st" id="st-ar"></span></label></div>
+<p class="hint">אפשר ללחוץ על כל תרגום ולתקן אותו. בערבית זכר/נקבה נכתבים עם קו נטוי, למשל سينسى/ستنسى.</p>
+<p id="translationNote" role="status" style="color:#443584;font-size:14px;margin-top:10px"></p><button id="downloadModel" hidden>הורדה ותרגום במכשיר</button><p class="hint" id="info"></p><p id="editorError"></p>
+<div class="ebar"><button class="teal" onclick="save()">שמירה</button><button class="more" id="saveMore" onclick="save(true)">שמירה + עוד שאלה</button></div></div>
+<div id="bulk" hidden><p class="lbl">קטגוריה</p><div class="chips" id="bulkChips"></div><p class="lbl">שאלה בכל שורה (עד 20)</p><textarea id="bulkText" rows="7" dir="rtl" placeholder="מי ישכח/תשכח את יום ההולדת של עצמו?&#10;מי יגיע/תגיע ראשון/ראשונה למסיבה?"></textarea>
+<button type="button" class="teal" style="width:100%;margin-top:10px" onclick="bulkTranslate()">תרגום של כל השאלות</button><div id="bulkList"></div><p id="bulkNote" class="hint" role="status"></p>
+<div class="ebar" id="bulkBar" hidden><button class="teal" onclick="bulkSave()">שמירת כל השאלות</button></div></div></dialog>
 <dialog id="catEditor"><h2 id="catTitle">קטגוריה חדשה</h2>
 <label>אימוג'י<input id="catEmoji" maxlength="8" placeholder="🎓" style="max-width:110px"></label>
 <label>שם בעברית<input id="catName" maxlength="40" placeholder="סטודנטים"></label>
@@ -78,7 +103,7 @@ async function loadData(change,restore=false){
  data=x;
  showReviews();const ideas=Object.entries(x.inbox||{}).reverse();
  $('badge').textContent=ideas.length;
- $('ideas').innerHTML=ideas.map(([id,v])=>`<article><small>${esc(v.day)} · ${({he:'עברית',en:'English',es:'Español',ar:'العربية'})[v.lang]||'עברית'}</small><h3 dir="auto">${esc(v.q)}</h3>${bothForms(v.q)}<div class="row"><button class="teal" onclick="adopt('${id}')">בדיקה והוספה</button><button onclick="if(confirm('לדחות את ההמלצה?'))loadData({op:'dismiss',idea:'${id}'})">דחייה</button></div></article>`).join('')||'אין המלצות חדשות';$('notice').textContent='';$('login').hidden=true;$('dash').hidden=$('logout').hidden=false;$('editor').close();$('catEditor').close();
+ $('ideas').innerHTML=ideas.map(([id,v])=>`<article><small>${esc(v.day)} · ${({he:'עברית',en:'English',es:'Español',ar:'العربية'})[v.lang]||'עברית'}</small><h3 dir="auto">${esc(v.q)}</h3>${bothForms(v.q)}<div class="row"><button class="teal" onclick="adopt('${id}')">בדיקה והוספה</button><button onclick="if(confirm('לדחות את ההמלצה?'))loadData({op:'dismiss',idea:'${id}'})">דחייה</button></div></article>`).join('')||'אין המלצות חדשות';$('notice').textContent='';$('login').hidden=true;$('dash').hidden=$('logout').hidden=$('fab').hidden=false;$('editor').close();$('catEditor').close();
  const previous=$('category').value;
  $('mode').innerHTML=Object.entries(x.categories).map(([k,t])=>'<option value="'+k+'">'+esc(t)+'</option>').join('');
  $('category').innerHTML='<option value="">כל הקטגוריות</option>'+$('mode').innerHTML;$('category').value=previous;
@@ -258,17 +283,70 @@ async function translateTo(l){
  catch(e){if(id===sequence)note(e.message||'התרגום לא הצליח. מלאו ידנית.')}
 }
 function addToCategory(key){edit();$('mode').value=key}
-function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=!!c;$('mode').value=c?.mode||$('category').value||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('esText').value=c?.es||'';$('arText').value=c?.ar||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'הנוסח הקודם יישמר בארכיון עם הדירוגים. הנוסח החדש יתחיל ללא דירוגים.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();$('editor').showModal()}
-function save(){
+function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=!!c;$('mode').value=c?.mode||$('category').value||lastMode()||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('esText').value=c?.es||'';$('arText').value=c?.ar||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'הנוסח הקודם יישמר בארכיון עם הדירוגים. הנוסח החדש יתחיל ללא דירוגים.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();editorReset(!!c);$('editor').showModal()}
+async function save(more){
  const he=$('question').value.trim(),en=$('enText').value.trim();
  if(idea&&(!/[א-ת]/.test(he)||!/[a-z]/i.test(en))){$('editorError').textContent='לפני אישור ההמלצה יש למלא נוסח בעברית ובאנגלית.';return}
  if([he,en,$('esText').value.trim(),$('arText').value.trim()].some(t=>t.length>160)){$('editorError').textContent='עד 160 תווים בכל שפה.';return}
- sequence++;loadData({op:selected?'edit':'add',key:selected,mode:$('mode').value,q:$('question').value,idea,en:$('enText').value,es:$('esText').value,ar:$('arText').value})}
+ sequence++;const m=$('mode').value;await loadData({op:selected?'edit':'add',key:selected,mode:m,q:$('question').value,idea,en:$('enText').value,es:$('esText').value,ar:$('arText').value});
+ if(more&&!$('editor').open){edit();$('mode').value=m;renderChips();note('השאלה נשמרה. אפשר לכתוב את הבאה.');$('question').focus()}}
 function toggle(key){const c=data.rows.find(x=>x.key===key);if(confirm((arch(c)?'להחזיר למשחק? ':'להסתיר מהמשחק? ')+c.q))loadData({op:arch(c)?'restore':'hide',key})}
 function downloadCsv(){const csv=[['קטגוריה','שאלה','אהבו','ככה ככה','לא אהבו','אהדה','מצב'],...list.map(c=>[data.categories[c.mode],c.q,c.up,c.mid,c.down,percent(c.points,c.total),label[c.status]])].map(row=>row.map(x=>'"'+String(x).replace(/^([=+@\-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='mi-hachi.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 if(typeof window.addEventListener==='function'){
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  window.addEventListener('storage',e=>{if(e.key==='mh-admin-logout'&&data)location.reload()});
  loadData(null,true);
+}
+
+/* ---------- new question window: category chips, live preview, automatic translation, many at once ---------- */
+const lastMode=()=>{try{return localStorage.getItem('mh-last-mode')||''}catch{return ''}};
+function chipHtml(){return [...$('mode').options].map(o=>'<button type="button" data-k="'+o.value+'" class="'+(o.value===$('mode').value?'on':'')+'"'+($('mode').disabled?' disabled':'')+'>'+esc(o.text)+'</button>').join('')}
+function renderChips(){$('modeChips').innerHTML=$('bulkChips').innerHTML=chipHtml()}
+for(const box of ['modeChips','bulkChips'])$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('mode').disabled)return;$('mode').value=b.dataset.k;try{localStorage.setItem('mh-last-mode',b.dataset.k)}catch{};renderChips()});
+const dirty={en:false,es:false,ar:false};let autoTimer,autoSeq=0,bulkItems=[];
+const st=(l,t,c='')=>{const e=$('st-'+l);e.textContent=t;e.className='st '+c};
+function preview(){const q=$('question').value.trim();$('preview').hidden=!q;$('previewQ').textContent=form(q.endsWith('?')||!q?q:q+'?')}
+function editorReset(existing){
+ for(const l of ['en','es','ar']){dirty[l]=existing&&!!$(l+'Text').value.trim();st(l,dirty[l]?'קיים':'')}
+ clearTimeout(autoTimer);autoSeq++;editorTab(0);renderChips();preview();
+ $('saveMore').hidden=!!selected||!!idea;$('etabs').hidden=!!selected||!!idea;
+}
+function editorTab(n){$('single').hidden=n===1;$('bulk').hidden=n!==1;[...$('etabs').children].forEach((b,i)=>b.classList.toggle('on',i===n));renderChips()}
+for(const l of ['en','es','ar'])$(l+'Text').addEventListener('input',()=>{dirty[l]=true;st(l,'✎ נערך ידנית','hand')});
+$('question').addEventListener('input',()=>{preview();clearTimeout(autoTimer);autoTimer=setTimeout(()=>autoTranslate(false),1200)});
+async function askAll(text,mode){
+ const r=await fetch('/api',{method:'POST',cache:'no-store',credentials:'same-origin',headers:adminHeaders(),body:JSON.stringify({action:'translateAll',text,mode})});
+ const x=await r.json().catch(()=>({}));if(!r.ok)throw Error(x.error||'התרגום לא הצליח');return x
+}
+async function autoTranslate(force){
+ const text=$('question').value.trim();if(text.length<6||!/[א-ת]/.test(text)){if(force)note('כתבו קודם שאלה בעברית.');return}
+ if(force&&['en','es','ar'].some(l=>dirty[l])&&!confirm('להחליף גם תרגומים שכבר קיימים או שתיקנת ידנית?'))return;
+ const langs=['en','es','ar'].filter(l=>force||!dirty[l]);if(!langs.length)return;
+ const id=++autoSeq;langs.forEach(l=>st(l,'מתרגם…'));
+ try{const x=await askAll(text,$('mode').value);if(id!==autoSeq||!$('editor').open||text!==$('question').value.trim())return;
+  for(const l of langs){if(x[l]&&(force||!dirty[l])){$(l+'Text').value=x[l];dirty[l]=false;st(l,'✓ מוכן','ok')}else if(!x[l])st(l,'לא תורגם')}note('')}
+ catch(e){if(id===autoSeq){langs.forEach(l=>st(l,''));note(e.message)}}
+}
+function bulkRender(){
+ $('bulkList').innerHTML=bulkItems.map((x,i)=>'<article><b dir="rtl">'+esc(x.he)+'</b>'+(x.wait?'<small>מתרגם…</small>':x.error?'<small style="color:#a3213a">'+esc(x.error)+'</small>':['en','es','ar'].map(l=>'<small dir="'+(l==='ar'?'rtl':'ltr')+'">'+({en:'🇺🇸',es:'🇪🇸',ar:'🇸🇦'})[l]+' '+esc(x[l]||'—')+'</small>').join(''))+(x.saved?'<small style="color:#03644a">✓ נשמרה</small>':'')+'</article>').join('');
+ $('bulkBar').hidden=!bulkItems.length||bulkItems.some(x=>x.wait)||bulkItems.every(x=>x.saved||x.error);
+}
+async function bulkTranslate(){
+ const lines=[...new Set($('bulkText').value.split('\n').map(t=>t.trim()).filter(t=>t.length>=5))];
+ if(!lines.length){$('bulkNote').textContent='כתבו לפחות שאלה אחת, אחת בכל שורה.';return}
+ if(lines.length>20){$('bulkNote').textContent='עד 20 שאלות בכל פעם.';return}
+ if(lines.some(t=>t.length>160)){$('bulkNote').textContent='עד 160 תווים בכל שאלה.';return}
+ const mode=$('mode').value;bulkItems=lines.map(he=>({he:/[?？]$/.test(he)?he:he+'?',wait:true}));bulkRender();
+ for(const x of bulkItems){$('bulkNote').textContent='מתרגם '+(bulkItems.indexOf(x)+1)+' מתוך '+bulkItems.length+'…';
+  try{Object.assign(x,await askAll(x.he,mode))}catch(e){x.error=e.message}x.wait=false;bulkRender()}
+ $('bulkNote').textContent='בדקו את התרגומים ולחצו על שמירה. שאלה שהתרגום שלה לא טוב אפשר למחוק מהרשימה למעלה ולתרגם שוב.';
+}
+async function bulkSave(){
+ const mode=$('mode').value;let done=0;$('bulkBar').hidden=true;
+ for(const x of bulkItems){if(x.saved||x.error)continue;$('bulkNote').textContent='שומר '+(++done)+'…';
+  try{const r=await fetch('/api',{method:'POST',cache:'no-store',credentials:'same-origin',headers:adminHeaders(),body:JSON.stringify({action:'manage',rev:data.rev,op:'add',mode,q:x.he,idea:'',en:x.en||'',es:x.es||'',ar:x.ar||''})});
+   const y=await r.json().catch(()=>({}));if(!r.ok)throw Error(y.error||'השמירה נכשלה');data=y;x.saved=true}catch(e){x.error=e.message}bulkRender()}
+ const ok=bulkItems.filter(x=>x.saved).length;$('bulkNote').textContent=ok+' שאלות נשמרו.';
+ if(bulkItems.every(x=>x.saved)){$('bulkText').value='';bulkItems=[];await loadData()}
 }
 </script></html>
