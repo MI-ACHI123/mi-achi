@@ -1,0 +1,17 @@
+{
+ "note": "Questions that float on the home screen, in Hebrew as in questions.json. Each language page shows their translations. Names are per language.",
+ "questions": [
+  "מי יצעק/תצעק ״הפתעה״ לאדם הלא נכון?",
+  "מי יעלה/תעלה למטוס עם שלוש שכבות כדי לחסוך על מזוודה?",
+  "מי יחבק/תחבק אדם זר וימשיך/ותמשיך עד הסוף כדי שלא יהיה מוזר?",
+  "מי יגיד/תגיד ״אני צריך/ה זמן לעצמי״ ואז יבלה/תבלה כל ערב עם החבר׳ה?",
+  "מי יתקן/תתקן למורה שגיאת כתיב ויעשה/ותעשה שתיים בדרך ללוח?",
+  "מי יקבע/תקבע פגישה כדי להבין למה יש יותר מדי פגישות?"
+ ],
+ "names": {
+  "he": { "m": ["איתי", "עומר", "יונתן", "אורי", "נועם", "דניאל", "רועי", "אלון", "גיא", "עידו"], "f": ["נועה", "שירה", "מאיה", "תמר", "יעל", "ליה", "אגם", "רוני", "הילה", "עדי"] },
+  "en": { "m": ["Jake", "Tyler", "Ethan", "Mason", "Logan", "Ryan", "Caleb", "Noah", "Dylan", "Austin"], "f": ["Emily", "Madison", "Ashley", "Olivia", "Chloe", "Hailey", "Grace", "Ava", "Brooke", "Kayla"] },
+  "es": { "m": ["Mateo", "Diego", "Javier", "Pablo", "Hugo", "Lucas", "Carlos", "Álvaro"], "f": ["Lucía", "Sofía", "Valeria", "Carmen", "Martina", "Paula", "Elena", "Daniela"] },
+  "ar": { "m": ["محمد", "أحمد", "يوسف", "عمر", "كريم", "آدم", "سامي", "خالد"], "f": ["نور", "ليان", "مريم", "سلمى", "رنا", "جنى", "هبة", "ياسمين"] }
+ }
+}

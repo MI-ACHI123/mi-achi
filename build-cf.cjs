@@ -16,8 +16,10 @@ const { ui: uiEn, errors: errorsEn } = require('./interface.json');
 let html = fs.readFileSync('public/index.html', 'utf8');
 html = html.replace(/(<meta property="og:image" content=")[^"]+/, (_, prefix) => prefix + new URL('/share-v7-he.jpg', origin).href);
 const game = html.replace('/* SOUND_ENGINE */', () => fs.readFileSync('sounds.js', 'utf8'));
+const background = require('./background.json');
+const bgData = (tr, l) => JSON.stringify({ questions: background.questions.map(q => tr ? tr[q] : q).filter(Boolean), names: background.names[l] }).replaceAll('<', '\\u003c');
 const data = b => 'const banks=' + JSON.stringify(b).replaceAll('<', '\\u003c') + ';\n' + draw.toString();
-fs.writeFileSync('dist/index.html', game.replace('/* GAME_DATA */', () => data(banks)));
+fs.writeFileSync('dist/index.html', game.replace('/* GAME_DATA */', () => data(banks)).replace('/* BG_DATA */{questions:[],names:{m:[],f:[]}}', () => bgData(null, 'he')));
 
 const languages = {
   en: {
@@ -40,11 +42,11 @@ for (const [lang, t] of Object.entries(languages)) {
     bank.title = t.categories[bank.title]; bank.questions = bank.questions.map(q => t.questions[q]);
     if (!bank.title || bank.questions.some(q => !q)) throw Error('Translation missing in ' + lang + ': ' + JSON.stringify(Object.values(banks).find(b => b === bank)?.title || bank.title));
   }
-  fs.writeFileSync('dist/' + lang + '.html', page.replace('/* ERRORS */{}', () => JSON.stringify(t.errors)).replace('/* GAME_DATA */', () => data(translated)));
+  fs.writeFileSync('dist/' + lang + '.html', page.replace('/* ERRORS */{}', () => JSON.stringify(t.errors)).replace('/* GAME_DATA */', () => data(translated)).replace('/* BG_DATA */{questions:[],names:{m:[],f:[]}}', () => bgData(t.questions, lang)));
 }
 
 for (const f of ['index.html', 'en.html', 'es.html', 'ar.html']) {
   const s = fs.readFileSync(path.join('dist', f), 'utf8');
-  if (s.includes('/* GAME_DATA */') || s.includes('/* SOUND_ENGINE */')) throw Error('Build placeholder left in ' + f);
+  if (s.includes('/* BG_DATA */') || s.includes('/* GAME_DATA */') || s.includes('/* SOUND_ENGINE */')) throw Error('Build placeholder left in ' + f);
 }
 console.log('Built dist/ for', origin);
