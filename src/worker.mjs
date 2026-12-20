@@ -37,8 +37,10 @@ const AGE_ERROR = 'יש לאשר גיל 18 ומעלה';
 /* ---------- question bank and statistics ---------- */
 const fixed = Object.entries(banks).flatMap(([mode, b]) => b.questions.map(q => ({ mode, q, key: hash(mode + '|' + q) })));
 const empty = () => ({ rev: 0, added: [], stats: {}, days: {}, seen: {}, personal: { up: 0, down: 0 } });
+// Deleted questions (built-in ones by key) never show anywhere. Fixed translations for built-in questions live in d.fixes.
 function rows(d) {
-  return [...fixed, ...d.added].map(c => {
+  const gone = new Set(d.deleted || []);
+  return [...fixed.map(c => d.fixes?.[c.key] ? { ...c, ...d.fixes[c.key] } : c), ...d.added].filter(c => !gone.has(c.key)).map(c => {
     const s = d.stats[c.key] || {}, up = s.up || 0, down = s.down || 0, mid = s.mid || 0, total = up + mid + down, points = up + mid / 2;
     const status = s.hidden ? 'hidden' : total >= 30 && points * 5 < total * 2 && !s.keep ? 'auto' : total < 30 ? 'new' : points * 5 < total * 3 ? 'weak' : 'active';
     return { ...c, status, up, mid, down, total, points };
@@ -97,7 +99,7 @@ export class Stats extends DurableObject {
     const l = langOf(lang);
     for (const k of HIDDEN_IN[l] || []) delete list[k];
     if (l !== 'he') {
-      const added = new Map(d.added.map(c => [c.q, c])), all = allBanks(d);
+      const added = new Map(rows(d).map(c => [c.q, c])), all = allBanks(d);
       for (const [k, b] of Object.entries(list)) { b.title = categoryIn(all[k], l); b.questions = b.questions.map(q => questionIn(added.get(q), q, l)) }
     }
     return list;
@@ -198,14 +200,27 @@ export class Stats extends DurableObject {
       }
       const all = rows(d), card = all.find(x => x.key === a.key);
       if (!card && a.op !== 'add') return 'שאלה לא נמצאה';
+      // Removes a question for good: from the game, the admin list and the archive.
+      const erase = c => {
+        const i = d.added.findIndex(x => x.key === c.key);
+        if (i >= 0) d.added.splice(i, 1); else (d.deleted ??= []).push(c.key);
+        delete d.stats[c.key]; if (d.fixes) delete d.fixes[c.key];
+      };
+      if (a.op === 'delete') { erase(card); d.rev++; return }
       if (['add', 'edit'].includes(a.op)) {
         const mode = card?.mode || a.mode, q = typeof a.q === 'string' ? a.q.replace(/\s+/g, ' ').trim().replace(/[?？]+$/, '').trim() + '?' : '';
-        if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q)) return 'בחרו קטגוריה ונוסח חדש באורך 3–160 תווים. בדקו גם בארכיון.';
         const text = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
         const en = text(a.en), es = text(a.es), ar = text(a.ar);
+        if (a.op === 'edit' && q === card.q) {
+          // Same Hebrew: only the translations change, and the ratings stay.
+          const own_ = d.added.find(x => x.key === card.key), t = { en, es, ar };
+          if (own_) Object.assign(own_, t); else (d.fixes ??= {})[card.key] = t;
+          d.rev++; return;
+        }
+        if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q && x.key !== card?.key)) return 'בחרו קטגוריה ונוסח באורך 3–160 תווים שעוד לא קיים במאגר.';
         if (a.idea && !en) return 'הוסיפו גם נוסח באנגלית לפני האישור';
         d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token() });
-        if (card) (d.stats[card.key] ??= {}).hidden = true;
+        if (card) erase(card);
       } else if (['hide', 'restore'].includes(a.op)) {
         const s = d.stats[card.key] ??= {}; s.hidden = a.op === 'hide'; s.keep = !s.hidden;
       } else return 'פעולה לא מוכרת';

@@ -12,7 +12,7 @@
 #editor .st{font-size:12px;white-space:nowrap;color:#8a84a3}#editor .st.ok{color:#03644a;background:#d8f6eb;border-radius:10px;padding:3px 8px}#editor .st.hand{color:#5235a0}
 #editor .ebar{position:sticky;bottom:0;background:#fff;display:flex;gap:9px;padding:12px 0 16px;margin-top:8px;border-top:1px solid #f0eef7}#editor .ebar button{flex:1;min-height:50px;border:0}#editor .more{background:#ede7ff;color:#4b2f93}
 #bulkList article{padding:10px 12px;margin:8px 0;border-radius:14px}#bulkList small{display:block}
-.fab{background:#ffd166!important;color:#3d2a07!important;border:0!important}.forms{display:block;background:#f6f3ff;border-radius:10px;padding:8px 11px;margin:6px 0 10px;line-height:1.7}#catEditor input:not([type=checkbox]){width:100%;display:block;margin:6px 0 12px} @media(max-width:660px){#metrics{grid-template-columns:1fr 1fr}#entries{grid-template-columns:1fr}main,header div{padding:13px}.tile{padding:12px;margin-bottom:6px}#filters>*{flex-basis:43%;min-width:0;font-size:14px}#filters input{flex-basis:100%}h1{font-size:20px}}
+.danger{color:#a3213a!important;border-color:#f2c4cc!important}.fab{background:#ffd166!important;color:#3d2a07!important;border:0!important}.forms{display:block;background:#f6f3ff;border-radius:10px;padding:8px 11px;margin:6px 0 10px;line-height:1.7}#catEditor input:not([type=checkbox]){width:100%;display:block;margin:6px 0 12px} @media(max-width:660px){#metrics{grid-template-columns:1fr 1fr}#entries{grid-template-columns:1fr}main,header div{padding:13px}.tile{padding:12px;margin-bottom:6px}#filters>*{flex-basis:43%;min-width:0;font-size:14px}#filters input{flex-basis:100%}h1{font-size:20px}}
 #insights{background:linear-gradient(155deg,#fff,#faf8ff)}
 #insights .row{gap:8px}
 #insights h2,#insights h3{margin:0}
@@ -161,7 +161,7 @@ function render(){
  list.sort((a,b)=>sort==='votes'||!a.total||!b.total?b.total-a.total:(sort==='top'?-1:1)*(a.points/a.total-b.points/b.total)||b.total-a.total);
  page=Math.min(page,Math.max(0,Math.ceil(list.length/12)-1));
  $('count').textContent=list.length+' שאלות בתצוגה · '+data.rows.filter(arch).length+' בארכיון בסך הכול';
- $('entries').innerHTML=list.slice(page*12,page*12+12).map(c=>`<article><div class="row"><small>${esc(data.categories[c.mode])}</small><span class="tag ${c.status}">${label[c.status]}</span></div><h3>${esc(c.q)}</h3><div class="row"><span>👍 ${c.up}　🔵 ככה ככה ${c.mid}　👎 ${c.down}</span><b>${percent(c.points,c.total)}</b></div><div class="bar"><i style="width:${100*c.points/(c.total||1)}%"></i></div><div class="row"><button onclick="edit('${c.key}')">עריכה</button><button onclick="toggle('${c.key}')">${arch(c)?'החזרה למשחק':'הסתרה'}</button></div></article>`).join('')||'אין שאלות שתואמות לחיפוש';
+ $('entries').innerHTML=list.slice(page*12,page*12+12).map(c=>`<article><div class="row"><small>${esc(data.categories[c.mode])}</small><span class="tag ${c.status}">${label[c.status]}</span></div><h3>${esc(c.q)}</h3><div class="row"><span>👍 ${c.up}　🔵 ככה ככה ${c.mid}　👎 ${c.down}</span><b>${percent(c.points,c.total)}</b></div><div class="bar"><i style="width:${100*c.points/(c.total||1)}%"></i></div><div class="row"><button onclick="edit('${c.key}')">✏️ עריכה</button><button onclick="toggle('${c.key}')">${arch(c)?'החזרה למשחק':'הסתרה'}</button><button class="danger" onclick="removeQuestion('${c.key}')">🗑 מחיקה</button></div></article>`).join('')||'אין שאלות שתואמות לחיפוש';
  $('pager').innerHTML=`<button ${page?'':'disabled'} onclick="move(-1)">הקודם</button><span>${page+1} / ${Math.max(1,Math.ceil(list.length/12))}</span><button ${page*12+12>=list.length?'disabled':''} onclick="move(1)">הבא</button>`
 }
 function move(n){page+=n;render();$('filters').scrollIntoView()}
@@ -283,7 +283,7 @@ async function translateTo(l){
  catch(e){if(id===sequence)note(e.message||'התרגום לא הצליח. מלאו ידנית.')}
 }
 function addToCategory(key){edit();$('mode').value=key}
-function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=!!c;$('mode').value=c?.mode||$('category').value||lastMode()||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('esText').value=c?.es||'';$('arText').value=c?.ar||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'הנוסח הקודם יישמר בארכיון עם הדירוגים. הנוסח החדש יתחיל ללא דירוגים.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();editorReset(!!c);$('editor').showModal()}
+function edit(key){resetTranslation();idea='';const c=data.rows.find(c=>c.key===key);selected=key;$('mode').disabled=!!c;$('mode').value=c?.mode||$('category').value||lastMode()||'family';$('question').value=c?.q||'';$('enText').value=c?.en||'';$('esText').value=c?.es||'';$('arText').value=c?.ar||'';$('title').textContent=c?'עריכת שאלה':'שאלה חדשה';$('info').textContent=c?'תיקון תרגום בלבד שומר את הדירוגים. שינוי בעברית מחליף את השאלה: הנוסח הישן נמחק והדירוגים מתחילים מאפס.':'השאלה תתווסף למאגר הקבוע.';$('editorError').textContent='';formsPreview();editorReset(!!c);$('editor').showModal()}
 async function save(more){
  const he=$('question').value.trim(),en=$('enText').value.trim();
  if(idea&&(!/[א-ת]/.test(he)||!/[a-z]/i.test(en))){$('editorError').textContent='לפני אישור ההמלצה יש למלא נוסח בעברית ובאנגלית.';return}
@@ -303,11 +303,12 @@ const lastMode=()=>{try{return localStorage.getItem('mh-last-mode')||''}catch{re
 function chipHtml(){return [...$('mode').options].map(o=>'<button type="button" data-k="'+o.value+'" class="'+(o.value===$('mode').value?'on':'')+'"'+($('mode').disabled?' disabled':'')+'>'+esc(o.text)+'</button>').join('')}
 function renderChips(){$('modeChips').innerHTML=$('bulkChips').innerHTML=chipHtml()}
 for(const box of ['modeChips','bulkChips'])$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('mode').disabled)return;$('mode').value=b.dataset.k;try{localStorage.setItem('mh-last-mode',b.dataset.k)}catch{};renderChips()});
-const dirty={en:false,es:false,ar:false};let autoTimer,autoSeq=0,bulkItems=[];
+const dirty={en:false,es:false,ar:false};let autoTimer,autoSeq=0,bulkItems=[],origQ='';
 const st=(l,t,c='')=>{const e=$('st-'+l);e.textContent=t;e.className='st '+c};
 function preview(){const q=$('question').value.trim();$('preview').hidden=!q;$('previewQ').textContent=form(q.endsWith('?')||!q?q:q+'?')}
 function editorReset(existing){
- for(const l of ['en','es','ar']){dirty[l]=existing&&!!$(l+'Text').value.trim();st(l,dirty[l]?'קיים':'')}
+ origQ=existing?$('question').value.trim():'';
+ for(const l of ['en','es','ar']){dirty[l]=false;st(l,existing&&$(l+'Text').value.trim()?'קיים':'')}
  clearTimeout(autoTimer);autoSeq++;editorTab(0);renderChips();preview();
  $('saveMore').hidden=!!selected||!!idea;$('etabs').hidden=!!selected||!!idea;
 }
@@ -320,6 +321,7 @@ async function askAll(text,mode){
 }
 async function autoTranslate(force){
  const text=$('question').value.trim();if(text.length<6||!/[א-ת]/.test(text)){if(force)note('כתבו קודם שאלה בעברית.');return}
+ if(!force&&origQ&&text===origQ)return;
  if(force&&['en','es','ar'].some(l=>dirty[l])&&!confirm('להחליף גם תרגומים שכבר קיימים או שתיקנת ידנית?'))return;
  const langs=['en','es','ar'].filter(l=>force||!dirty[l]);if(!langs.length)return;
  const id=++autoSeq;langs.forEach(l=>st(l,'מתרגם…'));
@@ -348,5 +350,12 @@ async function bulkSave(){
    const y=await r.json().catch(()=>({}));if(!r.ok)throw Error(y.error||'השמירה נכשלה');data=y;x.saved=true}catch(e){x.error=e.message}bulkRender()}
  const ok=bulkItems.filter(x=>x.saved).length;$('bulkNote').textContent=ok+' שאלות נשמרו.';
  if(bulkItems.every(x=>x.saved)){$('bulkText').value='';bulkItems=[];await loadData()}
+}
+
+// Deletes a question for good, after a clear confirmation.
+async function removeQuestion(key){
+ const c=data.rows.find(x=>x.key===key);if(!c)return;
+ if(!confirm('למחוק לצמיתות את השאלה?\n\n'+c.q+'\n\nהיא תיעלם מהמשחק בכל השפות ומהמסך הזה, כולל הדירוגים. אי אפשר לבטל.'))return;
+ await loadData({op:'delete',key});
 }
 </script></html>
