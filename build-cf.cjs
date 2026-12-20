@@ -31,7 +31,7 @@ const languages = {
 };
 
 for (const [lang, t] of Object.entries(languages)) {
-  let page = game.replace('share-v7-he.jpg', 'share-v7-en.jpg').replace('he_IL', t.locale).replace('lang="he"', 'lang="' + lang + '"');
+  let page = game.replace('share-v7-he.jpg', 'share-v7-' + lang + '.jpg').replace('he_IL', t.locale).replace('lang="he"', 'lang="' + lang + '"');
   if (t.dir === 'ltr') page = page.replaceAll('dir="rtl"', 'dir="ltr"');
   page = page.replace(/<ol>[\s\S]*?<\/ol>/, () => t.howto)
     .replace("e.message==='יש להצטרף למשחק'", () => 'translatedError(e.message)===' + JSON.stringify(t.errors['יש להצטרף למשחק']));
