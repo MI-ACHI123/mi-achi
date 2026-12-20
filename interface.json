@@ -142,7 +142,15 @@
   "אפשר להעתיק את הקישור המסומן": "Copy the selected link",
   "עד 5 שאלות לכל שחקן. שם הכותב לא יוצג. כתבו בלי פרטים מזהים.": "Up to 5 per player. Your name stays private. Leave out identifying details.",
   "לאפשר ספירת ביקורים חוזרים במכשיר זה": "Allow repeat visits to be counted on this device",
-  "למדידת משחקים חוזרים נשמר בדפדפן מזהה אקראי ל־30 יום. במסך הניהול מוצגים מספרים בלבד. אפשר לכבות כאן בכל עת.": "A random browser ID is stored for 30 days to count repeat play. The dashboard shows aggregate numbers only. Turn this off here at any time."
+  "למדידת משחקים חוזרים נשמר בדפדפן מזהה אקראי ל־30 יום. במסך הניהול מוצגים מספרים בלבד. אפשר לכבות כאן בכל עת.": "A random browser ID is stored for 30 days to count repeat play. The dashboard shows aggregate numbers only. Turn this off here at any time.",
+  "יש לך שאלה שתפיל את כולם?": "Got a question that'll floor everyone?",
+  "כתבו אותה כמו שהיא, בכל שפה. אנחנו נסדר את הניסוח והתרגום.": "Write it your way, in any language. We'll polish the wording and translate it.",
+  "מי הכי…?": "Who's most likely to…?",
+  "שליחת השאלה": "Send question",
+  "בשליחה, השאלה תיבדק ועשויה להופיע במשחקים אחרים, בלי השם שלך. בלי שמות או פרטים מזהים.": "By sending, your question will be reviewed and may appear in other games, without your name. No names or identifying details.",
+  "תודה! שלחת 3 שאלות 🙏": "Thanks! You sent 3 questions 🙏",
+  "✅ תודה! השאלה נשלחה. רוצה להציע עוד אחת?": "✅ Thanks! Question sent. Want to suggest another?",
+  "כתבו לפחות 5 תווים": "Write at least 5 characters"
  },
  "errors": {
   "בקשה לא תקינה": "Invalid request",
@@ -172,6 +180,7 @@
   "השליחה נכשלה, נסו שוב": "Submission failed. Try again.",
   "לא ניתן להתחבר למשחק כרגע. נסו שוב.": "Could not connect. Please try again.",
   "אפשר לשלוח משוב בסיום המשחק בלבד. מלאו לפחות שדה אחד עד 500 תווים": "Send feedback after the game. Fill in at least one field, up to 500 characters.",
-  "ההצבעה עדיין לא נפתחה": "Voting hasn’t started yet"
+  "ההצבעה עדיין לא נפתחה": "Voting hasn’t started yet",
+  "אפשר לשלוח עד 3 שאלות במשחק": "You can send up to 3 questions per game"
  }
 }
