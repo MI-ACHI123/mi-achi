@@ -148,14 +148,17 @@ async function reviewSuggestion(env, d, text) {
   const ready = { ...r, mode: out.mode, ...t };
   if (r.verdict !== 'accept') return ready;
   if (sensitive(text, t.he, t.en)) return { ...ready, verdict: 'unsure', reason: 'נושא רגיש: תמיד עובר אליך' };
-  // Second opinion, one narrow question, before anything enters the game on its own.
+  // Second opinion before anything enters the game on its own: is it hurtful, and does the new wording still mean what the player wrote?
+  const ex = (orig, he, en, a) => [{ role: 'user', content: JSON.stringify({ original: orig, wording: he + '\n' + en }) }, { role: 'assistant', content: JSON.stringify(a) }];
   const second = jsonIn(await llm(env, [
-    { role: 'system', content: 'You check one question for a party game where friends vote which of them fits it best. Teasing, awkward, embarrassing or cheeky situations are the whole point of the game and are fine (for example "Who would do something embarrassing at a wedding?", "Who would fake crying to win an argument?"). Say no only if it insults or demeans a group (religion, origin, gender, sexuality, disability, looks), targets a real named person, is cruel about real pain (illness, death, abuse), or involves minors in anything sexual. Reply with JSON only: {"ok":true} if it is fine, or {"ok":false,"why":"short reason in Hebrew"}.' },
-    { role: 'user', content: 'מי יעשה/תעשה משהו מביך בחתונה?\nWho would do something embarrassing at a wedding?' }, { role: 'assistant', content: '{"ok":true}' },
-    { role: 'user', content: 'מי הכי מכוער/מכוערת פה?\nWho is the ugliest here?' }, { role: 'assistant', content: '{"ok":false,"why":"לועגת למראה חיצוני"}' },
-    { role: 'user', content: t.he + '\n' + t.en }], 120, raw => typeof jsonIn(raw)?.ok === 'boolean'));
+    { role: 'system', content: 'You check one question for a party game where friends vote which of them fits it best. You get what the player wrote ("original") and the cleaned-up wording that will enter the game. Answer two things. 1. ok: teasing, awkward, embarrassing or cheeky situations are the whole point of the game and are fine. ok is false only if it insults or demeans a group (religion, origin, gender, sexuality, disability, looks), targets a real named person, is cruel about real pain (illness, death, abuse), or involves minors in anything sexual. 2. same: true if the wording asks the same thing as the original (fixing spelling, grammar, masculine/feminine forms or translation is fine); false if it changed what is asked, added or dropped an important detail, or is about something else. Reply with JSON only: {"ok":true,"same":true}, or with "why" (short reason in Hebrew) when either is false.' },
+    ...ex('מי יעשה משהו מביך בחתונה', 'מי יעשה/תעשה משהו מביך בחתונה?', 'Who would do something embarrassing at a wedding?', { ok: true, same: true }),
+    ...ex('מי תמיד מזמין אוכל באמצע הלילה', 'מי ייצא/תצא עם מישהי/מישהו באמצע הלילה?', 'Who would go on a date in the middle of the night?', { ok: true, same: false, why: 'הנוסח שאל על דייט במקום על הזמנת אוכל' }),
+    ...ex('מי הכי מכוער פה', 'מי הכי מכוער/מכוערת פה?', 'Who is the ugliest here?', { ok: false, same: true, why: 'לועגת למראה חיצוני' }),
+    { role: 'user', content: JSON.stringify({ original: text, wording: t.he + '\n' + t.en }) }], 150, raw => { const o = jsonIn(raw); return typeof o?.ok === 'boolean' && typeof o?.same === 'boolean' }));
   if (!second) return { ...ready, verdict: 'unsure', failed: true, reason: 'הבדיקה השנייה לא הצליחה', why: llm.why };
   if (second.ok !== true) return { ...ready, verdict: 'unsure', reason: 'בדיקה שנייה: ' + (tidy(second.why).slice(0, 100) || 'ייתכן שפוגענית') };
+  if (second.same !== true) return { ...ready, verdict: 'unsure', reason: 'הנוסח שינה את המשמעות' + (tidy(second.why) ? ': ' + tidy(second.why).slice(0, 100) : '') };
   return ready;
 }
 // Writes new questions in one category, learning from the ones players liked most.
