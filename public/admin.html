@@ -44,7 +44,7 @@
 <article><h3>✨ שאלות מהבינה המלאכותית</h3><p class="hint">כשזה דלוק, פעם בשבוע (ביום שבו הופעל, ב־20:00) נכתבות שאלות חדשות בקטגוריות הרגילות, לפי השאלות שהשחקנים הכי אהבו. הן עוברות את אותה בדיקה.</p>
 <label class="inline"><input id="aiOn" type="checkbox"> לכתוב שאלות חדשות לבד</label><label class="inline">כמה בשבוע <input id="aiPerWeek" type="number" min="1" max="50" inputmode="numeric"></label><p class="hint" id="aiState"></p><button id="aiNow" onclick="loadData({op:'aiNow'})">לכתוב עכשיו</button></article></div>
 <div class="row"><button class="teal" onclick="saveSettings()">שמירת ההגדרות</button></div>
-<details><summary style="cursor:pointer;font-weight:bold;margin-top:12px">מה נכנס ונדחה לבד לאחרונה</summary><div id="autoLog"></div></details></section>
+<details id="weekly"><summary style="cursor:pointer;font-weight:bold;margin-top:12px">📊 סיכום השבוע</summary><div id="weeklyBox"></div></details><details id="logBox"><summary style="cursor:pointer;font-weight:bold;margin-top:12px">מה נכנס ונדחה לבד לאחרונה</summary><div id="autoLog"></div></details></section>
 <section id="insights"><div class="row"><h2>קהל והרגלי משחק</h2>
 <select id="rangeDays" aria-label="טווח נתוני הקהל" onchange="insights()"><option value="1">היום</option><option value="7">7 ימים אחרונים</option><option value="30" selected>30 ימים אחרונים</option></select></div>
 <small id="coverage"></small>
@@ -112,7 +112,7 @@ async function loadData(change,restore=false){
  data=x;
  showAutomation();showReviews();const ideas=Object.entries(x.inbox||{}).reverse();
  $('badge').textContent=ideas.length;
- $('ideas').innerHTML=ideas.map(([id,v])=>`<article><small>${esc(v.day)} · ${v.from==='ai'?'🤖 בינה מלאכותית':({he:'עברית',en:'English',es:'Español',ar:'العربية'})[v.lang]||'עברית'}</small>${v.auto?`<p><span class="tag ${v.auto.verdict}">${VERDICT[v.auto.verdict]||''}</span> ${esc(v.auto.reason||'')}</p>`:'<p class="hint">בבדיקה…</p>'}<h3 dir="auto">${esc(v.q)}</h3>${v.auto?.he?`<p class="hint">הנוסח שהוכן${v.auto.mode&&data.categories[v.auto.mode]?' · '+esc(data.categories[v.auto.mode]):''}:</p>${bothForms(v.auto.he)}`:bothForms(v.q)}<div class="row"><button class="teal" onclick="adopt('${id}')">בדיקה והוספה</button><button onclick="if(confirm('לדחות את ההמלצה?'))loadData({op:'dismiss',idea:'${id}'})">דחייה</button></div></article>`).join('')||'אין המלצות חדשות';$('notice').textContent='';$('login').hidden=true;$('dash').hidden=$('logout').hidden=$('fab').hidden=false;$('editor').close();$('catEditor').close();
+ $('ideas').innerHTML=ideas.map(([id,v])=>`<article id="idea-${id}"><small>${esc(v.day)} · ${v.from==='ai'?'🤖 בינה מלאכותית':({he:'עברית',en:'English',es:'Español',ar:'العربية'})[v.lang]||'עברית'}</small>${v.auto?`<p><span class="tag ${v.auto.verdict}">${VERDICT[v.auto.verdict]||''}</span> ${esc(v.auto.reason||'')}</p>`:`<p class="hint">${v.retryAt?'הבדיקה האוטומטית תנסה שוב בקרוב':'בבדיקה…'}</p>`}<h3 dir="auto">${esc(v.q)}</h3>${v.auto?.he?`<p class="hint">הנוסח שהוכן${v.auto.mode&&data.categories[v.auto.mode]?' · '+esc(data.categories[v.auto.mode]):''}:</p>${bothForms(v.auto.he)}`:bothForms(v.q)}<div class="row">${ready(v)?`<button class="primary" onclick="quickAdd('${id}')">✅ אישור מהיר</button>`:''}<button class="teal" onclick="adopt('${id}')">${ready(v)?'עריכה לפני הוספה':'בדיקה והוספה'}</button><button onclick="if(confirm('לדחות את ההמלצה?'))loadData({op:'dismiss',idea:'${id}'})">דחייה</button></div></article>`).join('')||'אין המלצות חדשות';$('notice').textContent='';$('login').hidden=true;$('dash').hidden=$('logout').hidden=$('fab').hidden=false;$('editor').close();$('catEditor').close();
  const previous=$('category').value;
  $('mode').innerHTML=Object.entries(x.categories).map(([k,t])=>'<option value="'+k+'">'+esc(t)+'</option>').join('');
  $('category').innerHTML='<option value="">כל הקטגוריות</option>'+$('mode').innerHTML;$('category').value=previous;
@@ -376,9 +376,19 @@ function showAutomation(){
  $('notifyEvery').value=s.notifyEvery;$('aiOn').checked=s.aiOn;$('aiPerWeek').value=s.aiPerWeek;$('aiNow').hidden=!s.aiOn;
  $('aiState').textContent=s.aiOn?(data.aiLast?'הריצה האחרונה: '+new Date(data.aiLast).toLocaleString('he-IL'):'עוד לא רץ'):'כבוי כרגע.';
  $('waitBadge').textContent=data.waiting?data.waiting+' מחכות לך':'אין שאלות שמחכות';
- $('autoLog').innerHTML=(data.autolog||[]).map(x=>`<article><small>${new Date(x.at).toLocaleString('he-IL')} · ${x.from==='ai'?'🤖':'👤'} · ${VERDICT[x.verdict]||x.verdict}</small><div dir="auto">${esc(x.q)}</div>${x.he&&x.he!==x.q?`<small>נכנסה כ: ${esc(x.he)}</small>`:''}${x.similar?`<small>דומה ל: ${esc(x.similar)}</small>`:''}${x.reason?`<small>${esc(x.reason)}</small>`:''}</article>`).join('')||'<p class="hint">עוד לא היו הצעות.</p>';
- pushStatus();
+ $('autoLog').innerHTML=(data.autolog||[]).map(x=>`<article><small>${new Date(x.at).toLocaleString('he-IL')} · ${x.from==='ai'?'🤖':'👤'} · ${VERDICT[x.verdict]||x.verdict}</small><div dir="auto">${esc(x.q)}</div>${x.he&&x.he!==x.q?`<small>${x.verdict==='accept'?'נכנסה כ':'הנוסח שהוכן'}: ${esc(x.he)}</small>`:''}${x.similar?`<small>דומה ל: ${esc(x.similar)}</small>`:''}${x.reason?`<small>${esc(x.reason)}</small>`:''}${x.id&&data.inbox?.[x.id]?`<button onclick="openIdea('${x.id}')">לבדיקה ←</button>`:''}</article>`).join('')||'<p class="hint">עוד לא היו הצעות.</p>';
+ showWeekly();pushStatus();
 }
+// Weekly summary: what was checked, what entered, and how players rated the new questions.
+function showWeekly(){const w=data.weekly;if(!w)return;const c=w.counts||{},n=k=>c[k]||0,checked=Object.values(c).reduce((a,b)=>a+b,0);
+ const row=(x)=>`<li dir="auto">${esc(x.q)} <small>· ${x.pct}% אהבו (${x.total} דירוגים)</small></li>`;
+ $('weeklyBox').innerHTML=`<p>ב־7 הימים האחרונים נבדקו <b>${checked}</b> הצעות: ✅ ${n('accept')} נכנסו לבד · ♻️ ${n('duplicate')} כפולות · ⚠️ ${n('offensive')} פוגעניות · ❓ ${n('not_question')} לא שאלה · 🤔 ${n('unsure')} עברו אליך.</p><p>נוספו למשחק <b>${w.added}</b> שאלות חדשות. מחכות לך עכשיו: <b>${w.waiting}</b>.</p>`+
+ (w.best?.length?`<h3>השאלות החדשות שהכי אהבו</h3><ol>${w.best.map(row).join('')}</ol>`:'<p class="hint">עוד אין מספיק דירוגים לשאלות החדשות.</p>')+
+ (w.worst?.length?`<h3>שאלות חדשות שלא אהבו</h3><ul>${w.worst.map(row).join('')}</ul><p class="hint">שאלה שלא אוהבים יוצאת לבד אחרי 30 דירוגים, ואפשר גם למחוק אותה ידנית.</p>`:'')}
+const ready=v=>!!(v.auto?.he&&v.auto.en&&v.auto.mode&&data.categories?.[v.auto.mode]);
+function quickAdd(id){const v=data.inbox[id];if(!ready(v))return adopt(id);loadData({op:'add',mode:v.auto.mode,q:v.auto.he,idea:id,en:v.auto.en,es:v.auto.es||'',ar:v.auto.ar||''})}
+function openIdea(id){openWaiting();setTimeout(()=>{const a=$('idea-'+id);if(a){a.scrollIntoView({behavior:'smooth',block:'center'});a.style.outline='3px solid #7c4dff';setTimeout(()=>a.style.outline='',2500)}},350)}
+function openWeekly(){$('weekly').open=true;$('weekly').scrollIntoView({behavior:'smooth'})}
 function saveSettings(){loadData({op:'settings',notifyEvery:Number($('notifyEvery').value),aiPerWeek:Number($('aiPerWeek').value),aiOn:$('aiOn').checked})}
 function openWaiting(){$('recommend').open=true;$('waiting').scrollIntoView({behavior:'smooth'})}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -404,6 +414,7 @@ async function enablePush(){
 async function testPush(){try{const r=await adminCall({action:'pushTest'});note2(r.sent?'נשלחה התראת בדיקה. היא אמורה להגיע תוך כמה שניות.':'אין מכשיר רשום. קודם לחצו על הפעלת ההתראות.')}catch(e){note2(e.message)}}
 async function adminCall(body){const r=await fetch('/api',{method:'POST',cache:'no-store',credentials:'same-origin',headers:adminHeaders(),body:JSON.stringify(body)});const x=await r.json().catch(()=>({}));if(!r.ok)throw Error(x.error||'הפעולה נכשלה');return x}
 function note2(t){$('pushState').textContent=t}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/game-worker.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='waiting')loadData().then(openWaiting)})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/game-worker.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='waiting')loadData().then(openWaiting);if(e.data?.type==='weekly')loadData().then(openWeekly)})}
 if(location.hash==='#waiting')addEventListener('load',()=>setTimeout(()=>{if(data)openWaiting()},1500));
+if(location.hash==='#weekly')addEventListener('load',()=>setTimeout(()=>{if(data)openWeekly()},1500));
 </script></html>

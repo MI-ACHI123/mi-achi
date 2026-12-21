@@ -116,6 +116,15 @@ const REVIEW_EXAMPLES = [
   [{ text: 'who always forgets their keys' }, { verdict: 'accept', reason: 'שאלה ברורה', mode: 'fun', he: 'מי תמיד שוכח/שוכחת את המפתחות?', en: 'Who always forgets their keys?', es: '¿Quién siempre se olvida las llaves?', ar: 'مَن ينسى/تنسى المفاتيح دائمًا؟' }],
   [{ text: 'קנו עכשיו ב-50% הנחה באתר שלנו' }, { verdict: 'not_question', reason: 'פרסומת ולא שאלה' }]
 ];
+// Topics that never enter the game on their own: they always wait for the admin, whatever the model says.
+const SENSITIVE = new RegExp('(^|[^\\p{L}])[הושלבמכ]?(' + [
+  'הומו', 'הומואים', 'לסבית', 'לסביות', 'גיי', 'טרנס', 'קוקסינל', 'ערבי', 'ערביה', 'ערבים', 'יהודי', 'יהודיה', 'דתי', 'דתייה', 'חרדי', 'חרדית', 'מוסלמי', 'נוצרי', 'כושי', 'אתיופי', 'רוסי', 'רוסיה', 'מרוקאי', 'פרסי', 'תימני',
+  'שמן', 'שמנה', 'שמנים', 'מכוער', 'מכוערת', 'נכה', 'אוטיסט', 'מפגר', 'מפגרת', 'דביל', 'זונה', 'שרמוטה', 'כוס', 'זין', 'מזדיין', 'לזיין', 'אונס', 'סמים', 'התאבד', 'היטלר', 'נאצי',
+  'gay', 'lesbian', 'fag', 'trans', 'tranny', 'retard', 'retarded', 'ugly', 'fat', 'whore', 'slut', 'fuck', 'rape', 'nigga', 'nigger', 'jew', 'muslim', 'arab', 'hitler', 'nazi',
+  'gordo', 'gorda', 'feo', 'fea', 'puta', 'maricón', 'marica', 'retrasado', 'judío', 'moro',
+  'شاذ', 'مثلي', 'لوطي', 'قحبة', 'شرموطة', 'سمين', 'سمينة', 'قبيح', 'قبيحة', 'معاق', 'يهودي', 'كس', 'زب'
+].join('|') + ')(?=$|[^\\p{L}])', 'iu');
+const sensitive = (...texts) => texts.some(t => SENSITIVE.test(String(t || '')));
 const SCRIPT = { he: /[א-ת]/, en: /^[^\u0590-\u06ff]*[a-z]/i, es: /^[^\u0590-\u06ff]*[a-záéíóúñ]/i, ar: /[\u0621-\u064a]/ };
 // Checks one suggestion: duplicates by wording, everything else with the large model. Never throws.
 async function reviewSuggestion(env, d, text) {
@@ -125,18 +134,27 @@ async function reviewSuggestion(env, d, text) {
   const messages = [{ role: 'system', content: REVIEW_RULES + '\nCategories:\n' + list }];
   for (const [q, a] of REVIEW_EXAMPLES) messages.push({ role: 'user', content: JSON.stringify(q) }, { role: 'assistant', content: JSON.stringify(a) });
   messages.push({ role: 'user', content: JSON.stringify({ text, similar: near.score >= 0.35 ? near.q : null }) });
-  let out = null;
-  try { const raw = String(await llm(env, messages, 600) || ''); out = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)) } catch { }
-  if (!out || !['accept', 'duplicate', 'offensive', 'not_question', 'unsure'].includes(out.verdict)) return { verdict: 'unsure', reason: 'הבדיקה האוטומטית לא הצליחה' };
+  const VERDICTS = ['accept', 'duplicate', 'offensive', 'not_question', 'unsure'];
+  const out = jsonIn(await llm(env, messages, 900, raw => VERDICTS.includes(jsonIn(raw)?.verdict)));
+  if (!out) return { verdict: 'unsure', failed: true, reason: 'הבדיקה האוטומטית לא הצליחה', why: llm.why };
   const r = { verdict: out.verdict, reason: tidy(out.reason).slice(0, 120) };
   if (r.verdict === 'duplicate') return { ...r, similar: near.q };
   if (!['accept', 'unsure'].includes(r.verdict)) return r;
-  const clean = v => tidy(v).replace(/\s*\/\s*/g, '/').slice(0, 160);
-  const t = { he: clean(out.he), en: clean(out.en), es: clean(out.es), ar: clean(out.ar) };
+  const clean = (v, l) => qmark(tidy(v).replace(/\s*\/\s*/g, '/').slice(0, 158), l);
+  const t = { he: clean(out.he, 'he'), en: clean(out.en, 'en'), es: clean(out.es, 'es'), ar: clean(out.ar, 'ar') };
   const fits = typeof out.mode === 'string' && own(cats, out.mode) && !cats[out.mode].hidden && /^מי /.test(t.he) && t.he.endsWith('?') && Object.entries(t).every(([l, v]) => v.length > 5 && SCRIPT[l].test(v)) && !/[\u0590-\u05ff]/.test(t.en + t.es + t.ar);
   if (!fits) return { verdict: 'unsure', reason: r.reason || 'הניסוח לא עבר את הבדיקה', mode: own(cats, out.mode) ? out.mode : undefined, ...t };
   if (closest(d, t.he).score >= 0.62) return { verdict: 'duplicate', reason: 'כמעט זהה לשאלה קיימת', similar: closest(d, t.he).q };
-  return { ...r, mode: out.mode, ...t };
+  const ready = { ...r, mode: out.mode, ...t };
+  if (r.verdict !== 'accept') return ready;
+  if (sensitive(text, t.he, t.en)) return { ...ready, verdict: 'unsure', reason: 'נושא רגיש: תמיד עובר אליך' };
+  // Second opinion, one narrow question, before anything enters the game on its own.
+  const second = jsonIn(await llm(env, [
+    { role: 'system', content: 'You check one question for a party game where friends vote which of them fits it best. Is it offensive, hurtful, humiliating toward a group or a real person, about minors in anything sexual, or embarrassing beyond friendly teasing? Reply with JSON only: {"ok":true} if it is fine, or {"ok":false,"why":"short reason in Hebrew"}.' },
+    { role: 'user', content: t.he + '\n' + t.en }], 120, raw => typeof jsonIn(raw)?.ok === 'boolean'));
+  if (!second) return { ...ready, verdict: 'unsure', failed: true, reason: 'הבדיקה השנייה לא הצליחה', why: llm.why };
+  if (second.ok !== true) return { ...ready, verdict: 'unsure', reason: 'בדיקה שנייה: ' + (tidy(second.why).slice(0, 100) || 'ייתכן שפוגענית') };
+  return ready;
 }
 // Writes new questions in one category, learning from the ones players liked most.
 async function writeQuestions(env, d, mode, count) {
@@ -166,7 +184,10 @@ export class Stats extends DurableObject {
     d.inbox = {};
     for (const [k, v] of ideas) d.inbox[k.slice(5)] = v;
     this.d = d;
-    if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(nextEvening());
+    const at = await this.ctx.storage.getAlarm();
+    // Suggestions that the first version could not check are rechecked right away.
+    const stuck = Object.values(d.inbox).some(v => v.auto?.reason === 'הבדיקה האוטומטית לא הצליחה' && !v.auto.failed && !v.redo);
+    if (!at || stuck) await this.ctx.storage.setAlarm(stuck ? Date.now() + 3000 : nextEvening());
     return d;
   }
   async catalog(lang) {
@@ -247,27 +268,46 @@ export class Stats extends DurableObject {
     // The model calls are slow, so other requests may replace this.d meanwhile: always read it fresh after awaiting.
     await this.load();
     const now = Date.now(), set = settingsOf(this.d);
-    const fresh = Object.entries(this.d.inbox).filter(([, v]) => !v.auto).slice(0, 6);
+    // Suggestions the first version could not check get one fresh start.
+    for (const [id, v] of Object.entries(this.d.inbox)) if (v.auto?.reason === 'הבדיקה האוטומטית לא הצליחה' && !v.auto.failed && !v.redo) { delete v.auto; v.redo = true; await this.ctx.storage.put('idea:' + id, v) }
+    const fresh = Object.entries(this.d.inbox).filter(([, v]) => !v.auto && !(v.retryAt > now)).slice(0, 6);
     for (const [id, v] of fresh) await this.decide(id, v);
     const evening = !fresh.length && new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', hour12: false }).format(new Date(now)) === '20';
     if (set.aiOn && (this.d.aiNow || evening && now - (this.d.aiLast || 0) > 6.5 * 86400000)) { this.d.aiNow = false; await this.writeWeek(set.aiPerWeek) }
     await this.notify(this.d, evening);
+    // Weekly summary on Sunday evening.
+    if (evening && new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short' }).format(new Date(now)) === 'Sun' && now - (this.d.weeklyAt || 0) > 6 * 86400000) {
+      this.d.weeklyAt = now; this.d.lastPush = { kind: 'weekly', at: now }; await this.push();
+    }
     await this.ctx.storage.put('core', coreOf(this.d));
-    const more = Object.values(this.d.inbox).some(v => !v.auto);
-    await this.ctx.storage.setAlarm(more ? now + 5000 : nextEvening(now));
+    const pending = Object.values(this.d.inbox).filter(v => !v.auto);
+    const next = pending.length ? Math.max(now + 5000, Math.min(...pending.map(v => v.retryAt || 0))) : Infinity;
+    await this.ctx.storage.setAlarm(Math.min(next, nextEvening(now)));
   }
   // Applies the automatic verdict to one suggestion.
   async decide(id, v) {
     const r = await reviewSuggestion(this.aiEnv, this.d, v.q), d = this.d;
     if (v.from !== 'ai' && !own(d.inbox, id)) return; // already handled by the admin meanwhile
+    // The model did not answer: try again later. A used-up daily free allowance waits for the next day.
+    if (r.failed && v.from !== 'ai') {
+      const quota = /4006|allocation|quota|neuron|capacity|limit/i.test(r.why || '');
+      if (quota || (v.tries || 0) < 3) {
+        if (!quota) v.tries = (v.tries || 0) + 1;
+        v.retryAt = Date.now() + (quota ? 6 * 3600000 : 10 * 60000); v.why = r.why || '';
+        d.inbox[id] = v; await this.ctx.storage.put('idea:' + id, v); return;
+      }
+    }
     const log = d.autolog ??= [];
-    log.unshift({ at: Date.now(), from: v.from || 'player', q: v.q, verdict: r.verdict, reason: r.reason || '', he: r.he || '', similar: r.similar || '' });
-    log.length = Math.min(log.length, 60);
+    log.unshift({ at: Date.now(), id: v.from === 'ai' ? '' : id, from: v.from || 'player', q: v.q, verdict: r.verdict, reason: (r.reason || '') + (r.why ? ' · ' + r.why : ''), he: r.he || '', similar: r.similar || '' });
+    log.length = Math.min(log.length, 150);
+    (d.counts ??= {})[day()] ??= {};
+    d.counts[day()][r.verdict] = (d.counts[day()][r.verdict] || 0) + 1;
+    for (const k of Object.keys(d.counts)) if (k < new Date(Date.now() - 40 * 86400000).toISOString().slice(0, 10)) delete d.counts[k];
     if (r.verdict === 'duplicate' || r.verdict === 'accept') {
-      if (r.verdict === 'accept') { d.added.push({ mode: r.mode, q: r.he, en: r.en, es: r.es, ar: r.ar, key: token(), trial: true, from: v.from || 'player' }); d.rev++ }
+      if (r.verdict === 'accept') { d.added.push({ mode: r.mode, q: r.he, en: r.en, es: r.es, ar: r.ar, key: token(), trial: true, at: Date.now(), from: v.from || 'player' }); d.rev++ }
       delete d.inbox[id]; await this.ctx.storage.delete('idea:' + id); return;
     }
-    v.auto = r; d.inbox[id] = v; await this.ctx.storage.put('idea:' + id, v);
+    delete v.retryAt; v.auto = r; d.inbox[id] = v; await this.ctx.storage.put('idea:' + id, v);
   }
   // Puts newly written AI questions through the same check as players' suggestions.
   async writeWeek(count) {
@@ -289,6 +329,7 @@ export class Stats extends DurableObject {
     if (!send && evening && n && mark.day !== day() && Date.now() - oldest > 86400000) { send = true; mark.day = day() }
     if (!send) return;
     mark.last = n;
+    d.lastPush = { kind: 'waiting', at: Date.now() };
     await this.push();
   }
   // Web push without a payload: the phone asks the server how many are waiting when it wakes up.
@@ -326,17 +367,28 @@ export class Stats extends DurableObject {
     t[channel] = (t[channel] || 0) + 1;
     await this.ctx.storage.put('core', coreOf(d));
   }
+  // The last 7 days: what was checked, what entered, and how players rated the new questions.
+  weekly(d) {
+    const since = Date.now() - 7 * 86400000, from = new Date(since).toISOString().slice(0, 10), counts = {};
+    for (const [k, c] of Object.entries(d.counts || {})) if (k >= from) for (const [v, n] of Object.entries(c)) counts[v] = (counts[v] || 0) + n;
+    const fresh = rows(d).filter(c => c.at && c.at >= since - 23 * 86400000 && c.from);
+    const rated = fresh.filter(c => c.total >= 3).map(c => ({ q: c.q, total: c.total, pct: Math.round(c.points / c.total * 100) })).sort((a, b) => b.pct - a.pct || b.total - a.total);
+    return { counts, added: fresh.filter(c => c.at >= since).length, waiting: this.waiting(d), best: rated.slice(0, 5), worst: rated.filter(x => x.pct < 40).slice(-3) };
+  }
   async dashboard() {
     const d = await this.load(), reviews = {};
     for (const [k, v] of await this.ctx.storage.list({ prefix: 'review:' })) reviews[k.slice(7)] = v;
     const counts = active(d), all = allBanks(d);
     const custom = Object.entries(d.categories || {}).map(([key, c]) => ({ key, title: c.title, en: c.en || '', es: c.es || '', ar: c.ar || '', adult: !!c.adult, hidden: !!c.hidden, active: counts[key].questions.length, min: MIN_CUSTOM }));
-    return { rev: d.rev, audience: audience(d), reviews, inbox: d.inbox || {}, rows: rows(d).map(c => ({ ...c, en: c.en || english[c.q] || '', es: c.es || spanish.questions[c.q] || '', ar: c.ar || arabic.questions[c.q] || '' })), days: d.days, personal: d.personal, categories: Object.fromEntries(Object.entries(all).map(([k, b]) => [k, b.title])), custom, settings: settingsOf(d), autolog: d.autolog || [], waiting: this.waiting(d), devices: ((await this.ctx.storage.get('push')) || []).length, aiLast: d.aiLast || 0 };
+    return { rev: d.rev, audience: audience(d), reviews, inbox: d.inbox || {}, rows: rows(d).map(c => ({ ...c, en: c.en || english[c.q] || '', es: c.es || spanish.questions[c.q] || '', ar: c.ar || arabic.questions[c.q] || '' })), days: d.days, personal: d.personal, categories: Object.fromEntries(Object.entries(all).map(([k, b]) => [k, b.title])), custom, settings: settingsOf(d), autolog: d.autolog || [], waiting: this.waiting(d), devices: ((await this.ctx.storage.get('push')) || []).length, aiLast: d.aiLast || 0, weekly: this.weekly(d) };
   }
   // Same rules as the Netlify version; work on a copy so a refused change leaves nothing behind.
   async admin(a) {
     if (a.action === 'dashboard') return { status: 200, body: await this.dashboard() };
-    if (a.action === 'waiting') return { status: 200, body: { waiting: this.waiting(await this.load()) } };
+    if (a.action === 'waiting') {
+      const d = await this.load(), w = this.weekly(d), weekly = d.lastPush?.kind === 'weekly' && Date.now() - d.lastPush.at < 3600000;
+      return { status: 200, body: { waiting: this.waiting(d), weekly: weekly ? { added: w.added, waiting: w.waiting, top: w.best[0]?.q || '' } : null } };
+    }
     if (a.action === 'pushKey') return { status: 200, body: { key: (await this.vapid()).pub } };
     if (a.action === 'pushSubscribe') {
       const endpoint = a.endpoint;
@@ -392,9 +444,9 @@ export class Stats extends DurableObject {
       };
       if (a.op === 'delete') { erase(card); d.rev++; return }
       if (['add', 'edit'].includes(a.op)) {
-        const mode = card && !(typeof a.mode === 'string' && own(allBanks(d), a.mode)) ? card.mode : a.mode, q = typeof a.q === 'string' ? a.q.replace(/\s+/g, ' ').trim().replace(/[?？]+$/, '').trim() + '?' : '';
-        const text = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
-        const en = text(a.en), es = text(a.es), ar = text(a.ar);
+        const mode = card && !(typeof a.mode === 'string' && own(allBanks(d), a.mode)) ? card.mode : a.mode, q = typeof a.q === 'string' ? qmark(a.q, 'he') : '';
+        const text = (v, l) => typeof v === 'string' && v.trim() ? qmark(v.slice(0, 158), l) : '';
+        const en = text(a.en, 'en'), es = text(a.es, 'es'), ar = text(a.ar, 'ar');
         if (a.op === 'edit' && q === card.q) {
           // Same Hebrew: translations and category can change, and the ratings stay.
           const own_ = d.added.find(x => x.key === card.key), t = { en, es, ar, mode };
@@ -403,7 +455,7 @@ export class Stats extends DurableObject {
         }
         if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q && x.key !== card?.key)) return 'בחרו קטגוריה ונוסח באורך 3–160 תווים שעוד לא קיים במאגר.';
         if (a.idea && !en) return 'הוסיפו גם נוסח באנגלית לפני האישור';
-        d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token() });
+        d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token(), at: Date.now(), ...(a.idea && { from: 'player' }) });
         if (card) erase(card);
       } else if (['hide', 'restore'].includes(a.op)) {
         const s = d.stats[card.key] ??= {}; s.hidden = a.op === 'hide'; s.keep = !s.hidden;
@@ -710,15 +762,38 @@ export class Room extends DurableObject {
 
 /* ---------- translation and male/female wording for the admin screen (Workers AI) ---------- */
 const LLMS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/google/gemma-3-12b-it', '@cf/meta/llama-3.1-8b-instruct-fast'];
-async function llm(env, messages, tokens = 200) {
+// Tries the models in order. `ok` (optional) rejects an answer so the next model gets a chance.
+// The reason the last attempt failed is kept in llm.why for the admin screen.
+async function llm(env, messages, tokens = 200, ok = null) {
+  llm.why = '';
   for (const model of LLMS) {
+    const name = model.split('/').pop();
     try {
       const r = await env.AI.run(model, { messages, max_tokens: tokens, temperature: 0.2 });
-      const t = String(r?.response ?? r?.result?.response ?? '').trim();
-      if (t) return t;
-    } catch (e) { console.error('AI model failed', model, e?.message) }
+      const v = r?.response ?? r?.result?.response;
+      // Some models hand back JSON already parsed as an object.
+      const t = (v && typeof v === 'object' ? JSON.stringify(v) : String(v ?? '')).trim();
+      if (!t) { llm.why = name + ': תשובה ריקה'; continue }
+      if (ok && !ok(t)) { llm.why = name + ': תשובה לא תקינה (' + t.slice(0, 60) + ')'; continue }
+      return t;
+    } catch (e) { llm.why = name + ': ' + String(e?.message || e).slice(0, 120); console.error('AI model failed', model, e?.message) }
   }
   return null;
+}
+// Reads the first JSON object in a model's answer, also inside ``` fences. Returns null if there is none.
+function jsonIn(raw) {
+  const t = String(raw || '').replace(/```(?:json)?/gi, ''), i = t.indexOf('{'), j = t.lastIndexOf('}');
+  if (i < 0 || j < i) return null;
+  const body = t.slice(i, j + 1);
+  for (const x of [body, body.replace(/[“”]/g, '"'), body.replace(/,\s*([}\]])/g, '$1')]) { try { const o = JSON.parse(x); if (o && typeof o === 'object') return o } catch { } }
+  return null;
+}
+// Every question ends with a question mark in its language; Spanish also opens with ¿.
+function qmark(text, lang) {
+  let t = String(text || '').replace(/\s+/g, ' ').trim().replace(/[?？؟\s]+$/, '');
+  if (!t) return '';
+  if (lang === 'es') t = '¿' + t.replace(/^[¿\s]+/, '');
+  return t + (lang === 'ar' ? '؟' : '?');
 }
 const tidy = t => String(t || '').split('\n')[0].replace(/^["'“”״«»]+|["'“”״«»]+$/g, '').trim();
 // Translates one Hebrew question into English, Spanish and Arabic in one call, in the game's own style.

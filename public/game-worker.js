@@ -19,13 +19,14 @@ self.addEventListener('fetch',event=>{
 
 // Admin notifications. The push carries no data; the phone asks how many suggestions are waiting.
 self.addEventListener('push',event=>event.waitUntil((async()=>{
- let n=0;
- try{const r=await fetch('/api',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MH-Admin':'1'},body:JSON.stringify({action:'waiting'})});if(r.ok)n=(await r.json()).waiting||0}catch{}
+ let n=0,w=null;
+ try{const r=await fetch('/api',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MH-Admin':'1'},body:JSON.stringify({action:'waiting'})});if(r.ok){const j=await r.json();n=j.waiting||0;w=j.weekly}}catch{}
+ if(w){await self.registration.showNotification('מי הכי? · סיכום שבועי',{body:(w.added?w.added+' שאלות חדשות נכנסו השבוע':'השבוע לא נכנסו שאלות חדשות')+(w.waiting?' · '+w.waiting+' מחכות לך':'')+(w.top?'\nהכי אהבו: '+w.top:''),tag:'mh-weekly',icon:'/icon-192.png',badge:'/icon-192.png',data:{url:'/admin#weekly'}});return}
  await self.registration.showNotification('מי הכי? · ניהול',{body:n===1?'שאלה אחת מחכה להחלטה שלך':n?n+' שאלות מחכות להחלטה שלך':'יש שאלות שמחכות להחלטה שלך',tag:'mh-waiting',icon:'/icon-192.png',badge:'/icon-192.png',data:{url:'/admin#waiting'}});
 })()));
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
  event.waitUntil((async()=>{const list=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-  for(const c of list)if(new URL(c.url).pathname.startsWith('/admin')){await c.focus();c.postMessage({type:'waiting'});return}
-  await self.clients.openWindow('/admin#waiting')})());
+  for(const c of list)if(new URL(c.url).pathname.startsWith('/admin')){await c.focus();c.postMessage({type:event.notification.tag==='mh-weekly'?'weekly':'waiting'});return}
+  await self.clients.openWindow(event.notification.data?.url||'/admin#waiting')})());
 });
