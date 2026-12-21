@@ -101,7 +101,7 @@ function closest(d, text) {
 const REVIEW_RULES = `You review a question someone suggested for "מי הכי?" ("Who's Most Likely?"), a party game where friends vote which of them best fits a question. The suggestion can be in any language. Reply with JSON only:
 {"verdict":"accept|duplicate|offensive|not_question|unsure","reason":"short reason in Hebrew","mode":"category key","he":"...","en":"...","es":"...","ar":"..."}
 Verdicts:
-- accept: a clear, fun question that fits the game.
+- accept: a clear, fun question that fits the game. Teasing, awkward, embarrassing or cheeky situations are the point of the game and are fine.
 - duplicate: means the same as the "similar" existing question you are given.
 - offensive: insults or demeans a group (religion, origin, gender, sexuality, disability, looks), targets a real named person, is hateful, or involves minors in anything sexual.
 - not_question: not a question for this game (spam, an ad, a statement, a name, gibberish).
@@ -150,7 +150,9 @@ async function reviewSuggestion(env, d, text) {
   if (sensitive(text, t.he, t.en)) return { ...ready, verdict: 'unsure', reason: 'נושא רגיש: תמיד עובר אליך' };
   // Second opinion, one narrow question, before anything enters the game on its own.
   const second = jsonIn(await llm(env, [
-    { role: 'system', content: 'You check one question for a party game where friends vote which of them fits it best. Is it offensive, hurtful, humiliating toward a group or a real person, about minors in anything sexual, or embarrassing beyond friendly teasing? Reply with JSON only: {"ok":true} if it is fine, or {"ok":false,"why":"short reason in Hebrew"}.' },
+    { role: 'system', content: 'You check one question for a party game where friends vote which of them fits it best. Teasing, awkward, embarrassing or cheeky situations are the whole point of the game and are fine (for example "Who would do something embarrassing at a wedding?", "Who would fake crying to win an argument?"). Say no only if it insults or demeans a group (religion, origin, gender, sexuality, disability, looks), targets a real named person, is cruel about real pain (illness, death, abuse), or involves minors in anything sexual. Reply with JSON only: {"ok":true} if it is fine, or {"ok":false,"why":"short reason in Hebrew"}.' },
+    { role: 'user', content: 'מי יעשה/תעשה משהו מביך בחתונה?\nWho would do something embarrassing at a wedding?' }, { role: 'assistant', content: '{"ok":true}' },
+    { role: 'user', content: 'מי הכי מכוער/מכוערת פה?\nWho is the ugliest here?' }, { role: 'assistant', content: '{"ok":false,"why":"לועגת למראה חיצוני"}' },
     { role: 'user', content: t.he + '\n' + t.en }], 120, raw => typeof jsonIn(raw)?.ok === 'boolean'));
   if (!second) return { ...ready, verdict: 'unsure', failed: true, reason: 'הבדיקה השנייה לא הצליחה', why: llm.why };
   if (second.ok !== true) return { ...ready, verdict: 'unsure', reason: 'בדיקה שנייה: ' + (tidy(second.why).slice(0, 100) || 'ייתכן שפוגענית') };
