@@ -103,7 +103,8 @@ const REVIEW_RULES = `You review a question someone suggested for "מי הכי?"
 Verdicts:
 - accept: a clear, fun question that fits the game. Teasing, awkward, embarrassing or cheeky situations are the point of the game and are fine.
 - duplicate: means the same as the "similar" existing question you are given.
-- offensive: insults or demeans a group (religion, origin, gender, sexuality, disability, looks), targets a real named person, is hateful, or involves minors in anything sexual.
+- offensive: insults or demeans a group (religion, origin, gender, sexuality, disability, looks), is hateful, or involves minors in anything sexual.
+- A question that names or points at a specific real person (a first name, nickname, surname, phone number, address, or a famous person) is never accept: use unsure with reason "יש בה שם של אדם", and still fill every field.
 - not_question: not a question for this game (spam, an ad, a statement, a name, gibberish).
 - unsure: anything borderline: very crude, unclear, possibly hurtful, or you are not confident.
 For accept and unsure fill every field:
@@ -125,6 +126,18 @@ const SENSITIVE = new RegExp('(^|[^\\p{L}])[הושלבמכ]?(' + [
   'شاذ', 'مثلي', 'لوطي', 'قحبة', 'شرموطة', 'سمين', 'سمينة', 'قبيح', 'قبيحة', 'معاق', 'يهودي', 'كس', 'زب'
 ].join('|') + ')(?=$|[^\\p{L}])', 'iu');
 const sensitive = (...texts) => texts.some(t => SENSITIVE.test(String(t || '')));
+// Common first names. A suggestion with one of them never enters on its own: the game is for any group,
+// not about a friend of the player. Everyday words that are also names (אור, טל, גל, חן, שחר, نور, أمل, will, rose…) are left out on purpose.
+const NAMES = new Set(["abigail", "adrián", "aiden", "alba", "alejandro", "alex", "amanda", "amelia", "andrea", "andrew", "andrés", "anna", "anthony", "antonio", "ashley", "ava", "barbara", "becca", "betty", "brandon", "brian", "britney", "brittany", "camila", "carlos", "carmen", "charles", "charlotte", "chloe", "chris", "claudia", "cristina", "daniel", "daniela", "david", "diego", "donald", "dylan", "elijah", "elizabeth", "emily", "emma", "eric", "ethan", "fernando", "francisco", "gabriela", "george", "hannah", "harper", "irene", "isabel", "isabella", "iván", "jacob", "jake", "james", "jason", "javier", "jennifer", "jess", "jessica", "john", "jonathan", "jorge", "joseph", "josh", "joshua", "josé", "juan", "justin", "karen", "katie", "kevin", "kyle", "laura", "lauren", "leah", "liam", "lily", "linda", "lisa", "logan", "lucas", "lucía", "madison", "manuel", "marina", "marta", "mary", "maría", "mason", "matt", "matthew", "megan", "melissa", "mia", "michael", "michelle", "miguel", "mike", "nancy", "natalia", "natalie", "nathan", "nick", "noah", "nuria", "oliver", "olivia", "pablo", "patricia", "paul", "rachel", "rafael", "raquel", "raúl", "rebecca", "ricardo", "richard", "robert", "roberto", "rubén", "ryan", "sandra", "santiago", "sara", "sarah", "sergio", "sofía", "sophia", "stephanie", "steven", "susan", "thomas", "timothy", "tyler", "valentina", "william", "zoe", "álvaro", "óscar", "אביגיל", "אביטל", "אבישג", "אברהם", "אהרון", "אוראל", "אורטל", "אורי", "אוריה", "אורית", "אורלי", "אורן", "אושרת", "אחינועם", "איילת", "איתי", "איתמר", "איתן", "אלון", "אליאור", "אליאנה", "אליהו", "אלינור", "אלירן", "אלמוג", "אסתר", "בנימין", "בת־אל", "בתאל", "גבריאל", "גיא", "גילי", "גלעד", "דורון", "דורית", "דנה", "דני", "דניאל", "דנית", "הילה", "הראל", "טלי", "טליה", "יאיר", "יאנה", "יגאל", "ידידיה", "יהודה", "יהונתן", "יואב", "יואל", "יוחאי", "יונתן", "יוסי", "יוסף", "יעלי", "ירון", "ליאור", "ליאל", "ליהי", "ליטל", "לינוי", "לירון", "לירז", "לני", "מאיה", "מאיר", "מוטי", "מוריה", "מורן", "מיכאל", "מיכל", "מירב", "מירית", "משה", "מתנאל", "נדב", "נויה", "נועה", "נחמה", "נטלי", "ניצן", "נעמה", "נעמי", "נתנאל", "סיוון", "עדנה", "עופר", "עופרי", "עידו", "עידן", "עקיבא", "ערן", "פזית", "צביקה", "צחי", "קובי", "קורל", "קרן", "רביד", "רונית", "רועי", "רחל", "רפאל", "שגיא", "שגיב", "שולה", "שי־לי", "שירן", "שלומי", "שמואל", "שמעון", "תהילה", "תומר", "תמרה", "أحمد", "أيمن", "إبراهيم", "باسل", "حسين", "خالد", "خديجة", "دينا", "رامي", "رانيا", "رنا", "ريم", "زياد", "زينب", "سارة", "سامر", "سعاد", "سلمى", "سميرة", "طارق", "عائشة", "عبدالله", "فادي", "فاطمة", "ليلى", "لينا", "محمد", "محمود", "مريم", "مصطفى", "نبيل", "هاني", "هبة", "وليد", "ياسمين", "يزن", "يوسف"]);
+const HE_PREFIX = /^[ושלבמהכ]/u, AR_PREFIX = /^(?:و|ف|ب|ل|ال)/u;
+function namedPerson(...texts) {
+  for (const t of texts) for (const raw of String(t || '').toLowerCase().split(/[^\p{L}\-־']+/u)) {
+    if (!raw) continue;
+    if (NAMES.has(raw) || HE_PREFIX.test(raw) && NAMES.has(raw.slice(1)) || AR_PREFIX.test(raw) && NAMES.has(raw.replace(AR_PREFIX, ''))) return raw;
+  }
+  return '';
+}
+
 const SCRIPT = { he: /[א-ת]/, en: /^[^\u0590-\u06ff]*[a-z]/i, es: /^[^\u0590-\u06ff]*[a-záéíóúñ]/i, ar: /[\u0621-\u064a]/ };
 // Checks one suggestion: duplicates by wording, everything else with the large model. Never throws.
 async function reviewSuggestion(env, d, text) {
@@ -148,16 +161,20 @@ async function reviewSuggestion(env, d, text) {
   const ready = { ...r, mode: out.mode, ...t };
   if (r.verdict !== 'accept') return ready;
   if (sensitive(text, t.he, t.en)) return { ...ready, verdict: 'unsure', reason: 'נושא רגיש: תמיד עובר אליך' };
+  const who = namedPerson(text, t.he);
+  if (who) return { ...ready, verdict: 'unsure', reason: 'יש בה שם של אדם (' + who + ')' };
   // Second opinion before anything enters the game on its own: is it hurtful, and does the new wording still mean what the player wrote?
   const ex = (orig, he, en, a) => [{ role: 'user', content: JSON.stringify({ original: orig, wording: he + '\n' + en }) }, { role: 'assistant', content: JSON.stringify(a) }];
   const second = jsonIn(await llm(env, [
-    { role: 'system', content: 'You check one question for a party game where friends vote which of them fits it best. You get what the player wrote ("original") and the cleaned-up wording that will enter the game. Answer two things. 1. ok: teasing, awkward, embarrassing or cheeky situations are the whole point of the game and are fine. ok is false only if it insults or demeans a group (religion, origin, gender, sexuality, disability, looks), targets a real named person, is cruel about real pain (illness, death, abuse), or involves minors in anything sexual. 2. same: true if the wording asks the same thing as the original (fixing spelling, grammar, masculine/feminine forms or translation is fine); false if it changed what is asked, added or dropped an important detail, or is about something else. Reply with JSON only: {"ok":true,"same":true}, or with "why" (short reason in Hebrew) when either is false.' },
-    ...ex('מי יעשה משהו מביך בחתונה', 'מי יעשה/תעשה משהו מביך בחתונה?', 'Who would do something embarrassing at a wedding?', { ok: true, same: true }),
-    ...ex('מי תמיד מזמין אוכל באמצע הלילה', 'מי ייצא/תצא עם מישהי/מישהו באמצע הלילה?', 'Who would go on a date in the middle of the night?', { ok: true, same: false, why: 'הנוסח שאל על דייט במקום על הזמנת אוכל' }),
-    ...ex('מי הכי מכוער פה', 'מי הכי מכוער/מכוערת פה?', 'Who is the ugliest here?', { ok: false, same: true, why: 'לועגת למראה חיצוני' }),
-    { role: 'user', content: JSON.stringify({ original: text, wording: t.he + '\n' + t.en }) }], 150, raw => { const o = jsonIn(raw); return typeof o?.ok === 'boolean' && typeof o?.same === 'boolean' }));
+    { role: 'system', content: 'You check one question for a party game where friends vote which of them fits it best. You get what the player wrote ("original") and the cleaned-up wording that will enter the game. Answer two things. 1. ok: teasing, awkward, embarrassing or cheeky situations are the whole point of the game and are fine. ok is false only if it insults or demeans a group (religion, origin, gender, sexuality, disability, looks), targets a real named person, is cruel about real pain (illness, death, abuse), or involves minors in anything sexual. 2. same: true if the wording asks the same thing as the original (fixing spelling, grammar, masculine/feminine forms or translation is fine); false if it changed what is asked, added or dropped an important detail, or is about something else. 3. person: true if it names or points at a specific real person (a first name, nickname, surname, phone number, address, or a famous person); questions about "your mother" or "your ex" are not a specific person. Reply with JSON only: {"ok":true,"same":true,"person":false}, or with "why" (short reason in Hebrew) when something is wrong.' },
+    ...ex('מי יעשה משהו מביך בחתונה', 'מי יעשה/תעשה משהו מביך בחתונה?', 'Who would do something embarrassing at a wedding?', { ok: true, same: true, person: false }),
+    ...ex('מי תמיד מזמין אוכל באמצע הלילה', 'מי ייצא/תצא עם מישהי/מישהו באמצע הלילה?', 'Who would go on a date in the middle of the night?', { ok: true, same: false, person: false, why: 'הנוסח שאל על דייט במקום על הזמנת אוכל' }),
+    ...ex('מי יתחתן עם שקדיה מהעבודה', 'מי יתחתן/תתחתן עם שקדיה מהעבודה?', 'Who would marry Shkedia from work?', { ok: true, same: true, person: true, why: 'יש בה שם של אדם' }),
+    ...ex('מי הכי מכוער פה', 'מי הכי מכוער/מכוערת פה?', 'Who is the ugliest here?', { ok: false, same: true, person: false, why: 'לועגת למראה חיצוני' }),
+    { role: 'user', content: JSON.stringify({ original: text, wording: t.he + '\n' + t.en }) }], 150, raw => { const o = jsonIn(raw); return typeof o?.ok === 'boolean' && typeof o?.same === 'boolean' && typeof o?.person === 'boolean' }));
   if (!second) return { ...ready, verdict: 'unsure', failed: true, reason: 'הבדיקה השנייה לא הצליחה', why: llm.why };
   if (second.ok !== true) return { ...ready, verdict: 'unsure', reason: 'בדיקה שנייה: ' + (tidy(second.why).slice(0, 100) || 'ייתכן שפוגענית') };
+  if (second.person !== false) return { ...ready, verdict: 'unsure', reason: 'יש בה שם של אדם' + (tidy(second.why) && !/שם/.test(second.why) ? ': ' + tidy(second.why).slice(0, 80) : '') };
   if (second.same !== true) return { ...ready, verdict: 'unsure', reason: 'הנוסח שינה את המשמעות' + (tidy(second.why) ? ': ' + tidy(second.why).slice(0, 100) : '') };
   return ready;
 }
