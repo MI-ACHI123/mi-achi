@@ -173,10 +173,8 @@
   "' שאלות'": "' questions'",
   "% אהבו": "% liked",
   "(את/ה) 👋": "(you) 👋",
-  "היכל התהילה ייפתח בקרוב!": "The Hall of Fame opens soon!",
-  "הוא ייפתח ברגע שיהיו כאן": "It opens as soon as there are",
-  "כותבי שאלות.": "question writers here.",
-  "הציעו שאלה בסוף משחק עם השם שלכם, ותהיו מהראשונים בטבלה 👑": "Suggest a question with your name at the end of a game, and be among the first on the board 👑"
+  "היכל התהילה לא זמין כרגע": "The Hall of Fame is not available right now",
+  "נסו שוב מאוחר יותר 🙏": "Please try again later 🙏"
  },
  "errors": {
   "בקשה לא תקינה": "Invalid request",
