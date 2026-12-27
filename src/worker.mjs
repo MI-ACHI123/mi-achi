@@ -248,7 +248,7 @@ export class Stats extends DurableObject {
     }
     const list = [...groups.values()].sort((a, b) => b.points - a.points || b.questions - a.questions || a.at - b.at)
       .map((g, i) => ({ rank: i + 1, name: g.name, questions: g.questions, score: Math.round(g.points * 10) / 10, pct: g.total ? Math.round(g.points / g.total * 100) : null, me: !!me && g.id === me }));
-    return { list: list.slice(0, 30), mine: list.find(x => x.me && x.rank > 30) || null };
+    return { list: list.slice(0, 10), mine: list.find(x => x.me) || null, writers: list.length };
   }
   async catalog(lang) {
     const d = await this.load(), list = active(d, true);
