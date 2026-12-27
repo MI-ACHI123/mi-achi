@@ -157,7 +157,14 @@
   "בשליחה, השאלה תיבדק ועשויה להופיע במשחקים אחרים, בלי השם שלך. בלי שמות או פרטים מזהים.": "Al enviarla, tu pregunta será revisada y podrá aparecer en otras partidas, sin tu nombre. Sin nombres ni datos identificables.",
   "תודה! שלחת 3 שאלות 🙏": "¡Gracias! Enviaste 3 preguntas 🙏",
   "✅ תודה! השאלה נשלחה. רוצה להציע עוד אחת?": "✅ ¡Gracias! Pregunta enviada. ¿Quieres sugerir otra?",
-  "כתבו לפחות 5 תווים": "Escribe al menos 5 caracteres"
+  "כתבו לפחות 5 תווים": "Escribe al menos 5 caracteres",
+  "להציג את השם שלי כשהשאלה מופיעה במשחקים 👑": "Mostrar mi nombre cuando la pregunta aparezca en partidas 👑",
+  "השם שיופיע:": "Nombre a mostrar:",
+  "השאלה תיבדק, ואם תיכנס היא תופיע במשחקים אחרים עם השם שבחרת. בלי שמות או פרטים מזהים בשאלה עצמה.": "Tu pregunta será revisada y, si se añade, aparecerá en otras partidas con el nombre que elegiste. Sin nombres ni datos identificables en la pregunta.",
+  "✍️ השאלה של": "✍️ Pregunta de",
+  "🎉 השאלה שלך נכנסה למשחק!": "🎉 ¡Tu pregunta entró al juego!",
+  "דירוגים עד עכשיו:": "Valoraciones hasta ahora:",
+  "מופיעה עם השם שלך:": "Aparece con tu nombre:"
  },
  "errors": {
   "בקשה לא תקינה": "Solicitud no válida",

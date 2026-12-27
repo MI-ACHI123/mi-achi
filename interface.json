@@ -150,7 +150,14 @@
   "בשליחה, השאלה תיבדק ועשויה להופיע במשחקים אחרים, בלי השם שלך. בלי שמות או פרטים מזהים.": "By sending, your question will be reviewed and may appear in other games, without your name. No names or identifying details.",
   "תודה! שלחת 3 שאלות 🙏": "Thanks! You sent 3 questions 🙏",
   "✅ תודה! השאלה נשלחה. רוצה להציע עוד אחת?": "✅ Thanks! Question sent. Want to suggest another?",
-  "כתבו לפחות 5 תווים": "Write at least 5 characters"
+  "כתבו לפחות 5 תווים": "Write at least 5 characters",
+  "להציג את השם שלי כשהשאלה מופיעה במשחקים 👑": "Show my name when the question appears in games 👑",
+  "השם שיופיע:": "Name to show:",
+  "השאלה תיבדק, ואם תיכנס היא תופיע במשחקים אחרים עם השם שבחרת. בלי שמות או פרטים מזהים בשאלה עצמה.": "Your question will be reviewed, and if it's added it will appear in other games with the name you chose. No names or identifying details in the question itself.",
+  "✍️ השאלה של": "✍️ Question by",
+  "🎉 השאלה שלך נכנסה למשחק!": "🎉 Your question made it into the game!",
+  "דירוגים עד עכשיו:": "Ratings so far:",
+  "מופיעה עם השם שלך:": "Shown with your name:"
  },
  "errors": {
   "בקשה לא תקינה": "Invalid request",

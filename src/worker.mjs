@@ -126,6 +126,12 @@ const SENSITIVE = new RegExp('(^|[^\\p{L}])[הושלבמכ]?(' + [
   'شاذ', 'مثلي', 'لوطي', 'قحبة', 'شرموطة', 'سمين', 'سمينة', 'قبيح', 'قبيحة', 'معاق', 'يهودي', 'كس', 'زب'
 ].join('|') + ')(?=$|[^\\p{L}])', 'iu');
 const sensitive = (...texts) => texts.some(t => SENSITIVE.test(String(t || '')));
+// The public name a player chose to show with their question. Empty when it could be a link, contact or insult.
+function creditName(v) {
+  const t = typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+  if (t.length < 2 || /https?:|www\.|\.(com|co|net|org|io|me|ly|il)\b|@|\d{4,}|t\.me|wa\.me/i.test(t) || sensitive(t)) return '';
+  return t;
+}
 // Common first names. A suggestion with one of them never enters on its own: the game is for any group,
 // not about a friend of the player. Everyday words that are also names (אור, טל, גל, חן, שחר, نور, أمل, will, rose…) are left out on purpose.
 const NAMES = new Set(["abigail", "adrián", "aiden", "alba", "alejandro", "alex", "amanda", "amelia", "andrea", "andrew", "andrés", "anna", "anthony", "antonio", "ashley", "ava", "barbara", "becca", "betty", "brandon", "brian", "britney", "brittany", "camila", "carlos", "carmen", "charles", "charlotte", "chloe", "chris", "claudia", "cristina", "daniel", "daniela", "david", "diego", "donald", "dylan", "elijah", "elizabeth", "emily", "emma", "eric", "ethan", "fernando", "francisco", "gabriela", "george", "hannah", "harper", "irene", "isabel", "isabella", "iván", "jacob", "jake", "james", "jason", "javier", "jennifer", "jess", "jessica", "john", "jonathan", "jorge", "joseph", "josh", "joshua", "josé", "juan", "justin", "karen", "katie", "kevin", "kyle", "laura", "lauren", "leah", "liam", "lily", "linda", "lisa", "logan", "lucas", "lucía", "madison", "manuel", "marina", "marta", "mary", "maría", "mason", "matt", "matthew", "megan", "melissa", "mia", "michael", "michelle", "miguel", "mike", "nancy", "natalia", "natalie", "nathan", "nick", "noah", "nuria", "oliver", "olivia", "pablo", "patricia", "paul", "rachel", "rafael", "raquel", "raúl", "rebecca", "ricardo", "richard", "robert", "roberto", "rubén", "ryan", "sandra", "santiago", "sara", "sarah", "sergio", "sofía", "sophia", "stephanie", "steven", "susan", "thomas", "timothy", "tyler", "valentina", "william", "zoe", "álvaro", "óscar", "אביגיל", "אביטל", "אבישג", "אברהם", "אהרון", "אוראל", "אורטל", "אורי", "אוריה", "אורית", "אורלי", "אורן", "אושרת", "אחינועם", "איילת", "איתי", "איתמר", "איתן", "אלון", "אליאור", "אליאנה", "אליהו", "אלינור", "אלירן", "אלמוג", "אסתר", "בנימין", "בת־אל", "בתאל", "גבריאל", "גיא", "גילי", "גלעד", "דורון", "דורית", "דנה", "דני", "דניאל", "דנית", "הילה", "הראל", "טלי", "טליה", "יאיר", "יאנה", "יגאל", "ידידיה", "יהודה", "יהונתן", "יואב", "יואל", "יוחאי", "יונתן", "יוסי", "יוסף", "יעלי", "ירון", "ליאור", "ליאל", "ליהי", "ליטל", "לינוי", "לירון", "לירז", "לני", "מאיה", "מאיר", "מוטי", "מוריה", "מורן", "מיכאל", "מיכל", "מירב", "מירית", "משה", "מתנאל", "נדב", "נויה", "נועה", "נחמה", "נטלי", "ניצן", "נעמה", "נעמי", "נתנאל", "סיוון", "עדנה", "עופר", "עופרי", "עידו", "עידן", "עקיבא", "ערן", "פזית", "צביקה", "צחי", "קובי", "קורל", "קרן", "רביד", "רונית", "רועי", "רחל", "רפאל", "שגיא", "שגיב", "שולה", "שי־לי", "שירן", "שלומי", "שמואל", "שמעון", "תהילה", "תומר", "תמרה", "أحمد", "أيمن", "إبراهيم", "باسل", "حسين", "خالد", "خديجة", "دينا", "رامي", "رانيا", "رنا", "ريم", "زياد", "زينب", "سارة", "سامر", "سعاد", "سلمى", "سميرة", "طارق", "عائشة", "عبدالله", "فادي", "فاطمة", "ليلى", "لينا", "محمد", "محمود", "مريم", "مصطفى", "نبيل", "هاني", "هبة", "وليد", "ياسمين", "يزن", "يوسف"]);
@@ -212,6 +218,18 @@ export class Stats extends DurableObject {
     if (!at || stuck) await this.ctx.storage.setAlarm(stuck ? Date.now() + 3000 : nextEvening());
     return d;
   }
+  // A returning player asks which of their suggestions made it into the game. Tickets are random and only their hashes are stored.
+  async myIdeas(tickets, lang) {
+    if (!Array.isArray(tickets) || tickets.length > 30) return { ideas: [] };
+    const d = await this.load(), l = langOf(lang), byTk = new Map(rows(d).filter(c => c.tk && !['hidden', 'auto'].includes(c.status)).map(c => [c.tk, c]));
+    const ideas = [];
+    for (const t of tickets) {
+      if (typeof t !== 'string' || !/^[0-9a-f]{32}$/.test(t)) continue;
+      const c = byTk.get(hash('ticket|' + t).slice(0, 24));
+      if (c) ideas.push({ ticket: t, q: l === 'he' ? c.q : questionIn(c, c.q, l), up: c.up, total: c.total, by: c.by || '' });
+    }
+    return { ideas };
+  }
   async catalog(lang) {
     const d = await this.load(), list = active(d, true);
     for (const b of Object.values(list)) { delete b.en; delete b.es; delete b.ar; delete b.hidden }
@@ -236,7 +254,7 @@ export class Stats extends DurableObject {
     const questions = drawn.map(c => {
       const row = ids.get(c.q);
       const cat = all[row.mode];
-      return { ...c, key: row.key, en: questionIn(row, c.q, 'en'), es: questionIn(row, c.q, 'es'), ar: questionIn(row, c.q, 'ar'), categoryEn: categoryIn(cat, 'en'), categoryTr: { es: categoryIn(cat, 'es'), ar: categoryIn(cat, 'ar') } };
+      return { ...c, key: row.key, ...(row.by && { by: row.by }), en: questionIn(row, c.q, 'en'), es: questionIn(row, c.q, 'es'), ar: questionIn(row, c.q, 'ar'), categoryEn: categoryIn(cat, 'en'), categoryTr: { es: categoryIn(cat, 'es'), ar: categoryIn(cat, 'ar') } };
     });
     return { adult: modes.some(key => cats[key].adult), questions };
   }
@@ -249,7 +267,7 @@ export class Stats extends DurableObject {
     for (const e of pending) {
       d.seen[e.id] = e.until;
       if (e.review) { puts['review:' + e.id] = { ...e.review, day: e.day, lang: e.lang }; continue }
-      if (e.idea) { const v = { q: e.idea, day: e.day, lang: e.lang, from: 'player', at: Date.now() }; d.inbox[e.id] = v; puts['idea:' + e.id] = v; this.wake = true; continue }
+      if (e.idea) { const v = { q: e.idea, day: e.day, lang: e.lang, from: 'player', at: Date.now(), ...(creditName(e.by) && { by: creditName(e.by) }), ...(typeof e.tk === 'string' && /^[0-9a-f]{24}$/.test(e.tk) && { tk: e.tk }) }; d.inbox[e.id] = v; puts['idea:' + e.id] = v; this.wake = true; continue }
       d.since ??= e.day;
       if (e.duration !== undefined) {
         const cohort = d.days[e.startDay] ??= { games: 0, players: 0, up: 0, down: 0, personal: 0 };
@@ -326,7 +344,7 @@ export class Stats extends DurableObject {
     d.counts[day()][r.verdict] = (d.counts[day()][r.verdict] || 0) + 1;
     for (const k of Object.keys(d.counts)) if (k < new Date(Date.now() - 40 * 86400000).toISOString().slice(0, 10)) delete d.counts[k];
     if (r.verdict === 'duplicate' || r.verdict === 'accept') {
-      if (r.verdict === 'accept') { d.added.push({ mode: r.mode, q: r.he, en: r.en, es: r.es, ar: r.ar, key: token(), trial: true, at: Date.now(), from: v.from || 'player' }); d.rev++ }
+      if (r.verdict === 'accept') { d.added.push({ mode: r.mode, q: r.he, en: r.en, es: r.es, ar: r.ar, key: token(), trial: true, at: Date.now(), ...(v.by && { by: v.by }), ...(v.tk && { tk: v.tk }), from: v.from || 'player' }); d.rev++ }
       delete d.inbox[id]; await this.ctx.storage.delete('idea:' + id); return;
     }
     delete v.retryAt; v.auto = r; d.inbox[id] = v; await this.ctx.storage.put('idea:' + id, v);
@@ -432,8 +450,10 @@ export class Stats extends DurableObject {
         d.settings = { notifyEvery: n, aiOn: a.aiOn === true, aiPerWeek: w }; d.rev++; return;
       }
       if (a.op === 'aiNow') { if (!settingsOf(d).aiOn) return 'קודם צריך להדליק את השאלות מהבינה המלאכותית'; d.aiNow = true; d.rev++; return }
+      let ideaWas = null;
       if (a.op === 'dismiss' || a.idea) {
         if (!own(inbox, a.idea)) return 'ההמלצה כבר טופלה';
+        ideaWas = inbox[a.idea];
         delete inbox[a.idea];
         if (a.op === 'dismiss') { d.rev++; return }
       }
@@ -469,15 +489,17 @@ export class Stats extends DurableObject {
         const mode = card && !(typeof a.mode === 'string' && own(allBanks(d), a.mode)) ? card.mode : a.mode, q = typeof a.q === 'string' ? qmark(a.q, 'he') : '';
         const text = (v, l) => typeof v === 'string' && v.trim() ? qmark(v.slice(0, 158), l) : '';
         const en = text(a.en, 'en'), es = text(a.es, 'es'), ar = text(a.ar, 'ar');
+        // The player's public name: what the admin typed (empty removes it), else what came with the suggestion or the old question.
+        const by = typeof a.by === 'string' ? creditName(a.by) : ideaWas?.by || d.added.find(x => x.key === card?.key)?.by || '';
         if (a.op === 'edit' && q === card.q) {
           // Same Hebrew: translations and category can change, and the ratings stay.
           const own_ = d.added.find(x => x.key === card.key), t = { en, es, ar, mode };
-          if (own_) Object.assign(own_, t); else (d.fixes ??= {})[card.key] = { ...d.fixes?.[card.key], ...t };
+          if (own_) { Object.assign(own_, t); if (by) own_.by = by; else delete own_.by } else (d.fixes ??= {})[card.key] = { ...d.fixes?.[card.key], ...t };
           d.rev++; return;
         }
         if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q && x.key !== card?.key)) return 'בחרו קטגוריה ונוסח באורך 3–160 תווים שעוד לא קיים במאגר.';
         if (a.idea && !en) return 'הוסיפו גם נוסח באנגלית לפני האישור';
-        d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token(), at: Date.now(), ...(a.idea && { from: 'player' }) });
+        d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token(), at: Date.now(), ...(a.idea && { from: 'player' }), ...(by && { by }), ...((ideaWas?.tk || d.added.find(x => x.key === card?.key)?.tk) && { tk: ideaWas?.tk || d.added.find(x => x.key === card?.key).tk }) });
         if (card) erase(card);
       } else if (['hide', 'restore'].includes(a.op)) {
         const s = d.stats[card.key] ??= {}; s.hidden = a.op === 'hide'; s.keep = !s.hidden;
@@ -632,7 +654,8 @@ function update(current, a, now) {
       r.sent ??= {};
       const n = +r.sent[id] || 0;
       if (n >= 3) { error = 'אפשר לשלוח עד 3 שאלות במשחק'; return r }
-      queue(r, { idea: q, lang: langOf(a.lang) }); r.sent[id] = n + 1;
+      const by = creditName(a.by), tk = typeof a.ticket === 'string' && /^[0-9a-f]{32}$/.test(a.ticket) ? hash('ticket|' + a.ticket).slice(0, 24) : '';
+      queue(r, { idea: q, lang: langOf(a.lang), ...(by && { by }), ...(tk && { tk }) }); r.sent[id] = n + 1;
     }
     if (action === 'rate') {
       if (r.finished?.[id] || !['vote', 'result'].includes(r.phase) || a.index !== r.index || !['up', 'mid', 'down', null].includes(a.dir)) { error = 'הסיבוב הסתיים'; return r }
@@ -661,10 +684,11 @@ function update(current, a, now) {
 }
 
 function questionView(card, l) {
-  if (l === 'he') return { personal: !!card.owner, q: card.q, category: card.category };
+  const by = !card.owner && card.by ? { by: card.by } : {};
+  if (l === 'he') return { personal: !!card.owner, q: card.q, category: card.category, ...by };
   if (card.owner) return { personal: true, q: card.q, category: TR[l].personal + (card.category.includes('18+') ? ' 18+' : '') };
   const category = l === 'en' ? card.categoryEn || english[card.category] : card.categoryTr?.[l] || TR[l].categories[card.category] || card.categoryEn || english[card.category];
-  return { personal: false, q: card[l] || TR[l].questions[card.q] || card.en || card.q, category: category || card.category };
+  return { personal: false, q: card[l] || TR[l].questions[card.q] || card.en || card.q, category: category || card.category, ...by };
 }
 // What one player sees. Same shape as the Netlify response.
 function view(room, id, lang) {
@@ -951,6 +975,7 @@ async function api(request, env) {
       return json(200, { ok: true });
     }
     if (action === 'catalog') return json(200, await stats.catalog(a.lang));
+    if (action === 'myIdeas') return json(200, await stats.myIdeas(a.tickets, a.lang));
   } catch (e) { console.error('Stats failed', e?.message); return json(503, { error: 'נתוני השאלות אינם זמינים כרגע' }) }
   if (!['create', 'join', ...ROOM_ACTIONS].includes(action)) return json(400, { error: 'פעולה לא תקינה' });
   let code = action === 'create' ? String(100000 + randomInt(900000)) : a.code;
