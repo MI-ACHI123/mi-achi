@@ -24,7 +24,6 @@
   "כתבו לפחות 5 תווים ואשרו את השימוש בשאלה": "Enter at least 5 characters and agree to share your question.",
   "לצפייה בשאלות למבוגרים בחרו קטגוריית 18+ ואשרו גיל במסך הראשי.": "To see adult questions, choose an 18+ category and confirm your age in game setup.",
   "נבחרו": "Selected",
-  "מתוך": "of",
   "אפשר לבחור כמה יחד": "Pick one or more",
   "יש לאשר גיל 18 ומעלה": "Confirm you are at least 18",
   "בחרו לפחות קטגוריה אחת": "Choose at least one category",
@@ -168,12 +167,16 @@
   "💡 רוצים להיכנס לטבלה? הציעו שאלה בסוף משחק": "💡 Want to make the list? Suggest a question at the end of a game",
   "עוד אין כאן אף אחד…": "Nobody here yet…",
   "השאלה הבאה שתיכנס יכולה להיות שלך! 👑": "The next question to get in could be yours! 👑",
-  "לא הצלחנו לטעון. נסו שוב.": "Couldn't load. Try again.",
+  "לא הצלחנו לטעון. נסו שוב.": "Could not load. Try again.",
   "טוען…": "Loading…",
   "שאלה אחת": "1 question",
   "' שאלות'": "' questions'",
   "% אהבו": "% liked",
-  "(את/ה) 👋": "(you) 👋"
+  "(את/ה) 👋": "(you) 👋",
+  "היכל התהילה ייפתח בקרוב!": "The Hall of Fame opens soon!",
+  "הוא ייפתח ברגע שיהיו כאן": "It opens as soon as there are",
+  "כותבי שאלות.": "question writers here.",
+  "הציעו שאלה בסוף משחק עם השם שלכם, ותהיו מהראשונים בטבלה 👑": "Suggest a question with your name at the end of a game, and be among the first on the board 👑"
  },
  "errors": {
   "בקשה לא תקינה": "Invalid request",

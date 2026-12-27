@@ -202,6 +202,7 @@ function nextEvening(now = Date.now()) {
   return now + 86400000;
 }
 
+const FAME_OPENS = 3; // different writers with their name shown before the hall of fame opens
 export class Stats extends DurableObject {
   // Storage: 'core' holds counters and question changes, 'idea:<id>' and 'review:<id>' hold player texts,
   // so the growing texts never push one stored value past its size limit.
@@ -233,7 +234,10 @@ export class Stats extends DurableObject {
   // Hall of fame: players who chose to show their name, ranked by how much players liked their questions.
   // A 👍 is a point and "so-so" half a point. One row per phone (the author id), named by the latest name used.
   async fame(author, period) {
-    const d = await this.load(), month = period === 'month', since = new Date(); since.setUTCDate(1); since.setUTCHours(0, 0, 0, 0);
+    const d = await this.load(), month = period === 'month', since = new Date();
+    // The board opens once enough different people have put their name on a question.
+    const writers = new Set(rows(d).filter(c => c.by && !['hidden', 'auto'].includes(c.status)).map(c => c.au || 'name:' + c.by)).size;
+    if (writers < FAME_OPENS) return { locked: true, writers, need: FAME_OPENS }; since.setUTCDate(1); since.setUTCHours(0, 0, 0, 0);
     const me = typeof author === 'string' && /^[0-9a-f]{32}$/.test(author) ? hash('author|' + author).slice(0, 24) : '';
     const groups = new Map();
     for (const c of rows(d)) {

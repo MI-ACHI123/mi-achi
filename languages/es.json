@@ -27,7 +27,6 @@
   "כתבו לפחות 5 תווים ואשרו את השימוש בשאלה": "Escribe al menos 5 caracteres y acepta compartir tu pregunta.",
   "לצפייה בשאלות למבוגרים בחרו קטגוריית 18+ ואשרו גיל במסך הראשי.": "Para ver las preguntas para adultos, elige una categoría 18+ y confirma tu edad al crear la partida.",
   "נבחרו": "Elegidas",
-  "מתוך": "de",
   "אפשר לבחור כמה יחד": "Puedes elegir varias",
   "יש לאשר גיל 18 ומעלה": "Confirma que tienes al menos 18 años",
   "בחרו לפחות קטגוריה אחת": "Elige al menos una categoría",
@@ -180,7 +179,11 @@
   "שאלה אחת": "1 pregunta",
   "' שאלות'": "' preguntas'",
   "% אהבו": "% les gustó",
-  "(את/ה) 👋": "(tú) 👋"
+  "(את/ה) 👋": "(tú) 👋",
+  "היכל התהילה ייפתח בקרוב!": "¡El Salón de la fama abre pronto!",
+  "הוא ייפתח ברגע שיהיו כאן": "Se abrirá en cuanto haya",
+  "כותבי שאלות.": "autores de preguntas.",
+  "הציעו שאלה בסוף משחק עם השם שלכם, ותהיו מהראשונים בטבלה 👑": "Sugiere una pregunta con tu nombre al final de una partida y sé de los primeros en la tabla 👑"
  },
  "errors": {
   "בקשה לא תקינה": "Solicitud no válida",
