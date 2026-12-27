@@ -181,7 +181,12 @@
   "% אהבו": "% les gustó",
   "(את/ה) 👋": "(tú) 👋",
   "היכל התהילה לא זמין כרגע": "El Salón de la fama no está disponible ahora",
-  "נסו שוב מאוחר יותר 🙏": "Inténtalo más tarde 🙏"
+  "נסו שוב מאוחר יותר 🙏": "Inténtalo más tarde 🙏",
+  "👑 איך נכנסים להיכל התהילה?": "👑 ¿Cómo entrar al Salón de la fama?",
+  "בסוף משחק, כותבים שאלה בכרטיס": "Al final de una partida, escribe una pregunta en la tarjeta",
+  "משאירים מסומן": "Deja marcado",
+  "\"להציג את השם שלי\"": "\"Mostrar mi nombre\"",
+  "אם השאלה נכנסת למשחק והשחקנים אוהבים אותה, עולים בטבלה": "Si tu pregunta entra al juego y a los jugadores les gusta, subes en la tabla"
  },
  "errors": {
   "בקשה לא תקינה": "Solicitud no válida",

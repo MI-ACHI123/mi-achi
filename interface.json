@@ -174,7 +174,12 @@
   "% אהבו": "% liked",
   "(את/ה) 👋": "(you) 👋",
   "היכל התהילה לא זמין כרגע": "The Hall of Fame is not available right now",
-  "נסו שוב מאוחר יותר 🙏": "Please try again later 🙏"
+  "נסו שוב מאוחר יותר 🙏": "Please try again later 🙏",
+  "👑 איך נכנסים להיכל התהילה?": "👑 How do you get into the Hall of Fame?",
+  "בסוף משחק, כותבים שאלה בכרטיס": "At the end of a game, write a question in the card",
+  "משאירים מסומן": "Keep ticked",
+  "\"להציג את השם שלי\"": "\"Show my name\"",
+  "אם השאלה נכנסת למשחק והשחקנים אוהבים אותה, עולים בטבלה": "If your question gets into the game and players love it, you climb the board"
  },
  "errors": {
   "בקשה לא תקינה": "Invalid request",
