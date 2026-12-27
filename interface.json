@@ -170,7 +170,6 @@
   "טוען…": "Loading…",
   "שאלה אחת": "1 question",
   "' שאלות'": "' questions'",
-  "% אהבו": "% liked",
   "(את/ה) 👋": "(you) 👋",
   "היכל התהילה לא זמין כרגע": "The Hall of Fame is not available right now",
   "נסו שוב מאוחר יותר 🙏": "Please try again later 🙏",
@@ -180,11 +179,11 @@
   "\"להציג את השם שלי\"": "\"Show my name\"",
   "אם השאלה נכנסת למשחק והשחקנים אוהבים אותה, עולים בטבלה": "If your question gets into the game and players love it, you climb the board",
   "המקום שלך:": "Your place:",
-  " נקודות": " points",
   "עוד לא נכנסת לטבלה. הציעו שאלה עם השם שלכם בסוף משחק 👑": "You are not on the board yet. Suggest a question with your name at the end of a game 👑",
   " מתוך ": " of ",
   "⭐ השאלה הכי טובה שלך:": "⭐ Your best question:",
-  "הדירוג לפי השאלה הכי טובה של כל כותב: כל 👍 שווה נקודה, וכל \"ככה ככה\" חצי נקודה.": "Ranked by each writer's best question: each 👍 is a point, each \"so-so\" half a point."
+  " נק׳": " pts",
+  "הדירוג לפי השאלה הכי טובה של כל כותב: 👍 מוסיף נקודה, \"ככה ככה\" חצי נקודה, ו־👎 מוריד נקודה.": "Ranked by each writer's best question: 👍 adds a point, \"so-so\" half a point, and 👎 takes a point away."
  },
  "errors": {
   "בקשה לא תקינה": "Invalid request",
