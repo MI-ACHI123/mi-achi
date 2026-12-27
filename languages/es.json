@@ -169,7 +169,6 @@
   "מי כתב את השאלות שהכי אהבו במשחק": "Quién escribió las preguntas más queridas",
   "החודש": "Este mes",
   "כל הזמנים": "Siempre",
-  "הניקוד: כל 👍 שווה נקודה, וכל \"ככה ככה\" חצי נקודה.": "Puntuación: cada 👍 vale un punto, cada \"más o menos\" medio punto.",
   "רק שאלות שנכנסו למשחק, ורק מי שבחר להציג את השם.": "Solo preguntas que entraron al juego, y solo quienes eligieron mostrar su nombre.",
   "💡 רוצים להיכנס לטבלה? הציעו שאלה בסוף משחק": "💡 ¿Quieres entrar a la tabla? Sugiere una pregunta al final de una partida",
   "עוד אין כאן אף אחד…": "Todavía no hay nadie…",
@@ -190,7 +189,9 @@
   "המקום שלך:": "Tu puesto:",
   " נקודות": " puntos",
   "עוד לא נכנסת לטבלה. הציעו שאלה עם השם שלכם בסוף משחק 👑": "Todavía no estás en la tabla. Sugiere una pregunta con tu nombre al final de una partida 👑",
-  " מתוך ": " de "
+  " מתוך ": " de ",
+  "⭐ השאלה הכי טובה שלך:": "⭐ Tu mejor pregunta:",
+  "הדירוג לפי השאלה הכי טובה של כל כותב: כל 👍 שווה נקודה, וכל \"ככה ככה\" חצי נקודה.": "Clasificación según la mejor pregunta de cada autor: cada 👍 vale un punto, cada \"más o menos\" medio punto."
  },
  "errors": {
   "בקשה לא תקינה": "Solicitud no válida",

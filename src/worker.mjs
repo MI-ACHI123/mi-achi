@@ -232,7 +232,8 @@ export class Stats extends DurableObject {
     return { ideas };
   }
   // Hall of fame: players who chose to show their name, ranked by how much players liked their questions.
-  // A 👍 is a point and "so-so" half a point. One row per phone (the author id), named by the latest name used.
+  // A question scores a point per 👍 and half a point per "so-so". A writer is ranked by their best question, then by their total.
+  // One row per phone (the author id), named by the latest name used.
   async fame(author, period) {
     const d = await this.load(), month = period === 'month', since = new Date();
     // The board opens once enough different people have put their name on a question.
@@ -242,12 +243,14 @@ export class Stats extends DurableObject {
     const groups = new Map();
     for (const c of rows(d)) {
       if (!c.by || ['hidden', 'auto'].includes(c.status) || (month && !(c.at >= since.getTime()))) continue;
-      const id = c.au || 'name:' + c.by, g = groups.get(id) || { id, name: c.by, at: 0, questions: 0, points: 0, total: 0 };
+      const id = c.au || 'name:' + c.by, g = groups.get(id) || { id, name: c.by, at: 0, questions: 0, points: 0, total: 0, best: -1, bestQ: '', bestPct: null };
       if ((c.at || 0) >= g.at) { g.name = c.by; g.at = c.at || 0 }
-      g.questions++; g.points += c.points; g.total += c.total; groups.set(id, g);
+      g.questions++; g.points += c.points; g.total += c.total;
+      if (c.points > g.best) { g.best = c.points; g.bestQ = c.q; g.bestPct = c.total ? Math.round(c.points / c.total * 100) : null }
+      groups.set(id, g);
     }
-    const list = [...groups.values()].sort((a, b) => b.points - a.points || b.questions - a.questions || a.at - b.at)
-      .map((g, i) => ({ rank: i + 1, name: g.name, questions: g.questions, score: Math.round(g.points * 10) / 10, pct: g.total ? Math.round(g.points / g.total * 100) : null, me: !!me && g.id === me }));
+    const list = [...groups.values()].sort((a, b) => b.best - a.best || b.points - a.points || a.at - b.at)
+      .map((g, i) => ({ rank: i + 1, name: g.name, questions: g.questions, score: Math.round(Math.max(0, g.best) * 10) / 10, pct: g.bestPct, best: g.bestQ, me: !!me && g.id === me }));
     return { list: list.slice(0, 10), mine: list.find(x => x.me) || null, writers: list.length };
   }
   async catalog(lang) {

@@ -162,7 +162,6 @@
   "מי כתב את השאלות שהכי אהבו במשחק": "Who wrote the most-loved questions in the game",
   "החודש": "This month",
   "כל הזמנים": "All time",
-  "הניקוד: כל 👍 שווה נקודה, וכל \"ככה ככה\" חצי נקודה.": "Scoring: each 👍 is a point, each \"so-so\" half a point.",
   "רק שאלות שנכנסו למשחק, ורק מי שבחר להציג את השם.": "Only questions that made it into the game, and only people who chose to show their name.",
   "💡 רוצים להיכנס לטבלה? הציעו שאלה בסוף משחק": "💡 Want to make the list? Suggest a question at the end of a game",
   "עוד אין כאן אף אחד…": "Nobody here yet…",
@@ -183,7 +182,9 @@
   "המקום שלך:": "Your place:",
   " נקודות": " points",
   "עוד לא נכנסת לטבלה. הציעו שאלה עם השם שלכם בסוף משחק 👑": "You are not on the board yet. Suggest a question with your name at the end of a game 👑",
-  " מתוך ": " of "
+  " מתוך ": " of ",
+  "⭐ השאלה הכי טובה שלך:": "⭐ Your best question:",
+  "הדירוג לפי השאלה הכי טובה של כל כותב: כל 👍 שווה נקודה, וכל \"ככה ככה\" חצי נקודה.": "Ranked by each writer's best question: each 👍 is a point, each \"so-so\" half a point."
  },
  "errors": {
   "בקשה לא תקינה": "Invalid request",
