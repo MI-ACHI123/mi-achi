@@ -230,6 +230,22 @@ export class Stats extends DurableObject {
     }
     return { ideas };
   }
+  // Hall of fame: players who chose to show their name, ranked by how much players liked their questions.
+  // A 👍 is a point and "so-so" half a point. One row per phone (the author id), named by the latest name used.
+  async fame(author, period) {
+    const d = await this.load(), month = period === 'month', since = new Date(); since.setUTCDate(1); since.setUTCHours(0, 0, 0, 0);
+    const me = typeof author === 'string' && /^[0-9a-f]{32}$/.test(author) ? hash('author|' + author).slice(0, 24) : '';
+    const groups = new Map();
+    for (const c of rows(d)) {
+      if (!c.by || ['hidden', 'auto'].includes(c.status) || (month && !(c.at >= since.getTime()))) continue;
+      const id = c.au || 'name:' + c.by, g = groups.get(id) || { id, name: c.by, at: 0, questions: 0, points: 0, total: 0 };
+      if ((c.at || 0) >= g.at) { g.name = c.by; g.at = c.at || 0 }
+      g.questions++; g.points += c.points; g.total += c.total; groups.set(id, g);
+    }
+    const list = [...groups.values()].sort((a, b) => b.points - a.points || b.questions - a.questions || a.at - b.at)
+      .map((g, i) => ({ rank: i + 1, name: g.name, questions: g.questions, score: Math.round(g.points * 10) / 10, pct: g.total ? Math.round(g.points / g.total * 100) : null, me: !!me && g.id === me }));
+    return { list: list.slice(0, 30), mine: list.find(x => x.me && x.rank > 30) || null };
+  }
   async catalog(lang) {
     const d = await this.load(), list = active(d, true);
     for (const b of Object.values(list)) { delete b.en; delete b.es; delete b.ar; delete b.hidden }
@@ -267,7 +283,7 @@ export class Stats extends DurableObject {
     for (const e of pending) {
       d.seen[e.id] = e.until;
       if (e.review) { puts['review:' + e.id] = { ...e.review, day: e.day, lang: e.lang }; continue }
-      if (e.idea) { const v = { q: e.idea, day: e.day, lang: e.lang, from: 'player', at: Date.now(), ...(creditName(e.by) && { by: creditName(e.by) }), ...(typeof e.tk === 'string' && /^[0-9a-f]{24}$/.test(e.tk) && { tk: e.tk }) }; d.inbox[e.id] = v; puts['idea:' + e.id] = v; this.wake = true; continue }
+      if (e.idea) { const v = { q: e.idea, day: e.day, lang: e.lang, from: 'player', at: Date.now(), ...(creditName(e.by) && { by: creditName(e.by) }), ...(typeof e.tk === 'string' && /^[0-9a-f]{24}$/.test(e.tk) && { tk: e.tk }), ...(typeof e.au === 'string' && /^[0-9a-f]{24}$/.test(e.au) && { au: e.au }) }; d.inbox[e.id] = v; puts['idea:' + e.id] = v; this.wake = true; continue }
       d.since ??= e.day;
       if (e.duration !== undefined) {
         const cohort = d.days[e.startDay] ??= { games: 0, players: 0, up: 0, down: 0, personal: 0 };
@@ -344,7 +360,7 @@ export class Stats extends DurableObject {
     d.counts[day()][r.verdict] = (d.counts[day()][r.verdict] || 0) + 1;
     for (const k of Object.keys(d.counts)) if (k < new Date(Date.now() - 40 * 86400000).toISOString().slice(0, 10)) delete d.counts[k];
     if (r.verdict === 'duplicate' || r.verdict === 'accept') {
-      if (r.verdict === 'accept') { d.added.push({ mode: r.mode, q: r.he, en: r.en, es: r.es, ar: r.ar, key: token(), trial: true, at: Date.now(), ...(v.by && { by: v.by }), ...(v.tk && { tk: v.tk }), from: v.from || 'player' }); d.rev++ }
+      if (r.verdict === 'accept') { d.added.push({ mode: r.mode, q: r.he, en: r.en, es: r.es, ar: r.ar, key: token(), trial: true, at: Date.now(), ...(v.by && { by: v.by }), ...(v.tk && { tk: v.tk }), ...(v.au && { au: v.au }), from: v.from || 'player' }); d.rev++ }
       delete d.inbox[id]; await this.ctx.storage.delete('idea:' + id); return;
     }
     delete v.retryAt; v.auto = r; d.inbox[id] = v; await this.ctx.storage.put('idea:' + id, v);
@@ -499,7 +515,7 @@ export class Stats extends DurableObject {
         }
         if (!own(allBanks(d), mode) || q.length < 4 || q.length > 161 || all.some(x => x.q === q && x.key !== card?.key)) return 'בחרו קטגוריה ונוסח באורך 3–160 תווים שעוד לא קיים במאגר.';
         if (a.idea && !en) return 'הוסיפו גם נוסח באנגלית לפני האישור';
-        d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token(), at: Date.now(), ...(a.idea && { from: 'player' }), ...(by && { by }), ...((ideaWas?.tk || d.added.find(x => x.key === card?.key)?.tk) && { tk: ideaWas?.tk || d.added.find(x => x.key === card?.key).tk }) });
+        d.added.push({ mode, q, en, ...(es && { es }), ...(ar && { ar }), key: token(), at: Date.now(), ...(a.idea && { from: 'player' }), ...(by && { by }), ...((ideaWas?.tk || d.added.find(x => x.key === card?.key)?.tk) && { tk: ideaWas?.tk || d.added.find(x => x.key === card?.key).tk }), ...((ideaWas?.au || d.added.find(x => x.key === card?.key)?.au) && { au: ideaWas?.au || d.added.find(x => x.key === card?.key).au }) });
         if (card) erase(card);
       } else if (['hide', 'restore'].includes(a.op)) {
         const s = d.stats[card.key] ??= {}; s.hidden = a.op === 'hide'; s.keep = !s.hidden;
@@ -655,7 +671,8 @@ function update(current, a, now) {
       const n = +r.sent[id] || 0;
       if (n >= 3) { error = 'אפשר לשלוח עד 3 שאלות במשחק'; return r }
       const by = creditName(a.by), tk = typeof a.ticket === 'string' && /^[0-9a-f]{32}$/.test(a.ticket) ? hash('ticket|' + a.ticket).slice(0, 24) : '';
-      queue(r, { idea: q, lang: langOf(a.lang), ...(by && { by }), ...(tk && { tk }) }); r.sent[id] = n + 1;
+      const au = by && typeof a.author === 'string' && /^[0-9a-f]{32}$/.test(a.author) ? hash('author|' + a.author).slice(0, 24) : '';
+      queue(r, { idea: q, lang: langOf(a.lang), ...(by && { by }), ...(tk && { tk }), ...(au && { au }) }); r.sent[id] = n + 1;
     }
     if (action === 'rate') {
       if (r.finished?.[id] || !['vote', 'result'].includes(r.phase) || a.index !== r.index || !['up', 'mid', 'down', null].includes(a.dir)) { error = 'הסיבוב הסתיים'; return r }
@@ -976,6 +993,7 @@ async function api(request, env) {
     }
     if (action === 'catalog') return json(200, await stats.catalog(a.lang));
     if (action === 'myIdeas') return json(200, await stats.myIdeas(a.tickets, a.lang));
+    if (action === 'fame') return json(200, await stats.fame(a.author, a.period));
   } catch (e) { console.error('Stats failed', e?.message); return json(503, { error: 'נתוני השאלות אינם זמינים כרגע' }) }
   if (!['create', 'join', ...ROOM_ACTIONS].includes(action)) return json(400, { error: 'פעולה לא תקינה' });
   let code = action === 'create' ? String(100000 + randomInt(900000)) : a.code;
